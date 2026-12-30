@@ -1,6 +1,7 @@
 import type { MetadataRoute } from "next";
 import { DESIGN_PLATFORMS } from "@/lib/data/platforms";
 import { DEVELOPMENT_PLATFORMS } from "@/lib/data/development";
+// Translation routes are static strings below (pairs are content, not routes).
 
 const siteUrl = (
   process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000"
@@ -23,6 +24,9 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/development",
     "/development/work",
     ...DEVELOPMENT_PLATFORMS.map((platform) => `/development/platforms/${platform.slug}`),
+    "/translation",
+    "/translation/language-pairs",
+    "/translation/samples",
   ] as const;
 
   return routes.map((route) => ({

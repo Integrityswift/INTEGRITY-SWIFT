@@ -20,4 +20,5 @@ Application development begins after Sprint 0 architecture approval.
 - [Sprint 3 — Main Website Report](docs/sprint-3/main-website-report.md)
 - [Sprint 4 — Website Design Experience Report](docs/sprint-4/design-experience-report.md)
 - [Sprint 5 — Website Development Experience Report](docs/sprint-5/development-experience-report.md)
+- [Sprint 6 — Translation Experience Report](docs/sprint-6/translation-experience-report.md)
 

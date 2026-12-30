@@ -12,6 +12,10 @@ interface PortfolioFiltersProps {
   projectTypes: readonly string[];
   /** Optional solution dimension (development experience). */
   solutions?: readonly string[];
+  platformLabel?: string;
+  industryLabel?: string;
+  typeLabel?: string;
+  solutionLabel?: string;
   emptyTitle: string;
   emptyMessage: string;
 }
@@ -30,6 +34,10 @@ export function PortfolioFilters({
   industries,
   projectTypes,
   solutions,
+  platformLabel = "Platform",
+  industryLabel = "Industry",
+  typeLabel = "Project type",
+  solutionLabel = "Solution",
   emptyTitle,
   emptyMessage,
 }: PortfolioFiltersProps) {
@@ -72,7 +80,7 @@ export function PortfolioFilters({
       >
         <div>
           <label htmlFor="filter-platform" className="text-sm font-semibold text-brand-navy">
-            Platform
+            {platformLabel}
           </label>
           <select
             id="filter-platform"
@@ -92,7 +100,7 @@ export function PortfolioFilters({
         {solutions?.length ? (
           <div>
             <label htmlFor="filter-solution" className="text-sm font-semibold text-brand-navy">
-              Solution
+              {solutionLabel}
             </label>
             <select
               id="filter-solution"
@@ -112,7 +120,7 @@ export function PortfolioFilters({
 
         <div>
           <label htmlFor="filter-industry" className="text-sm font-semibold text-brand-navy">
-            Industry
+            {industryLabel}
           </label>
           <select
             id="filter-industry"
@@ -130,7 +138,7 @@ export function PortfolioFilters({
         </div>
         <div>
           <label htmlFor="filter-type" className="text-sm font-semibold text-brand-navy">
-            Project type
+            {typeLabel}
           </label>
           <select
             id="filter-type"
