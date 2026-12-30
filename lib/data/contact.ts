@@ -23,7 +23,7 @@ export const CONTACT_PHONES = [
  */
 export const WHATSAPP_NUMBER = "2348082597481";
 export const WHATSAPP_DISPLAY = "+234 808 259 7481";
-export const WHATSAPP_SHORT_LINK = "https://wa.link/dcxs54";
+export const WHATSAPP_SHORT_LINK = "https://wa.link/yc3096";
 
 export const WHATSAPP_DEFAULT_MESSAGE =
   "Hello Integrity Swift, I visited your website and I'd like to make an enquiry about your services. Please let me know the next steps. Thank you!";
