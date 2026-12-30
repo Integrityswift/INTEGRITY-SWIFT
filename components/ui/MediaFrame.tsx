@@ -27,8 +27,10 @@ interface MediaFrameProps {
 
 /**
  * Sharp-cornered media frame with an offset purple/turquoise block behind
- * it — an editorial, layered treatment instead of a plain rounded card.
- * The image itself is never recoloured or distorted.
+ * the image only — an editorial, layered treatment instead of a plain
+ * rounded card. The caption sits below the offset block on the section
+ * background so it never falls on the accent colour. The image itself is
+ * never recoloured or distorted.
  */
 export function MediaFrame({
   src,
@@ -44,32 +46,34 @@ export function MediaFrame({
   accent = "teal",
 }: MediaFrameProps) {
   return (
-    <figure className={`relative ${className}`}>
-      <div
-        aria-hidden="true"
-        className={`absolute inset-0 translate-x-3 translate-y-3 ${ACCENT_CLASSES[accent]}`}
-      />
-      <div
-        className={`relative border-2 border-brand-navy bg-white ${
-          aspectClassName ?? ""
-        }`}
-      >
-        <Image
-          src={src}
-          alt={alt}
-          width={width}
-          height={height}
-          priority={priority}
-          sizes="(min-width: 1024px) 480px, (min-width: 640px) 80vw, 100vw"
-          className={
-            aspectClassName
-              ? `absolute inset-0 h-full w-full ${fit === "contain" ? "object-contain" : "object-cover"}`
-              : "h-auto w-full"
-          }
+    <figure className={className}>
+      <div className="relative">
+        <div
+          aria-hidden="true"
+          className={`absolute inset-0 translate-x-3 translate-y-3 ${ACCENT_CLASSES[accent]}`}
         />
+        <div
+          className={`relative border-2 border-brand-navy bg-white ${
+            aspectClassName ?? ""
+          }`}
+        >
+          <Image
+            src={src}
+            alt={alt}
+            width={width}
+            height={height}
+            priority={priority}
+            sizes="(min-width: 1024px) 480px, (min-width: 640px) 80vw, 100vw"
+            className={
+              aspectClassName
+                ? `absolute inset-0 h-full w-full ${fit === "contain" ? "object-contain" : "object-cover"}`
+                : "h-auto w-full"
+            }
+          />
+        </div>
       </div>
       {caption ? (
-        <figcaption className={`relative mt-4 text-sm ${captionClassName}`}>
+        <figcaption className={`mt-5 text-sm ${captionClassName}`}>
           {caption}
         </figcaption>
       ) : null}
