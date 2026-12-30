@@ -108,7 +108,15 @@ export function MainFooter() {
       <div className="border-t border-white/15">
         <div className="mx-auto flex w-full max-w-7xl flex-col gap-1 px-5 py-5 text-xs text-brand-ice/70 sm:flex-row sm:items-center sm:justify-between sm:px-8">
           <p>© {year} Integrity Swift. All rights reserved.</p>
-          <p>Founder-led creative technology studio.</p>
+          <p className="flex flex-wrap items-center gap-x-4 gap-y-1">
+            <span>Founder-led creative technology studio.</span>
+            <Link
+              href="/admin/login"
+              className="underline-offset-4 transition-colors hover:text-brand-teal hover:underline"
+            >
+              Admin login
+            </Link>
+          </p>
         </div>
       </div>
     </footer>
