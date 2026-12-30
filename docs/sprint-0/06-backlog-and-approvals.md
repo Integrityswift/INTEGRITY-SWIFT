@@ -97,7 +97,7 @@ No facts have been invented. The following must be supplied or explicitly approv
 8. Additional approved professional photographs if desired.
 
 ### Services & claims
-9. Confirm the exact list of **activated translation solutions** (document, website localisation, business, marketing, product listings, proofreading, editing, localisation) and **confirmed language pairs** (e.g. English ↔ French, Yoruba, etc. — do not assume).
+9. **Language pairs confirmed (2026-12-30):** Japanese → English, English → Japanese, Thai → English, English → Thai, Japanese → Thai, Thai → Japanese. See `docs/content/founder-confirmed-content.md`. Still confirm the exact list of **activated translation solutions** (document, website localisation, business, marketing, product listings, proofreading, editing, localisation) and any subject-area restrictions.
 10. Confirm which **integrations/CRMs/payment/booking providers** have actually been implemented, so only supportable claims appear.
 11. Confirm the industries in which genuine specialist expertise/evidence exists (others remain general capabilities or filter tags only).
 

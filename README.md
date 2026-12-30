@@ -15,4 +15,5 @@ Founded by Oluwatobiloba Bolarinwa · *Built with Integrity. Designed for Progre
 Application development begins after Sprint 0 architecture approval.
 
 - [Sprint 1 — Project Foundation Report](docs/sprint-1/foundation-report.md)
+- [Founder-Confirmed Content Register](docs/content/founder-confirmed-content.md)
 

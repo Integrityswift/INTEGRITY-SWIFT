@@ -38,7 +38,7 @@ Not yet executed (later sprints): unit/E2E tests, accessibility audit, RLS verif
 - **Production domain still unknown** — `NEXT_PUBLIC_SITE_URL` and Supabase `site_url` remain `http://localhost:3000`; update both at domain confirmation (before Sprint 10 launch).
 - **Legacy service-role key in use** as the Vercel sensitive var; migrate to the new `sb_secret_…` key and delete legacy keys in Sprint 9/10 hardening.
 - Google Drive brand assets (official logo, founder portrait) import is **Sprint 2**, per founder selection.
-- Founder content items from Sprint 0 (bio, real projects, reviews, language pairs, contact details, legal text, admin email) remain outstanding — placeholders stay honest until supplied.
+- Founder content items from Sprint 0 (bio, real projects, reviews, contact details, legal text, admin email) remain outstanding — placeholders stay honest until supplied. Confirmed translation language pairs were supplied after this sprint report and recorded in `docs/content/founder-confirmed-content.md`.
 
 ## Items needing founder approval
 
