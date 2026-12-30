@@ -4,7 +4,9 @@ import { Breadcrumbs } from "@/components/layout/Breadcrumbs";
 import { Button } from "@/components/ui/Button";
 import { Container } from "@/components/ui/Container";
 import { EmptyState } from "@/components/ui/EmptyState";
+import { ProjectCard } from "@/components/portfolio/ProjectCard";
 import { SectionHeading } from "@/components/ui/SectionHeading";
+import { getAllProjects } from "@/lib/data/projects";
 
 export const metadata: Metadata = {
   title: "Portfolio",
@@ -52,7 +54,8 @@ const SERVICE_PORTFOLIOS = [
   },
 ] as const;
 
-export default function PortfolioPage() {
+export default async function PortfolioPage() {
+  const projects = await getAllProjects();
   return (
     <Container className="py-12 sm:py-16 lg:py-20">
       <Breadcrumbs
@@ -82,15 +85,26 @@ export default function PortfolioPage() {
         </p>
       </div>
 
-      <div className="mt-12">
-        <EmptyState title="Portfolio coming soon">
-          <p>
-            The studio&rsquo;s portfolio is being prepared. Each project will
-            be published with genuine screenshots, honest case-study detail
-            and verified outcomes — never placeholder or invented work.
-          </p>
-        </EmptyState>
-      </div>
+      {projects.length > 0 ? (
+        <ul className="mt-12 grid gap-x-8 gap-y-12 sm:grid-cols-2 lg:grid-cols-3">
+          {projects.map((project) => (
+            <li key={project.slug}>
+              <ProjectCard project={project} />
+            </li>
+          ))}
+        </ul>
+      ) : (
+        <div className="mt-12">
+          <EmptyState title="Portfolio coming soon">
+            <p>
+              The studio&rsquo;s portfolio is being prepared. Each project
+              will be published with genuine screenshots, honest
+              case-study detail and verified outcomes — never placeholder
+              or invented work.
+            </p>
+          </EmptyState>
+        </div>
+      )}
 
       <section aria-labelledby="governance-heading" className="mt-20">
         <SectionHeading

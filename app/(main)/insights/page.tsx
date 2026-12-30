@@ -7,9 +7,8 @@ import { EmptyState } from "@/components/ui/EmptyState";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { StatusPill } from "@/components/ui/StatusPill";
 import {
-  ARTICLES,
   INSIGHT_CATEGORIES,
-  getArticlesByCategory,
+  getAllArticles,
 } from "@/lib/data/insights";
 
 export const metadata: Metadata = {
@@ -19,7 +18,8 @@ export const metadata: Metadata = {
   alternates: { canonical: "/insights" },
 };
 
-export default function InsightsPage() {
+export default async function InsightsPage() {
+  const articles = await getAllArticles();
   return (
     <Container className="py-12 sm:py-16 lg:py-20">
       <Breadcrumbs
@@ -61,7 +61,7 @@ export default function InsightsPage() {
         </h2>
         <ul className="mt-12 border-t-2 border-brand-navy/10">
           {INSIGHT_CATEGORIES.map((category, index) => {
-            const count = getArticlesByCategory(category.label).length;
+            const count = articles.filter((a) => a.category === category.label).length;
             return (
               <li
                 key={category.slug}
@@ -116,9 +116,9 @@ export default function InsightsPage() {
           Published articles
         </h2>
 
-        {ARTICLES.length > 0 ? (
+        {articles.length > 0 ? (
           <ul className="mt-10 grid gap-x-8 gap-y-10 sm:grid-cols-2 lg:grid-cols-3">
-            {ARTICLES.map((article) => (
+            {articles.map((article) => (
               <li key={article.slug} className="border-t-2 border-brand-purple pt-6">
                 <StatusPill tone="muted">{article.category}</StatusPill>
                 <h3 className="mt-3 font-display text-xl font-extrabold tracking-tight text-brand-navy">

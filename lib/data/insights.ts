@@ -1,12 +1,16 @@
 /**
  * Insights (articles & guides) data layer — Sprint 7.
  *
- * The article template at /insights/[slug] is complete and data-driven,
- * but no articles are published yet: entries appear here only when the
- * founder has written/approved them. Nothing here is placeholder content.
- * When articles are added, they automatically appear on /insights, get
- * static routes + sitemap entries, and link from category rows.
+ * The article template at /insights/[slug] is complete and data-driven.
+ * From Sprint 8, published articles are managed in the admin area
+ * (/admin/articles) and stored in the Supabase `articles` table; only
+ * rows with status 'published' are read here (see getAllArticles).
+ * ARTICLES below remains the static fallback when the database is
+ * unreachable. Nothing here is placeholder content: when articles are
+ * published they automatically appear on /insights, get routes +
+ * sitemap entries, and link from category rows.
  */
+import { fetchPublishedArticles } from "@/lib/data/supabase-content";
 export type InsightCategory = "Design" | "Development" | "Translation";
 
 export interface Article {
@@ -81,4 +85,17 @@ export function getArticle(slug: string): Article | undefined {
 
 export function getArticlesByCategory(category: InsightCategory): Article[] {
   return ARTICLES.filter((article) => article.category === category);
+}
+
+/** All published articles (Supabase rows, falling back to static ARTICLES). */
+export async function getAllArticles(): Promise<Article[]> {
+  const published = await fetchPublishedArticles();
+  return published ?? ARTICLES;
+}
+
+export async function getArticleBySlug(
+  slug: string,
+): Promise<Article | undefined> {
+  const articles = await getAllArticles();
+  return articles.find((article) => article.slug === slug);
 }

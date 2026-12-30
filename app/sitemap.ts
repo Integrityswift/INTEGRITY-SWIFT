@@ -1,7 +1,8 @@
 import type { MetadataRoute } from "next";
 import { DESIGN_PLATFORMS } from "@/lib/data/platforms";
 import { DEVELOPMENT_PLATFORMS } from "@/lib/data/development";
-import { ARTICLES } from "@/lib/data/insights";
+import { getAllArticles } from "@/lib/data/insights";
+import { getAllProjects } from "@/lib/data/projects";
 // Translation routes are static strings below (pairs are content, not routes).
 
 const siteUrl = (
@@ -9,7 +10,9 @@ const siteUrl = (
 ).replace(/\/$/, "");
 
 /** Only published, indexable public routes. Draft legal pages and private areas stay out. */
-export default function sitemap(): MetadataRoute.Sitemap {
+export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
+  const articles = await getAllArticles();
+  const projects = await getAllProjects();
   const lastModified = new Date();
   const routes = [
     "",
@@ -18,7 +21,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/services",
     "/portfolio",
     "/insights",
-    ...ARTICLES.map((article) => `/insights/${article.slug}`),
+    ...articles.map((article) => `/insights/${article.slug}`),
     "/contact",
     "/design",
     "/design/work",
@@ -29,6 +32,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/translation",
     "/translation/language-pairs",
     "/translation/samples",
+    ...projects.map((project) => `/work/${project.slug}`),
   ] as const;
 
   return routes.map((route) => ({

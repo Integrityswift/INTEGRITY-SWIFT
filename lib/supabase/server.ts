@@ -1,6 +1,7 @@
 import { createServerClient } from "@supabase/ssr";
 import { cookies } from "next/headers";
 import { getPublicEnv } from "@/lib/env";
+import { createTimeoutFetch } from "@/lib/supabase/fetch";
 
 /**
  * Server Supabase client bound to the request cookies (Supabase Auth session).
@@ -11,6 +12,7 @@ export async function createClient() {
   const { supabaseUrl, publishableKey } = getPublicEnv();
 
   return createServerClient(supabaseUrl, publishableKey, {
+    global: { fetch: createTimeoutFetch(8000) },
     cookies: {
       getAll() {
         return cookieStore.getAll();
@@ -22,7 +24,7 @@ export async function createClient() {
           });
         } catch {
           // Called from a Server Component — session refresh is handled by
-          // middleware (Sprint 9). Safe to ignore here.
+          // middleware. Safe to ignore here.
         }
       },
     },

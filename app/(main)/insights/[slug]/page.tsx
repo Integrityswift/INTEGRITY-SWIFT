@@ -7,9 +7,8 @@ import { Container } from "@/components/ui/Container";
 import { MediaFrame } from "@/components/ui/MediaFrame";
 import { StatusPill } from "@/components/ui/StatusPill";
 import {
-  ARTICLES,
-  getArticle,
-  getArticlesByCategory,
+  getAllArticles,
+  getArticleBySlug,
   type InsightCategory,
 } from "@/lib/data/insights";
 
@@ -17,10 +16,14 @@ interface ArticlePageProps {
   params: Promise<{ slug: string }>;
 }
 
-export const dynamicParams = false;
+// Published slugs are prerendered; new admin-published articles render
+// on demand and revalidate hourly, so publishing needs no redeploy.
+export const dynamicParams = true;
+export const revalidate = 3600;
 
-export function generateStaticParams() {
-  return ARTICLES.map((article) => ({ slug: article.slug }));
+export async function generateStaticParams() {
+  const articles = await getAllArticles();
+  return articles.map((article) => ({ slug: article.slug }));
 }
 
 const CATEGORY_SERVICE: Record<InsightCategory, string> = {
@@ -49,7 +52,7 @@ export async function generateMetadata({
   params,
 }: ArticlePageProps): Promise<Metadata> {
   const { slug } = await params;
-  const article = getArticle(slug);
+  const article = await getArticleBySlug(slug);
   if (!article) return {};
 
   return {
@@ -68,7 +71,7 @@ export async function generateMetadata({
 
 export default async function ArticlePage({ params }: ArticlePageProps) {
   const { slug } = await params;
-  const article = getArticle(slug);
+  const article = await getArticleBySlug(slug);
   if (!article) notFound();
 
   const siteUrl = (
@@ -78,9 +81,9 @@ export default async function ArticlePage({ params }: ArticlePageProps) {
   const published = article.publishedAt
     ? formatDate(article.publishedAt)
     : undefined;
-  const related = getArticlesByCategory(article.category).filter(
-    (item) => item.slug !== article.slug,
-  );
+  const related = (await getAllArticles())
+    .filter((item) => item.category === article.category)
+    .filter((item) => item.slug !== article.slug);
 
   const jsonLd = {
     "@context": "https://schema.org",

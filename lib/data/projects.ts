@@ -1,14 +1,16 @@
 /**
  * Central portfolio data layer.
  *
- * Status (Sprint 7): the typed contract, filtering UI and the case-study
- * template at /work/[slug] are complete, but no projects exist yet —
- * publishing begins when real, founder-approved work is entered through
- * the admin dashboard (Sprint 9), which reads/writes the Supabase
- * `projects` table. Nothing here is hardcoded demo content, and optional
+ * Status (Sprint 8): published projects are managed in the admin area
+ * (/admin/projects) and stored in the Supabase `projects` table; only
+ * rows with status 'published' are read here. When the database is
+ * unreachable the getter falls back to an empty list, so empty states
+ * render honestly. Nothing here is hardcoded demo content, and optional
  * case-study fields (challenge, approach, outcome, dates, live URL)
  * render only when genuine data is supplied for a project.
  */
+import { fetchPublishedProjects } from "@/lib/data/supabase-content";
+
 export interface ProjectSummary {
   slug: string;
   title: string;
@@ -32,9 +34,10 @@ export interface ProjectSummary {
   liveUrl?: string;
 }
 
-/** All published projects (Supabase-backed from Sprint 9). */
+/** All published projects (Supabase `projects` table, status 'published'). */
 export async function getAllProjects(): Promise<ProjectSummary[]> {
-  return [];
+  const published = await fetchPublishedProjects();
+  return published ?? [];
 }
 
 export async function getProjectsByService(

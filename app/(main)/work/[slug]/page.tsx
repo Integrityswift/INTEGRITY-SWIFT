@@ -11,7 +11,10 @@ interface CaseStudyPageProps {
   params: Promise<{ slug: string }>;
 }
 
-export const dynamicParams = false;
+// Published slugs are prerendered; new admin-published projects render
+// on demand and revalidate hourly, so publishing needs no redeploy.
+export const dynamicParams = true;
+export const revalidate = 3600;
 
 export async function generateStaticParams() {
   const projects = await getAllProjects();

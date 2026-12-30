@@ -24,4 +24,5 @@ Application development begins after Sprint 0 architecture approval.
 - [Design Revision — Purple & Turquoise Lead, Anti-Generic Layout](docs/sprint-6/design-revision-report.md)
 - [Sprint 7 — Insights Experience + Portfolio Completion Report](docs/sprint-7/insights-portfolio-report.md)
 - [Google Drive Pictures — Placement Report](docs/sprint-7/drive-pictures-report.md)
+- [Sprint 8 — Admin Foundation Report](docs/sprint-8/admin-foundation-report.md)
 
