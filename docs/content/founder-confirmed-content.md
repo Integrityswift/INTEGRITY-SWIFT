@@ -39,7 +39,7 @@ Source board saved as `color-palette-source.png` (Integrity Swift Brand Identity
 | Colour | HEX (board) | Role | Meaning |
 | --- | --- | --- | --- |
 | Integrity Purple | `#5916BB` | Primary Core | Brand Identity, Trust & Authority |
-| Swift Cyan | `#00B2D6` ⚠️ | Primary Accent | Velocity, Agility & Innovation |
+| Swift Cyan | `#00B2D6` ✅ | Primary Accent | Velocity, Agility & Innovation |
 | Electric Teal | `#00D5E6` | Energy Accent | Precision & Progress |
 | Midnight Navy | `#0A1128` | Foundation Base | Security, Depth & Stability |
 | Active Violet | `#8A64FF` | Secondary Expression | Creativity & Dynamic Balance |
@@ -47,7 +47,7 @@ Source board saved as `color-palette-source.png` (Integrity Swift Brand Identity
 
 Usage ratios on the board: **40%** Midnight Navy foundation · **30%** Integrity Purple core identity · **20%** Swift Cyan & Teal expression · **10%** Pure Ice neutral.
 
-⚠️ **Pending decision:** Swift Cyan on the board (`#00B2D6`, RGB 0,178,214) differs from the master-prompt/current site value (`#0082D6`). All other colours match the site tokens exactly. The site token will be changed only on the founder’s explicit confirmation.
+✅ **Decisions recorded 2026-12-30:** (1) Swift Cyan **`#00B2D6`** is the official value (replaces master-prompt `#0082D6`); site token updated. (2) Rebalance toward board usage ratios — Navy foundation, Purple core, Cyan/Teal expression, Ice neutral — applied to header/hero/footer surfaces. Small text on light surfaces uses the accessible ink derivative `#0065A6`.
 
 ## Still awaiting founder confirmation
 

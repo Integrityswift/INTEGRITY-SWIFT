@@ -6,6 +6,7 @@ interface MediaFrameProps {
   width: number;
   height: number;
   caption?: string;
+  captionClassName?: string;
   /** e.g. "aspect-[4/5]" for portrait imagery */
   aspectClassName?: string;
   /** "cover" crops to fill the frame; "contain" preserves the full image (logo). */
@@ -21,6 +22,7 @@ export function MediaFrame({
   width,
   height,
   caption,
+  captionClassName = "text-brand-navy/70",
   aspectClassName,
   fit = "cover",
   priority = false,
@@ -48,7 +50,7 @@ export function MediaFrame({
         />
       </div>
       {caption ? (
-        <figcaption className="mt-3 text-sm text-brand-navy/70">{caption}</figcaption>
+        <figcaption className={`mt-3 text-sm ${captionClassName}`}>{caption}</figcaption>
       ) : null}
     </figure>
   );

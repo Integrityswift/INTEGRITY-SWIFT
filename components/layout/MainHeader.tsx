@@ -16,10 +16,10 @@ export function MainHeader() {
   const [open, setOpen] = useState(false);
 
   return (
-    <header className="sticky top-0 z-40 border-b border-brand-navy/10 bg-brand-ice/90 backdrop-blur-md">
+    <header className="sticky top-0 z-40 border-b border-white/10 bg-brand-navy/95 text-brand-ice backdrop-blur-md">
       <a
         href="#main-content"
-        className="sr-only focus:not-sr-only focus:absolute focus:top-3 focus:left-3 focus:z-50 focus:rounded focus:bg-brand-navy focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-white"
+        className="sr-only focus:not-sr-only focus:absolute focus:top-3 focus:left-3 focus:z-50 focus:rounded focus:bg-white focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-brand-navy"
       >
         Skip to content
       </a>
@@ -29,9 +29,9 @@ export function MainHeader() {
           aria-label="Integrity Swift — home"
           className="font-display text-xl font-extrabold tracking-tight"
         >
-          <span className="text-brand-purple">Integrity</span>{" "}
-          <span className="text-brand-cyan-ink">Swift</span>
-          <span className="mt-0.5 block text-[0.625rem] font-semibold tracking-[0.22em] text-brand-navy/60 uppercase">
+          <span className="text-white">Integrity</span>{" "}
+          <span className="text-brand-teal">Swift</span>
+          <span className="mt-0.5 block text-[0.625rem] font-semibold tracking-[0.22em] text-brand-ice/60 uppercase">
             Creative Technology Studio
           </span>
         </Link>
@@ -42,7 +42,7 @@ export function MainHeader() {
               <li key={link.label}>
                 <Link
                   href={link.href}
-                  className="text-sm font-medium text-brand-navy/80 transition-colors hover:text-brand-purple"
+                  className="text-sm font-medium text-brand-ice/85 transition-colors hover:text-brand-teal"
                 >
                   {link.label}
                 </Link>
@@ -56,7 +56,7 @@ export function MainHeader() {
           aria-expanded={open}
           aria-controls="mobile-nav"
           onClick={() => setOpen((value) => !value)}
-          className="inline-flex min-h-11 items-center rounded border border-brand-navy/20 px-4 text-sm font-semibold text-brand-navy md:hidden"
+          className="inline-flex min-h-11 items-center rounded border border-white/30 px-4 text-sm font-semibold text-white md:hidden"
         >
           {open ? "Close" : "Menu"}
         </button>
@@ -66,7 +66,7 @@ export function MainHeader() {
         <nav
           id="mobile-nav"
           aria-label="Mobile"
-          className="border-t border-brand-navy/10 md:hidden"
+          className="border-t border-white/10 md:hidden"
         >
           <ul className="mx-auto w-full max-w-6xl px-5 py-3 sm:px-8">
             {NAV_LINKS.map((link) => (
@@ -74,7 +74,7 @@ export function MainHeader() {
                 <Link
                   href={link.href}
                   onClick={() => setOpen(false)}
-                  className="block py-3 text-base font-medium text-brand-navy transition-colors hover:text-brand-purple"
+                  className="block py-3 text-base font-medium text-brand-ice transition-colors hover:text-brand-teal"
                 >
                   {link.label}
                 </Link>

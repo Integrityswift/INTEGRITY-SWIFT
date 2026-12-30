@@ -5,7 +5,7 @@
 | Role | Token | Hex | Usage |
 | --- | --- | --- | --- |
 | Integrity Purple | `--brand-purple` | `#5916BB` | Primary brand elements, important buttons, selected navigation states, highlights |
-| Swift Cyan | `--brand-cyan` | `#0082D6` | Secondary primary buttons, links, interactive elements, technical accents |
+| Swift Cyan | `--brand-cyan` | `#00B2D6` | Primary Accent — technical accents, highlights on Navy, decorative rules/borders (small text uses `--brand-cyan-ink`) |
 | Electric Teal | `--brand-teal` | `#00D5E6` | Subtle highlights, selected status indicators (never body text on light surfaces) |
 | Midnight Navy | `--brand-navy` | `#0A1128` | Dark sections, footer, navigation, interface surfaces, primary body text |
 | Active Violet | `--brand-violet` | `#8A64FF` | Secondary highlights, tightly controlled gradients |
@@ -18,7 +18,7 @@
 | Colour | Board role | HEX | RGB | CMYK | Meaning |
 | --- | --- | --- | --- | --- | --- |
 | Integrity Purple | Primary Core | `#5916BB` | 89, 22, 184 | 76, 92, 0, 0 | Brand Identity, Trust & Authority |
-| Swift Cyan | Primary Accent | `#00B2D6` ⚠️ | 0, 178, 214 | 78, 5, 12, 0 | Velocity, Agility & Innovation |
+| Swift Cyan | Primary Accent | `#00B2D6` ✅ | 0, 178, 214 | 78, 5, 12, 0 | Velocity, Agility & Innovation |
 | Electric Teal | Energy Accent | `#00D5E6` | 0, 213, 230 | 64, 0, 15, 0 | Precision & Progress |
 | Midnight Navy | Foundation Base | `#0A1128` | 10, 17, 40 | 92, 80, 48, 62 | Security, Depth & Stability |
 | Active Violet | Secondary Expression | `#8A64FF` | 138, 100, 255 | 55, 62, 0, 0 | Creativity & Dynamic Balance |
@@ -26,14 +26,16 @@
 
 **Board usage ratios:** 40% Foundation (Deep Midnight Navy) · 30% Core Identity (Integrity Purple) · 20% Expression (Swift Cyan & Teal) · 10% Neutral (Clear Off-White).
 
-> ⚠️ **Swift Cyan discrepancy — decision pending founder:** the board specifies `#00B2D6`, but the master prompt and current site token use `#0082D6`. Five of six colours match exactly. Contrast differs materially: `#0082D6` is 4.07:1 on white / 4.60:1 on Navy; `#00B2D6` is 2.52:1 on white (decorative/large-on-dark only) / 7.42:1 on Navy. No change will be made until the founder confirms which value is official.
+> ✅ **Swift Cyan decision (founder, 2026-12-30):** the board value **`#00B2D6`** is official and replaces the master-prompt `#0082D6` in `--brand-cyan`. Contrast: 2.52:1 on white (decorative/accents on light; never small text) / **7.42:1 on Navy** (approved for text/accents on dark). Small text and links on light surfaces continue to use the accessible ink derivative `--brand-cyan-ink: #0065A6`, and focus outlines use the ink token to meet non-text contrast.
+>
+> ✅ **Usage-ratio decision (founder, 2026-12-30):** rebalance toward the board ratios — Midnight Navy as foundation (header, hero bands, footers, development identity), Integrity Purple core identity (30%), Swift Cyan & Teal expression (20%), Pure Ice neutral (10%). Applied from this decision forward; content sections retain Ice/white for readability.
 
 ## 2. Verified WCAG contrast guidance (measured)
 
 | Foreground | vs `#FFFFFF` | vs `#F8FAFC` | vs `#0A1128` | Approved text use |
 | --- | --- | --- | --- | --- |
 | `#5916BB` Purple | **9.30:1** (AAA) | **8.89:1** (AAA) | 2.01:1 | Body & headings on light; not on Navy |
-| `#0082D6` Cyan | **4.07:1** | **3.89:1** | 4.60:1 | Large text (≥18pt/14pt bold), icons, borders, UI; **not small body text on light** — use a darker accessible token (`--brand-cyan-ink: #0065A6`, ~5.7:1 on white) for small links |
+| `#00B2D6` Cyan (board, official) | 2.52:1 | 2.41:1 | **7.42:1** | Decorative accents/rules/borders on light; **text-safe on Navy only**; small text/links on light use `--brand-cyan-ink: #0065A6` (~5.7:1 on white) |
 | `#00D5E6` Teal | 1.80:1 | 1.72:1 | **10.38:1** | Status dots, accents, large text on Navy only |
 | `#0A1128` Navy | **18.69:1** | **17.86:1** | — | Primary body/heading text on light; background for inverse sections |
 | `#8A64FF` Violet | 3.93:1 | 3.75:1 | 4.76:1 | Large decorative/secondary accents only |

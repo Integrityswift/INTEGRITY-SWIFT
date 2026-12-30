@@ -41,10 +41,11 @@ export default function DesignLayout({ children }: { children: ReactNode }) {
         </div>
       </header>
       <main className="flex flex-1 flex-col">{children}</main>
-      <footer className="border-t border-brand-navy/10 bg-white">
-        <div className="mx-auto flex w-full max-w-6xl flex-col gap-2 px-5 py-6 text-sm text-brand-navy/60 sm:flex-row sm:items-center sm:justify-between sm:px-8">
+      <footer className="bg-brand-navy text-brand-ice">
+        <div className="mx-auto flex w-full max-w-6xl flex-col gap-2 px-5 py-6 text-sm text-brand-ice/70 sm:flex-row sm:items-center sm:justify-between sm:px-8">
           <p>
-            <span className="font-semibold text-brand-purple">Integrity Swift</span> — Website Design
+            <span className="font-semibold text-white">Integrity</span>{" "}
+            <span className="font-semibold text-brand-teal">Swift</span> — Website Design
           </p>
           <p>Built with Integrity. Designed for Progress.</p>
         </div>

@@ -56,24 +56,26 @@ export default function HomePage() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(websiteJsonLd(siteUrl)) }}
       />
       {/* Hero */}
-      <section id="top" className="border-b border-brand-navy/10">
+      <section id="top" className="border-b border-brand-navy bg-brand-navy text-brand-ice">
         <Container className="grid items-center gap-12 py-16 sm:py-20 lg:grid-cols-12 lg:py-24">
           <div className="lg:col-span-7">
-            <p className="text-xs font-semibold tracking-[0.18em] text-brand-purple uppercase">
+            <p className="text-xs font-semibold tracking-[0.18em] text-brand-teal uppercase">
               Integrity Swift · Creative Technology Studio
             </p>
-            <h1 className="mt-6 font-display text-4xl leading-[1.08] font-extrabold tracking-tight text-balance text-brand-navy sm:text-6xl">
+            <h1 className="mt-6 font-display text-4xl leading-[1.08] font-extrabold tracking-tight text-balance text-white sm:text-6xl">
               Built with Integrity. Designed for Progress.
             </h1>
             <div className="mt-8 h-1 w-16 bg-brand-cyan" aria-hidden="true" />
-            <p className="mt-8 max-w-2xl text-lg leading-relaxed text-brand-navy/80">
+            <p className="mt-8 max-w-2xl text-lg leading-relaxed text-brand-ice/85">
               Integrity Swift is a founder-led creative technology studio
               offering website design, website development and translation
               services — considered work, delivered with integrity.
             </p>
             <div className="mt-10 flex flex-wrap gap-4">
-              <Button href="/services">Explore services</Button>
-              <Button href="/about" variant="secondary">
+              <Button href="/services" variant="accent">
+                Explore services
+              </Button>
+              <Button href="/about" variant="inverse">
                 Meet the founder
               </Button>
             </div>
@@ -86,6 +88,7 @@ export default function HomePage() {
               width={700}
               height={500}
               priority
+              captionClassName="text-brand-ice/75"
               caption="The official Integrity Swift logo, preserved at its native proportions."
             />
           </div>

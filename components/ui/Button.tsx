@@ -1,14 +1,16 @@
 import type { ReactNode } from "react";
 import Link from "next/link";
 
-type ButtonVariant = "primary" | "secondary" | "accent";
+type ButtonVariant = "primary" | "secondary" | "accent" | "inverse";
 
 const VARIANT_CLASSES: Record<ButtonVariant, string> = {
   primary:
     "bg-brand-purple text-white hover:bg-brand-navy focus-visible:outline-brand-purple",
   secondary:
     "border border-brand-navy/30 bg-transparent text-brand-navy hover:border-brand-navy hover:bg-brand-navy hover:text-white",
-  accent: "bg-brand-teal text-brand-navy hover:bg-brand-cyan hover:text-white",
+  accent: "bg-brand-teal text-brand-navy hover:bg-brand-purple hover:text-white",
+  inverse:
+    "border border-white/40 bg-transparent text-white hover:border-white hover:bg-white hover:text-brand-navy",
 };
 
 interface ButtonProps {

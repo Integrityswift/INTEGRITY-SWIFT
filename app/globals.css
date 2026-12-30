@@ -6,13 +6,14 @@
  */
 @theme {
   --color-brand-purple: #5916BB;
-  --color-brand-cyan: #0082D6;
+  --color-brand-cyan: #00B2D6;
   --color-brand-teal: #00D5E6;
   --color-brand-navy: #0A1128;
   --color-brand-violet: #8A64FF;
   --color-brand-ice: #F8FAFC;
   /* Accessible ink derived from Swift Cyan for small text on light surfaces
-     (official #0082D6 is 4.07:1 on white — large text / UI use only). */
+     (official #00B2D6 is 2.52:1 on white / 7.42:1 on Navy — accents and
+     dark-surface use; small text on light uses this darker ink). */
   --color-brand-cyan-ink: #0065A6;
 
   --font-sans: "Inter Variable", ui-sans-system, system-ui, -apple-system,
@@ -31,7 +32,7 @@
   }
 
   :focus-visible {
-    outline: 3px solid var(--color-brand-cyan);
+    outline: 3px solid var(--color-brand-cyan-ink);
     outline-offset: 2px;
   }
 
