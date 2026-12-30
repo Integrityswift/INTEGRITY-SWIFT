@@ -65,7 +65,7 @@ Source: `service-catalogue-source.pdf` — "Integrity Swift | Creative Technolog
 - Email: bolarinwatobiloba35@gmail.com
 - Phone (Nigeria): +234 808 259 7481
 - Phone (United Kingdom): +44 7865 764354
-- WhatsApp: https://wa.link/yc3096 (official short link, founder-supplied 30 December 2026; QR shown on `/contact`)
+- WhatsApp: https://wa.link/yc3096 (official short link, founder-supplied 30 December 2026; QR shown on `/contact`; UK +44 line also has WhatsApp, via wa.me prefilled link)
 
 Shown on `/contact` (direct-contact strip), the site footer (Contact column), the homepage contact band, and in the Organization JSON-LD. Single source: `lib/data/contact.ts`.
 

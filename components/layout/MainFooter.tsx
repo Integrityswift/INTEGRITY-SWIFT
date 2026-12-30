@@ -3,6 +3,8 @@ import {
   CONTACT_EMAIL,
   CONTACT_PHONES,
   WHATSAPP_DISPLAY,
+  WHATSAPP_UK_DISPLAY,
+  whatsappUkLink,
   whatsappLink,
 } from "@/lib/data/contact";
 
@@ -108,6 +110,17 @@ export function MainFooter() {
                 className="text-brand-ice/85 transition-colors hover:text-brand-teal"
               >
                 {WHATSAPP_DISPLAY}
+              </a>
+            </li>
+            <li>
+              <span className="text-brand-ice/60">WhatsApp (UK): </span>
+              <a
+                href={whatsappUkLink()}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-brand-ice/85 transition-colors hover:text-brand-teal"
+              >
+                {WHATSAPP_UK_DISPLAY}
               </a>
             </li>
           </ul>
