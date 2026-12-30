@@ -35,6 +35,11 @@
     outline-offset: 2px;
   }
 
+  ::selection {
+    background: var(--color-brand-purple);
+    color: #ffffff;
+  }
+
   @media (prefers-reduced-motion: reduce) {
     html {
       scroll-behavior: auto;
