@@ -118,3 +118,12 @@ Current state is safe and functional:
   URL as approved.
 - Once connected, every future push to `main` auto-deploys to
   production, and branch pushes get preview URLs automatically.
+
+## Update — deployed live, 30 December 2026 (later)
+
+Production deployment succeeded via the Vercel connector (`create_deployment`, git_source `main` @ `f118546`, PR #13 merge):
+
+- Deployment `dpl_FbN9bcx612KFhy48Lmmt41n6kqRZ` — READY/PROMOTED (~47s build); aliases assigned including `https://integrity-swift.vercel.app`.
+- Note: Vercel now sees the repository as **public** (`githubRepoVisibility: public`), which is what allowed the git-source deploy to succeed without a dashboard GitHub-App connection. Visibility is the founder's choice (flagged to founder).
+- Verified live by fetching production pages: homepage (hero, services, founder section, contact band with email, both phones, both WhatsApp links), `/contact` (contact cards, studio photo, WhatsApp QR), `/portfolio` (featured "This website" card, client-work empty state, governance, browse) — all rendering with images.
+- Still open: project `ssoProtection` is `all_except_custom_domains` (`public: false`). If public browsers hit a Vercel login wall, the founder disables Deployment Protection for Production (Settings → Deployment Protection) — not exposed by the connector. End-to-end enquiry POST on production remains to be verified.
