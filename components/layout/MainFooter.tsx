@@ -1,13 +1,19 @@
 import Link from "next/link";
 
 const EXPLORE_LINKS = [
-  { label: "Overview", href: "/#top" },
-  { label: "Services", href: "/#services" },
-  { label: "Founder", href: "/#founder" },
-  { label: "Contact", href: "/#contact" },
+  { label: "About", href: "/about" },
+  { label: "Experience", href: "/experience" },
+  { label: "Services", href: "/services" },
+  { label: "Work", href: "/work" },
+  { label: "Insights", href: "/insights" },
+  { label: "Contact", href: "/contact" },
 ] as const;
 
-const SERVICES = ["Website Design", "Website Development", "Translation Services"] as const;
+const SERVICES = [
+  { label: "Website Design", href: "/services#design" },
+  { label: "Website Development", href: "/services#development" },
+  { label: "Translation Services", href: "/services#translation" },
+] as const;
 
 export function MainFooter() {
   const year = new Date().getFullYear();
@@ -47,9 +53,16 @@ export function MainFooter() {
           <p className="text-xs font-semibold tracking-[0.18em] text-brand-ice/60 uppercase">
             Services
           </p>
-          <ul className="mt-4 space-y-2.5 text-sm text-brand-ice/85">
+          <ul className="mt-4 space-y-2.5 text-sm">
             {SERVICES.map((service) => (
-              <li key={service}>{service}</li>
+              <li key={service.label}>
+                <Link
+                  href={service.href}
+                  className="text-brand-ice/85 transition-colors hover:text-white"
+                >
+                  {service.label}
+                </Link>
+              </li>
             ))}
           </ul>
         </div>

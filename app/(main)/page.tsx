@@ -1,10 +1,10 @@
 import { Logo } from "@/components/brand/Logo";
 import { Button } from "@/components/ui/Button";
 import { Container } from "@/components/ui/Container";
-import { EmptyState } from "@/components/ui/EmptyState";
 import { MediaFrame } from "@/components/ui/MediaFrame";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { StatusPill } from "@/components/ui/StatusPill";
+import { organizationJsonLd, websiteJsonLd } from "@/lib/seo/json-ld";
 
 const SERVICES = [
   {
@@ -41,8 +41,20 @@ const LANGUAGE_PAIRS = [
 ] as const;
 
 export default function HomePage() {
+  const siteUrl = (
+    process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000"
+  ).replace(/\/$/, "");
+
   return (
     <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationJsonLd(siteUrl)) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(websiteJsonLd(siteUrl)) }}
+      />
       {/* Hero */}
       <section id="top" className="border-b border-brand-navy/10">
         <Container className="grid items-center gap-12 py-16 sm:py-20 lg:grid-cols-12 lg:py-24">
@@ -60,8 +72,8 @@ export default function HomePage() {
               services — considered work, delivered with integrity.
             </p>
             <div className="mt-10 flex flex-wrap gap-4">
-              <Button href="#services">Explore services</Button>
-              <Button href="#founder" variant="secondary">
+              <Button href="/services">Explore services</Button>
+              <Button href="/about" variant="secondary">
                 Meet the founder
               </Button>
             </div>
@@ -167,40 +179,35 @@ export default function HomePage() {
             </div>
             <p className="mt-8 text-sm leading-relaxed text-brand-navy/60">
               The founder&rsquo;s full biography and professional experience
-              will be published on the About page in the next sprint — using
-              only verified details supplied by the founder.
+              live on the About page — using only verified details supplied
+              by the founder.
             </p>
-            <div className="mt-8">
-              <Button href="#contact" variant="secondary">
-                Start a conversation
+            <div className="mt-8 flex flex-wrap gap-4">
+              <Button href="/about" variant="secondary">
+                More about the founder
               </Button>
+              <Button href="/contact">Start a conversation</Button>
             </div>
           </div>
         </Container>
       </section>
 
-      {/* Contact (Sprint 3 honest placeholder) */}
+      {/* Contact */}
       <section id="contact" aria-labelledby="contact-heading">
         <Container className="py-16 sm:py-20 lg:py-24">
           <SectionHeading
             eyebrow="Contact"
             title="Start a project"
-            description="The enquiry form and confirmed contact details arrive with the main website in Sprint 3."
+            description="Tell us what you are looking to achieve — a new website, a redesign, development work, or a translation between English, Japanese and Thai. We reply using your preferred contact method."
           />
           <h3 id="contact-heading" className="sr-only">
-            Contact details coming soon
+            Send an enquiry
           </h3>
-          <div className="mt-10">
-            <EmptyState title="Enquiries opening soon">
-              <p>
-                If you would like to discuss website design, website
-                development or translation, please check back shortly — the
-                studio&rsquo;s contact details and enquiry form are being
-                prepared now. The confirmed translation language pairs are
-                English, Japanese and Thai, in both directions between each
-                pairing.
-              </p>
-            </EmptyState>
+          <div className="mt-8 flex flex-wrap gap-4">
+            <Button href="/contact">Send an enquiry</Button>
+            <Button href="/services" variant="secondary">
+              Review the services
+            </Button>
           </div>
 
           <div className="mt-14 flex flex-col items-start gap-4 border-t border-brand-navy/10 pt-8 sm:flex-row sm:items-center sm:justify-between">

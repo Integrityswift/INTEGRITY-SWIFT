@@ -4,10 +4,12 @@ import { useState } from "react";
 import Link from "next/link";
 
 const NAV_LINKS = [
-  { label: "Overview", href: "/#top" },
-  { label: "Services", href: "/#services" },
-  { label: "Founder", href: "/#founder" },
-  { label: "Contact", href: "/#contact" },
+  { label: "About", href: "/about" },
+  { label: "Experience", href: "/experience" },
+  { label: "Services", href: "/services" },
+  { label: "Work", href: "/work" },
+  { label: "Insights", href: "/insights" },
+  { label: "Contact", href: "/contact" },
 ] as const;
 
 export function MainHeader() {
@@ -23,7 +25,7 @@ export function MainHeader() {
       </a>
       <div className="mx-auto flex w-full max-w-6xl items-center justify-between px-5 py-4 sm:px-8">
         <Link
-          href="/#top"
+          href="/"
           aria-label="Integrity Swift — home"
           className="font-display text-xl font-extrabold tracking-tight"
         >
