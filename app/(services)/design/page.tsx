@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { Breadcrumbs } from "@/components/layout/Breadcrumbs";
 import { FaqAccordion } from "@/components/sections/FaqAccordion";
+import { ShowcaseMarquee } from "@/components/sections/ShowcaseMarquee";
 import { Button } from "@/components/ui/Button";
 import { Container } from "@/components/ui/Container";
 import { SectionHeading } from "@/components/ui/SectionHeading";
@@ -120,6 +121,24 @@ export default function DesignPage() {
     <>
       {/* Hero — purple field, ghost word, at-a-glance panel */}
       <section className="relative overflow-hidden bg-brand-purple text-white">
+        {/* Automated showcase: every catalogue platform flowing together */}
+        <ShowcaseMarquee
+          ariaLabel="Platform showcase"
+          srText={`Platforms in the studio catalogue: ${[...DESIGN_PLATFORMS.map((p) => p.name), ...DESIGN_PLATFORM_DIRECTORY.map((p) => p.name)].join(", ")}.`}
+          duration={70}
+          className="relative z-10 border-b border-white/15 bg-brand-navy py-4"
+        >
+          {[...DESIGN_PLATFORMS.map((p) => p.name), ...DESIGN_PLATFORM_DIRECTORY.map((p) => p.name)].map(
+            (name) => (
+              <span
+                key={name}
+                className="inline-flex items-center border border-white/30 px-4 py-2 font-display text-sm font-bold whitespace-nowrap text-white"
+              >
+                {name}
+              </span>
+            ),
+          )}
+        </ShowcaseMarquee>
         <p
           aria-hidden="true"
           className="ghost-outline ghost-outline-teal pointer-events-none absolute -bottom-10 right-0 hidden font-display text-[10rem] leading-none font-extrabold tracking-tight select-none lg:block"

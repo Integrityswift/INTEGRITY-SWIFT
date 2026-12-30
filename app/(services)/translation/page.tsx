@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { Breadcrumbs } from "@/components/layout/Breadcrumbs";
 import { FaqAccordion } from "@/components/sections/FaqAccordion";
+import { ShowcaseMarquee } from "@/components/sections/ShowcaseMarquee";
 import { Button } from "@/components/ui/Button";
 import { Container } from "@/components/ui/Container";
 import { SectionHeading } from "@/components/ui/SectionHeading";
@@ -19,6 +20,16 @@ export const metadata: Metadata = {
     "Translation services by Integrity Swift between English, Japanese and Thai — documents, website localisation, business and marketing translation, product listings, proofreading and editing.",
   alternates: { canonical: "/translation" },
 };
+
+/** The six confirmed directions, labelled in each language's own script. */
+const PAIR_TILES = [
+  "日本語 → English",
+  "English → 日本語",
+  "ไทย → English",
+  "English → ไทย",
+  "日本語 → ไทย",
+  "ไทย → 日本語",
+] as const;
 
 const WORKFLOW_STEPS = [
   {
@@ -110,6 +121,22 @@ export default function TranslationPage() {
     <>
       {/* Hero — editorial, document-led, wing stripe */}
       <section className="relative overflow-hidden bg-white">
+        {/* Automated showcase: the six confirmed pairs flowing together */}
+        <ShowcaseMarquee
+          ariaLabel="Language pairs showcase"
+          srText="Confirmed language pairs: Japanese to English, English to Japanese, Thai to English, English to Thai, Japanese to Thai, Thai to Japanese."
+          duration={34}
+          className="relative z-10 bg-brand-purple py-4"
+        >
+          {[...PAIR_TILES, ...PAIR_TILES, ...PAIR_TILES].map((label, index) => (
+            <span
+              key={`${label}-${index}`}
+              className="inline-flex items-center border border-brand-teal/50 px-4 py-2 font-display text-sm font-bold whitespace-nowrap text-white"
+            >
+              {label}
+            </span>
+          ))}
+        </ShowcaseMarquee>
         <p
           aria-hidden="true"
           className="ghost-outline ghost-outline-purple pointer-events-none absolute top-16 right-0 hidden font-display text-8xl leading-none font-extrabold tracking-tight select-none xl:block"

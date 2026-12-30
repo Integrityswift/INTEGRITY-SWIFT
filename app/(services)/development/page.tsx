@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { Breadcrumbs } from "@/components/layout/Breadcrumbs";
 import { FaqAccordion } from "@/components/sections/FaqAccordion";
+import { ShowcaseMarquee } from "@/components/sections/ShowcaseMarquee";
 import { Button } from "@/components/ui/Button";
 import { Container } from "@/components/ui/Container";
 import { SectionHeading } from "@/components/ui/SectionHeading";
@@ -81,6 +82,21 @@ const DEV_FAQS = [
   },
 ] as const;
 
+const SHOWCASE_LANGUAGES = [
+  "JavaScript",
+  "TypeScript",
+  "React",
+  "Next.js",
+  "HTML5",
+  "CSS3",
+  "Tailwind CSS",
+  "Node.js",
+  "PHP",
+  "SQL",
+  "WordPress",
+  "Velo",
+] as const;
+
 const CAPABILITY_ROWS = [
   ["Custom functionality", "CMS & content"],
   ["E-commerce & payments", "Booking systems"],
@@ -94,6 +110,22 @@ export default function DevelopmentPage() {
     <>
       {/* Hero — turquoise field, purple capability matrix */}
       <section className="relative overflow-hidden bg-brand-teal text-brand-navy">
+        {/* Automated showcase: programming languages and frameworks flowing */}
+        <ShowcaseMarquee
+          ariaLabel="Programming languages showcase"
+          srText={`Programming languages and frameworks in the studio stack: ${SHOWCASE_LANGUAGES.join(", ")}.`}
+          duration={36}
+          className="relative z-10 border-b border-brand-navy/10 bg-brand-purple py-4"
+        >
+          {SHOWCASE_LANGUAGES.map((name) => (
+            <span
+              key={name}
+              className="inline-flex items-center border border-white/30 px-4 py-2 font-display text-sm font-bold whitespace-nowrap text-white"
+            >
+              {name}
+            </span>
+          ))}
+        </ShowcaseMarquee>
         <p
           aria-hidden="true"
           className="ghost-outline ghost-outline-navy pointer-events-none absolute -bottom-10 right-0 hidden font-display text-[10rem] leading-none font-extrabold tracking-tight select-none lg:block"

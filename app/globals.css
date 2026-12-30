@@ -95,6 +95,20 @@
     );
   }
 
+  /* Automated showcase marquee: tiles flow in an endless loop.
+     Duration is set inline per strip; hover pauses via .marquee-paused.
+     The global reduced-motion rule above neutralises the animation. */
+  .marquee-track {
+    animation-name: marquee;
+    animation-timing-function: linear;
+    animation-iteration-count: infinite;
+    will-change: transform;
+  }
+
+  .marquee-paused:hover .marquee-track {
+    animation-play-state: paused;
+  }
+
   /* Oversized outlined display type (decorative, aria-hidden usage). */
   .ghost-outline {
     color: transparent;
@@ -115,5 +129,13 @@
 
   .ghost-outline-navy {
     -webkit-text-stroke-color: rgb(10 17 40 / 0.22);
+  }
+}
+
+/* Endless flow for showcase marquees: track content is duplicated once,
+   so translating by -50% loops seamlessly. */
+@keyframes marquee {
+  to {
+    transform: translateX(-50%);
   }
 }

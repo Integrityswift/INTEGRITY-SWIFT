@@ -77,3 +77,13 @@ The founder supplied a reference screenshot (light portfolio layout: headline le
 - Header nav now ends in a purple "Let's Connect" button (→ /contact), replacing the plain Contact text link (mobile row likewise).
 - The shield-only crop was tested and rejected: the swoosh overlaps the wordmark horizontally, so any rectangle crop either clips the wing tips or includes letter fragments. The full lockup is used in the card instead — complete and uncropped.
 - Body sections keep the approved angular system (index rows, timelines, colour fields); the reference informed the hero/header presentation, not a whole-site reskin.
+
+## Addendum 3 — Automated showcase strips in service heroes (2026-12-30)
+
+Per founder direction, each service experience now opens with an automated, endlessly flowing showcase strip (CSS-only loop, pauses on hover, neutralised under `prefers-reduced-motion`):
+
+- **Design** (`/design` hero top): every catalogue platform name flowing together (featured + wider directory).
+- **Development** (`/development` hero top): programming languages/frameworks flowing (JavaScript, TypeScript, React, Next.js, HTML5, CSS3, Tailwind CSS, Node.js, PHP, SQL, WordPress, Velo).
+- **Translation** (`/translation` hero top): the six confirmed pairs flowing, labelled in each language's own script (日本語 / ไทย / English) — labels only, no translated content invented.
+
+Implemented as a shared `ShowcaseMarquee` component; duplicated tiles are `aria-hidden` with a screen-reader listing provided.
