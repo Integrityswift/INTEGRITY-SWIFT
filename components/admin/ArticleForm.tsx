@@ -1,5 +1,7 @@
 "use client";
 
+import { ImageUploadField } from "@/components/admin/ImageUploadField";
+
 import { useActionState } from "react";
 import { saveArticleAction } from "@/app/admin/actions";
 import {
@@ -167,16 +169,14 @@ export function ArticleForm({ initial }: { initial: ArticleRow | null }) {
 
       <div className="grid gap-6 sm:grid-cols-2">
         <Field
-          label="Hero image URL"
+          label="Hero picture"
           htmlFor="imageUrl"
-          hint="Site-relative path (e.g. /images/…) or full URL. Leave blank for none."
+          hint="Upload a picture, or paste a site-relative path / full URL. Leave blank for none."
         >
-          <input
-            id="imageUrl"
+          <ImageUploadField
             name="imageUrl"
-            type="text"
-            defaultValue={initial?.image_url ?? ""}
-            className={inputClassName}
+            folder="articles"
+            initialUrl={initial?.image_url ?? ""}
           />
         </Field>
         <Field label="Hero image alt text" htmlFor="imageAlt">
