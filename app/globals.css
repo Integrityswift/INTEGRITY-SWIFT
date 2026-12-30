@@ -1,0 +1,141 @@
+@import "tailwindcss";
+
+/*
+ * Integrity Swift design tokens (Sprint 0 spec, docs/sprint-0/05-design-tokens.md).
+ * Official brand values — do not change without founder approval.
+ *
+ * Founder direction (2026-12-30, supersedes the earlier Navy-40% rebalance):
+ * Integrity Purple and the turquoise-blue family (Swift Cyan #00B2D6 /
+ * Electric Teal #00D5E6) lead the design. Navy is now ink/structure, not a
+ * foundation surface. Turquoise surfaces always carry Navy text; purple
+ * surfaces carry white text (both pairings pass WCAG AA).
+ */
+@theme {
+  --color-brand-purple: #5916BB;
+  --color-brand-cyan: #00B2D6;
+  --color-brand-teal: #00D5E6;
+  --color-brand-navy: #0A1128;
+  --color-brand-violet: #8A64FF;
+  --color-brand-ice: #F8FAFC;
+  /* Accessible ink derived from Swift Cyan for small text on light surfaces
+     (official #00B2D6 is 2.52:1 on white / 7.42:1 on Navy — accents and
+     dark-surface use; small text on light uses this darker ink). */
+  --color-brand-cyan-ink: #0065A6;
+
+  --font-sans: "Inter Variable", ui-sans-system, system-ui, -apple-system,
+    "Segoe UI", Roboto, sans-serif;
+  --font-display: "Manrope Variable", "Inter Variable", ui-sans-system,
+    system-ui, sans-serif;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-brand-ice font-sans text-brand-navy antialiased;
+  }
+
+  :focus-visible {
+    outline: 3px solid var(--color-brand-cyan-ink);
+    outline-offset: 2px;
+  }
+
+  ::selection {
+    background: var(--color-brand-teal);
+    color: var(--color-brand-navy);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+@layer utilities {
+  /* Signature diagonal purple/turquoise edge band (swift-wing motif). */
+  .swift-stripes {
+    background-image: repeating-linear-gradient(
+      -45deg,
+      var(--color-brand-teal) 0 12px,
+      var(--color-brand-purple) 12px 24px
+    );
+  }
+
+  /* Chamfered “wing-cut” corner for buttons — sharp, directional geometry
+     instead of soft rounded rectangles. */
+  .wing-btn {
+    clip-path: polygon(
+      0 0,
+      calc(100% - 14px) 0,
+      100% 14px,
+      100% 100%,
+      0 100%
+    );
+  }
+
+  /* Large chamfer for feature panels. */
+  .wing-panel {
+    clip-path: polygon(
+      0 0,
+      calc(100% - 36px) 0,
+      100% 36px,
+      100% 100%,
+      0 100%
+    );
+  }
+
+  /* Automated showcase marquee: tiles flow in an endless loop.
+     Duration is set inline per strip; hover pauses via .marquee-paused.
+     The global reduced-motion rule above neutralises the animation. */
+  .marquee-track {
+    animation-name: marquee;
+    animation-timing-function: linear;
+    animation-iteration-count: infinite;
+    will-change: transform;
+  }
+
+  .marquee-paused:hover .marquee-track {
+    animation-play-state: paused;
+  }
+
+  /* Oversized outlined display type (decorative, aria-hidden usage). */
+  .ghost-outline {
+    color: transparent;
+    -webkit-text-stroke-width: 2px;
+  }
+
+  .ghost-outline-white {
+    -webkit-text-stroke-color: rgb(255 255 255 / 0.4);
+  }
+
+  .ghost-outline-teal {
+    -webkit-text-stroke-color: rgb(0 213 230 / 0.55);
+  }
+
+  .ghost-outline-purple {
+    -webkit-text-stroke-color: rgb(89 22 187 / 0.4);
+  }
+
+  .ghost-outline-navy {
+    -webkit-text-stroke-color: rgb(10 17 40 / 0.22);
+  }
+}
+
+/* Endless flow for showcase marquees: track content is duplicated once,
+   so translating by -50% loops seamlessly. */
+@keyframes marquee {
+  to {
+    transform: translateX(-50%);
+  }
+}
