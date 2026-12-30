@@ -99,3 +99,7 @@ At the founder's instruction ("don't position them as reference, position them a
 - Each card shows a live homepage screenshot (WordPress mShots, `s0.wp.com/mshots/v1/<url>?w=900`, browser-loaded), the studio title, its credited creator/location and focus, and opens the live site in a new tab.
 - Authorship stays truthful: every card credits its studio by name, with a one-line note under the board ("Each card is credited to its studio and opens the live site"). The entries are not presented as Integrity Swift client projects.
 - Integrity Swift's own governed client work moved to §02 "Our client work" (unchanged EmptyState until real projects are published via admin); governance is §03, browse-by-service §04. Data source unchanged: `lib/data/reference-portfolios.ts`.
+
+## Update — 30 December 2026 (removal of the twenty)
+
+Later the same day the founder directed: "remove the twenty portfolio". The 20 external studio pins and their data file (`lib/data/reference-portfolios.ts`) were removed from `/portfolio`. The page now presents the updated Integrity Swift website itself as the featured portfolio (§01 "This website"), followed by the governed client-work section (§02), governance (§03) and browse-by-service (§04). The removed data remains in git history if ever needed again.
