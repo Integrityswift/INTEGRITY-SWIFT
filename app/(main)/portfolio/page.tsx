@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 import { Breadcrumbs } from "@/components/layout/Breadcrumbs";
 import { Button } from "@/components/ui/Button";
@@ -126,13 +127,50 @@ export default async function PortfolioPage() {
           index="01"
           eyebrow="Design · Development"
           title="Featured portfolios"
-          description="Twenty real portfolio sites — ten design-led, ten development-led — pinned as a board of live screenshots. Open any card to visit the studio behind it."
+          description="Led by this website itself, then twenty real portfolio sites — ten design-led, ten development-led — pinned as a board of live screenshots. Open any card to visit the site behind it."
         />
         <h2 id="featured-heading" className="sr-only">
           Featured design and development portfolios
         </h2>
 
         <ul className="mt-10 columns-1 gap-5 sm:columns-2 lg:columns-3 xl:columns-4">
+          <li className="mb-5 break-inside-avoid">
+            <Link
+              href="/"
+              aria-label="Integrity Swift — this website. Back to the homepage."
+              className="group block border-2 border-brand-navy bg-white transition-shadow hover:shadow-[6px_6px_0_0_var(--color-brand-purple)]"
+            >
+              <span className="relative block aspect-[4/3] overflow-hidden bg-white">
+                <Image
+                  src="/brand/logo.webp"
+                  alt="Integrity Swift logo — this website"
+                  fill
+                  sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
+                  className="object-contain p-8"
+                />
+                <span className="absolute top-3 left-3 bg-brand-purple px-2 py-1 text-[11px] font-extrabold tracking-[0.14em] text-white uppercase">
+                  This website
+                </span>
+                <span
+                  aria-hidden="true"
+                  className="absolute right-3 bottom-3 flex h-8 w-8 items-center justify-center bg-white font-extrabold text-brand-purple shadow"
+                >
+                  ↗
+                </span>
+              </span>
+              <span className="block px-4 py-3.5">
+                <span className="block font-display text-lg leading-snug font-extrabold tracking-tight text-brand-navy group-hover:text-brand-purple">
+                  Integrity Swift — This Website
+                </span>
+                <span className="mt-1 block text-xs text-brand-navy/55">
+                  Integrity Swift
+                </span>
+                <span className="mt-0.5 block text-xs font-semibold text-brand-navy/70">
+                  Website Design · Development · Translation Services
+                </span>
+              </span>
+            </Link>
+          </li>
           {PORTFOLIO_BOARD.map((item, index) => (
             <li key={item.url} className="mb-5 break-inside-avoid">
               <a
