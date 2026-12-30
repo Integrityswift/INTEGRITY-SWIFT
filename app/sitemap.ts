@@ -1,4 +1,5 @@
 import type { MetadataRoute } from "next";
+import { DESIGN_PLATFORMS } from "@/lib/data/platforms";
 
 const siteUrl = (
   process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000"
@@ -15,6 +16,9 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/work",
     "/insights",
     "/contact",
+    "/design",
+    "/design/work",
+    ...DESIGN_PLATFORMS.map((platform) => `/design/platforms/${platform.slug}`),
   ] as const;
 
   return routes.map((route) => ({

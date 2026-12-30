@@ -18,4 +18,5 @@ Application development begins after Sprint 0 architecture approval.
 - [Founder-Confirmed Content Register](docs/content/founder-confirmed-content.md)
 - [Sprint 2 — Brand & Design System Report](docs/sprint-2/design-system-report.md)
 - [Sprint 3 — Main Website Report](docs/sprint-3/main-website-report.md)
+- [Sprint 4 — Website Design Experience Report](docs/sprint-4/design-experience-report.md)
 
