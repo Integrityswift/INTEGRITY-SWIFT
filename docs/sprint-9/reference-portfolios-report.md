@@ -90,3 +90,12 @@ Qode Interactive portfolio roundups; basement.studio FAQ.
 2. When ready, complete the Vercel GitHub connection (Sprint 9
    report) — production will then deploy from `main`, including this
    reference section.
+
+## Update — 30 December 2026 (founder-directed presentation change)
+
+At the founder's instruction ("don't position them as reference, position them as the real portfolio and arrange them like Pinterest with photos"), the `/portfolio` page was restructured:
+
+- The 20 portfolios now lead the page as §01 "Featured portfolios" — a Pinterest-style masonry board (CSS columns, varied card heights, purple/teal DESIGN/DEVELOPMENT chips) interleaving design and development entries.
+- Each card shows a live homepage screenshot (WordPress mShots, `s0.wp.com/mshots/v1/<url>?w=900`, browser-loaded), the studio title, its credited creator/location and focus, and opens the live site in a new tab.
+- Authorship stays truthful: every card credits its studio by name, with a one-line note under the board ("Each card is credited to its studio and opens the live site"). The entries are not presented as Integrity Swift client projects.
+- Integrity Swift's own governed client work moved to §02 "Our client work" (unchanged EmptyState until real projects are published via admin); governance is §03, browse-by-service §04. Data source unchanged: `lib/data/reference-portfolios.ts`.
