@@ -4,6 +4,7 @@ import { Button } from "@/components/ui/Button";
 import { Container } from "@/components/ui/Container";
 import { EmptyState } from "@/components/ui/EmptyState";
 import { SectionHeading } from "@/components/ui/SectionHeading";
+import { SiteImage } from "@/components/ui/SiteImage";
 
 export const metadata: Metadata = {
   title: "Experience",
@@ -52,7 +53,8 @@ export default function ExperiencePage() {
         ]}
       />
 
-      <div className="mt-10 max-w-3xl">
+      <div className="mt-10 grid gap-12 lg:grid-cols-12">
+        <div className="lg:col-span-7">
         <p className="text-xs font-semibold tracking-[0.18em] text-brand-purple uppercase">
           Experience & capabilities
         </p>
@@ -65,6 +67,14 @@ export default function ExperiencePage() {
           history will be added only with verified, founder-approved
           information.
         </p>
+        </div>
+        <div className="lg:col-span-5">
+          <SiteImage
+            image="studioNotebook"
+            accent="purple"
+            aspectClassName="aspect-[4/5]"
+          />
+        </div>
       </div>
 
       <section aria-labelledby="practice-heading" className="mt-16">

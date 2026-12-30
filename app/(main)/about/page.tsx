@@ -4,6 +4,7 @@ import { Button } from "@/components/ui/Button";
 import { Container } from "@/components/ui/Container";
 import { EmptyState } from "@/components/ui/EmptyState";
 import { MediaFrame } from "@/components/ui/MediaFrame";
+import { SiteImage } from "@/components/ui/SiteImage";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { StatusPill } from "@/components/ui/StatusPill";
 import { personJsonLd } from "@/lib/seo/json-ld";
@@ -60,6 +61,13 @@ export default function AboutPage() {
             priority
             caption="Oluwatobiloba Bolarinwa — Founder, Integrity Swift"
           />
+          <div className="mt-10">
+            <SiteImage
+              image="studioStanding"
+              accent="teal"
+              aspectClassName="aspect-[4/5]"
+            />
+          </div>
         </div>
 
         <div className="lg:col-span-7">

@@ -6,6 +6,7 @@ import { ShowcaseMarquee } from "@/components/sections/ShowcaseMarquee";
 import { Button } from "@/components/ui/Button";
 import { Container } from "@/components/ui/Container";
 import { SectionHeading } from "@/components/ui/SectionHeading";
+import { SiteImage } from "@/components/ui/SiteImage";
 import { StatusPill } from "@/components/ui/StatusPill";
 import {
   LANGUAGES,
@@ -151,7 +152,8 @@ export default function TranslationPage() {
               { label: "Translation Services" },
             ]}
           />
-          <div className="mt-12 max-w-4xl">
+          <div className="mt-12 grid items-center gap-12 lg:grid-cols-12">
+            <div className="lg:col-span-7">
             <p className="flex items-center gap-2.5 text-xs font-bold tracking-[0.2em] text-brand-purple uppercase">
               <span aria-hidden="true" className="inline-block h-2.5 w-2.5 bg-brand-teal" />
               Translation Services · Integrity Swift
@@ -175,6 +177,14 @@ export default function TranslationPage() {
               <Button href="/translation/language-pairs" variant="secondary">
                 View language pairs
               </Button>
+            </div>
+            </div>
+            <div className="lg:col-span-5">
+              <SiteImage
+                image="translationTokyo"
+                accent="purple"
+                aspectClassName="aspect-[4/5]"
+              />
             </div>
           </div>
 
@@ -232,8 +242,8 @@ export default function TranslationPage() {
             ))}
           </ul>
 
-          <div className="mt-16 grid gap-10 lg:grid-cols-12">
-            <div className="lg:col-span-5">
+          <div className="mt-16 grid items-start gap-10 lg:grid-cols-12">
+            <div className="lg:col-span-4">
               <h3 className="font-display text-xl font-extrabold tracking-tight text-brand-navy">
                 Common subject areas
               </h3>
@@ -245,7 +255,7 @@ export default function TranslationPage() {
                 qualified specialist translators and review.
               </p>
             </div>
-            <div className="lg:col-span-7">
+            <div className="lg:col-span-4">
               <ul className="flex flex-wrap gap-2" aria-label="Common subject areas">
                 {SUBJECT_AREAS.map((area) => (
                   <li key={area}>
@@ -259,6 +269,13 @@ export default function TranslationPage() {
               >
                 See every confirmed language pair →
               </Link>
+            </div>
+            <div className="lg:col-span-4">
+              <SiteImage
+                image="translationBridge"
+                accent="purple"
+                aspectClassName="aspect-[4/5]"
+              />
             </div>
           </div>
         </Container>
@@ -327,7 +344,8 @@ export default function TranslationPage() {
           <h2 id="workflow-heading" className="sr-only">
             Translation workflow
           </h2>
-          <ol className="mt-14 ml-2 border-l-2 border-brand-navy/15">
+          <div className="mt-14 grid gap-12 lg:grid-cols-12">
+            <ol className="ml-2 border-l-2 border-brand-navy/15 lg:col-span-7">
             {WORKFLOW_STEPS.map((step, index) => (
               <li key={step.step} className="relative pb-10 pl-10 last:pb-2">
                 <span
@@ -354,7 +372,15 @@ export default function TranslationPage() {
                 </p>
               </li>
             ))}
-          </ol>
+            </ol>
+            <div className="lg:col-span-5">
+              <SiteImage
+                image="translationReview"
+                accent="teal"
+                aspectClassName="aspect-[4/5]"
+              />
+            </div>
+          </div>
 
           <h3 className="mt-20 font-display text-2xl font-extrabold tracking-tight text-brand-navy sm:text-3xl">
             Quality assurance

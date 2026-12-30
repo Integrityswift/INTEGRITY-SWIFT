@@ -6,6 +6,7 @@ import { ShowcaseMarquee } from "@/components/sections/ShowcaseMarquee";
 import { Button } from "@/components/ui/Button";
 import { Container } from "@/components/ui/Container";
 import { SectionHeading } from "@/components/ui/SectionHeading";
+import { SiteImage } from "@/components/ui/SiteImage";
 import { StatusPill } from "@/components/ui/StatusPill";
 import {
   CRM_INTEGRATION_CATEGORIES,
@@ -186,6 +187,13 @@ export default function DevelopmentPage() {
                   ))}
                 </dl>
               </div>
+              <SiteImage
+                image="developmentDesk"
+                accent="purple"
+                aspectClassName="aspect-[4/5]"
+                className="mt-8"
+                captionClassName="text-brand-navy/80"
+              />
             </aside>
           </div>
         </Container>

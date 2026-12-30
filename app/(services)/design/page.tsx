@@ -6,6 +6,7 @@ import { ShowcaseMarquee } from "@/components/sections/ShowcaseMarquee";
 import { Button } from "@/components/ui/Button";
 import { Container } from "@/components/ui/Container";
 import { SectionHeading } from "@/components/ui/SectionHeading";
+import { SiteImage } from "@/components/ui/SiteImage";
 import { StatusPill } from "@/components/ui/StatusPill";
 import {
   DESIGN_INDUSTRIES,
@@ -215,6 +216,13 @@ export default function DesignPage() {
                   </dl>
                 </div>
               </div>
+              <SiteImage
+                image="designDesk"
+                accent="teal"
+                aspectClassName="aspect-[4/5]"
+                className="mt-8"
+                captionClassName="text-brand-ice/85"
+              />
             </aside>
           </div>
         </Container>

@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Breadcrumbs } from "@/components/layout/Breadcrumbs";
 import { EnquiryForm } from "@/components/forms/EnquiryForm";
 import { Container } from "@/components/ui/Container";
+import { SiteImage } from "@/components/ui/SiteImage";
 import {
   SERVICE_INTERESTS,
   SERVICE_LABELS,
@@ -65,10 +66,19 @@ export default async function ContactPage({
         </p>
       </div>
 
-      <div className="mt-12 max-w-3xl border-2 border-brand-navy bg-white">
+      <div className="mt-12 grid gap-12 lg:grid-cols-12">
+        <div className="border-2 border-brand-navy bg-white lg:col-span-7">
         <div aria-hidden="true" className="swift-stripes h-2.5 w-full" />
         <div className="px-6 py-8 sm:px-10 sm:py-10">
           <EnquiryForm initialService={service} />
+        </div>
+        </div>
+        <div className="lg:col-span-5">
+          <SiteImage
+            image="studioDiscussion"
+            accent="purple"
+            aspectClassName="aspect-[4/5]"
+          />
         </div>
       </div>
 
