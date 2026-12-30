@@ -139,3 +139,96 @@
     transform: translateX(-50%);
   }
 }
+
+@layer utilities {
+  /* Letter-roll hover (adopted reference pattern, Sprint 10): inner text
+     rolls up by one line to reveal its duplicate. Duplicate is aria-hidden;
+     links keep an sr-only label. Global reduced-motion rule makes the
+     roll instant for reduced-motion users (same text, no loss). */
+  .roll-link {
+    position: relative;
+    display: inline-block;
+    height: 1.3em;
+    overflow: hidden;
+    vertical-align: top;
+  }
+
+  .roll-inner {
+    display: block;
+    transition: transform 0.35s cubic-bezier(0.65, 0, 0.35, 1);
+    will-change: transform;
+  }
+
+  .roll-inner > span {
+    display: block;
+    height: 1.3em;
+    line-height: 1.3em;
+  }
+
+  a:hover .roll-inner,
+  a:focus-visible .roll-inner {
+    transform: translateY(-1.3em);
+  }
+
+  /* Rotating word (Hello Monday pattern): one word visible at a time in a
+     vertical cycle; first word duplicated at the end for a seamless loop. */
+  .word-rotator {
+    display: inline-block;
+    height: 1.35em;
+    overflow: hidden;
+    vertical-align: top;
+  }
+
+  .word-rotator-track {
+    display: block;
+    animation: word-cycle 9s cubic-bezier(0.65, 0, 0.35, 1) infinite;
+    will-change: transform;
+  }
+
+  .word-rotator-track > span {
+    display: block;
+    height: 1.35em;
+    line-height: 1.35em;
+  }
+
+  /* Diamond cursor follower (Cuberto pattern): positioned by
+     components/ui/CursorFollower.tsx via rAF. Native cursor stays visible. */
+  .cursor-follower {
+    position: fixed;
+    top: -6px;
+    left: -6px;
+    z-index: 9999;
+    width: 12px;
+    height: 12px;
+    border: 2px solid var(--color-brand-purple);
+    background: rgb(89 22 187 / 0.12);
+    opacity: 0;
+    pointer-events: none;
+    transition:
+      opacity 0.3s ease,
+      background-color 0.25s ease,
+      border-color 0.25s ease;
+  }
+
+  .cursor-follower[data-interactive="true"] {
+    background: rgb(0 213 230 / 0.4);
+  }
+}
+
+@keyframes word-cycle {
+  0%,
+  28% {
+    transform: translateY(0);
+  }
+  33%,
+  61% {
+    transform: translateY(-1.35em);
+  }
+  66%,
+  94% {
+    transform: translateY(-2.7em);
+  }
+  100% {
+    transform: translateY(-4.05em);
+  }
+}

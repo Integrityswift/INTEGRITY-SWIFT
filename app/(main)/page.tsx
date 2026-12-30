@@ -143,7 +143,15 @@ export default function HomePage() {
               </div>
               <div className="absolute -top-5 right-2 rounded-2xl border border-brand-navy/10 bg-white px-4 py-3 shadow-lg sm:-right-4">
                 <p className="font-display text-sm font-extrabold text-brand-cyan-ink">
-                  EN · JA · TH
+                  <span className="sr-only">English, Japanese, Thai — </span>
+                  <span aria-hidden="true" className="word-rotator">
+                    <span className="word-rotator-track">
+                      <span>English</span>
+                      <span>Japanese</span>
+                      <span>Thai</span>
+                      <span>English</span>
+                    </span>
+                  </span>
                 </p>
                 <p className="text-xs text-brand-navy/60">Translation, both ways</p>
               </div>

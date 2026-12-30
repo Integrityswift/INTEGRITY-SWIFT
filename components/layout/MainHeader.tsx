@@ -49,7 +49,13 @@ export function MainHeader() {
                   href={link.href}
                   className="text-sm font-semibold tracking-wide text-brand-navy/80 transition-colors hover:text-brand-purple"
                 >
-                  {link.label}
+                  <span className="sr-only">{link.label}</span>
+                  <span aria-hidden="true" className="roll-link">
+                    <span className="roll-inner">
+                      <span>{link.label}</span>
+                      <span>{link.label}</span>
+                    </span>
+                  </span>
                 </Link>
               </li>
             ))}
@@ -77,7 +83,13 @@ export function MainHeader() {
                 href={link.href}
                 className="inline-flex min-h-11 items-center px-3 text-sm font-semibold whitespace-nowrap text-brand-navy/80 transition-colors hover:text-brand-purple"
               >
-                {link.label}
+                <span className="sr-only">{link.label}</span>
+                <span aria-hidden="true" className="roll-link">
+                  <span className="roll-inner">
+                    <span>{link.label}</span>
+                    <span>{link.label}</span>
+                  </span>
+                </span>
               </Link>
             </li>
           ))}
