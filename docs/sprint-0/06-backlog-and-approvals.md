@@ -89,7 +89,7 @@ No facts have been invented. The following must be supplied or explicitly approv
 2. Confirm `PROFILE PICTURE.webp` is approved for public display with accurate alt text and caption.
 3. Identify what `INTEGRITY 2–7.webp`, `TRANSLATION.webp` and `UK TRANSLATION.webp` depict, and which are approved for public use.
 4. Confirm preferred contact email, phone (optional), business location/timezone, and social profile URLs.
-5. ~~Supply the official domain name for canonical URLs, `site_url`, sitemap and Vercel domain setup.~~ **Confirmed 2026-12-30: `integritybybeing.com`** (see `docs/content/founder-confirmed-content.md`). Remaining: attach domain to Vercel/DNS at launch (Sprint 10).
+5. Supply the official domain name for canonical URLs, `site_url`, sitemap and Vercel domain setup. *(Not yet approved — remains outstanding.)*
 
 ### Founder biography & experience (`/about`, `/experience`)
 6. Approved founder biography, founder story, working philosophy and values.

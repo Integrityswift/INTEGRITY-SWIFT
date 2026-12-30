@@ -19,13 +19,9 @@ This register records content facts explicitly supplied by the founder. Items li
 
 **Scope note:** These are the only language pairs authorised for the translation experience until the founder confirms additional pairs. The image confirms directions/pairs only; it does not by itself confirm subject-area specialisms, regulated-document competence, certifications, or which translation solutions are activated.
 
-## Official domain
+## Site flow (founder-supplied structure)
 
-**`integritybybeing.com`** — confirmed by the founder via the site-flow diagram received 2026-12-30 (`site-flow-source.png`, “Visitor opens integritybybeing.com”). This domain is the target for canonical URLs, `NEXT_PUBLIC_SITE_URL`, Supabase Auth `site_url`, sitemap/robots and Vercel domain connection at launch. DNS/Vercel domain attachment is a launch step (Sprint 10) unless the founder connects it sooner.
-
-## Site flow (founder-confirmed structure)
-
-Source: founder-supplied flow diagram, 2026-12-30 (`site-flow-source.png`).
+Source: founder-supplied flow diagram received 2026-12-30. (The diagram’s domain label was **not approved** and has been removed from all project records and configuration at the founder’s request; the official domain remains outstanding — see Sprint 0 approvals item 5.)
 
 - **Services** branches into three experiences:
   - **Website Design** → Platforms and Industries → Design Portfolio and Enquiry
