@@ -18,7 +18,7 @@ const DEV_NAV = [
 export default function DevelopmentLayout({ children }: { children: ReactNode }) {
   return (
     <div className="flex flex-1 flex-col">
-      <header className="bg-brand-teal text-brand-navy shadow-[0_3px_0_0_var(--color-brand-purple)]">
+      <header className="bg-white text-brand-navy shadow-[0_3px_0_0_var(--color-brand-purple)]">
         <div className="mx-auto flex w-full max-w-7xl flex-wrap items-center justify-between gap-3 px-5 py-4 sm:px-8">
           <div className="flex items-center gap-3">
             <Image
@@ -31,7 +31,7 @@ export default function DevelopmentLayout({ children }: { children: ReactNode })
             />
             <p className="font-display text-lg font-extrabold tracking-tight">
               <span className="text-brand-navy">Website</span>{" "}
-              <span className="text-brand-purple">Development</span>
+              <span className="text-brand-cyan-ink">Development</span>
               <span className="mt-0.5 block text-[0.625rem] font-semibold tracking-[0.22em] text-brand-navy/60 uppercase">
                 Integrity Swift
               </span>

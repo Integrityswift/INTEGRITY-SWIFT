@@ -1,4 +1,3 @@
-import Image from "next/image";
 import Link from "next/link";
 
 const EXPLORE_LINKS = [
@@ -25,13 +24,10 @@ export function MainFooter() {
       <div aria-hidden="true" className="swift-stripes h-2.5 w-full" />
       <div className="mx-auto grid w-full max-w-7xl gap-10 px-5 pt-14 sm:px-8 md:grid-cols-3">
         <div>
-          <Image
-            src="/brand/logo-transparent.png"
-            alt="Integrity Swift"
-            width={484}
-            height={169}
-            className="h-11 w-auto sm:h-12"
-          />
+          <p className="font-display text-2xl font-extrabold tracking-tight">
+            <span className="text-white">Integrity</span>{" "}
+            <span className="text-brand-teal">Swift</span>
+          </p>
           <p className="mt-3 max-w-xs text-sm leading-relaxed text-brand-ice/75">
             Built with Integrity. Designed for Progress.
           </p>

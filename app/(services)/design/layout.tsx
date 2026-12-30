@@ -16,7 +16,7 @@ const DESIGN_NAV = [
 export default function DesignLayout({ children }: { children: ReactNode }) {
   return (
     <div className="flex flex-1 flex-col">
-      <header className="bg-brand-purple text-white shadow-[0_3px_0_0_var(--color-brand-teal)]">
+      <header className="bg-white text-brand-navy shadow-[0_3px_0_0_var(--color-brand-teal)]">
         <div className="mx-auto flex w-full max-w-7xl flex-wrap items-center justify-between gap-3 px-5 py-4 sm:px-8">
           <div className="flex items-center gap-3">
             <Image
@@ -28,9 +28,9 @@ export default function DesignLayout({ children }: { children: ReactNode }) {
               className="h-9 w-auto"
             />
             <p className="font-display text-lg font-extrabold tracking-tight">
-              <span className="text-white">Website</span>{" "}
-              <span className="text-brand-teal">Design</span>
-              <span className="mt-0.5 block text-[0.625rem] font-semibold tracking-[0.22em] text-brand-ice/70 uppercase">
+              <span className="text-brand-navy">Website</span>{" "}
+              <span className="text-brand-purple">Design</span>
+              <span className="mt-0.5 block text-[0.625rem] font-semibold tracking-[0.22em] text-brand-navy/55 uppercase">
                 Integrity Swift
               </span>
             </p>
@@ -41,7 +41,7 @@ export default function DesignLayout({ children }: { children: ReactNode }) {
                 <li key={item.label}>
                   <Link
                     href={item.href}
-                    className="inline-flex min-h-11 items-center px-3.5 text-sm font-semibold text-brand-ice/85 transition-colors hover:bg-white/10 hover:text-brand-teal"
+                    className="inline-flex min-h-11 items-center px-3.5 text-sm font-semibold text-brand-navy/80 transition-colors hover:bg-brand-purple hover:text-white"
                   >
                     {item.label}
                   </Link>
