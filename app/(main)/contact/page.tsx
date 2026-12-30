@@ -8,6 +8,8 @@ import {
   CONTACT_EMAIL,
   CONTACT_PHONES,
   WHATSAPP_DISPLAY,
+  WHATSAPP_UK_DISPLAY,
+  whatsappUkLink,
   whatsappLink,
 } from "@/lib/data/contact";
 import {
@@ -114,7 +116,18 @@ export default async function ContactPage({
             {WHATSAPP_DISPLAY}
           </a>
           <p className="mt-1 text-xs text-brand-navy/60">
-            Tap to chat on WhatsApp
+            Nigeria — tap to chat
+          </p>
+          <a
+            href={whatsappUkLink()}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="mt-3 block font-display text-sm font-bold text-brand-navy transition-colors hover:text-brand-purple"
+          >
+            {WHATSAPP_UK_DISPLAY}
+          </a>
+          <p className="mt-1 text-xs text-brand-navy/60">
+            United Kingdom — tap to chat
           </p>
         </div>
       </div>

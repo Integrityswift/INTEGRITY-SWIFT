@@ -32,3 +32,14 @@ export function whatsappLink(message?: string): string {
   if (!message) return WHATSAPP_SHORT_LINK;
   return `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
 }
+
+/** The UK line also has WhatsApp (founder-confirmed 30 Dec 2026). No wa.link
+ * short link supplied for it yet, so chats use a wa.me prefilled link. */
+export const WHATSAPP_UK_NUMBER = "447865764354";
+export const WHATSAPP_UK_DISPLAY = "+44 7865 764354";
+
+export function whatsappUkLink(
+  message: string = WHATSAPP_DEFAULT_MESSAGE,
+): string {
+  return `https://wa.me/${WHATSAPP_UK_NUMBER}?text=${encodeURIComponent(message)}`;
+}

@@ -10,6 +10,8 @@ import {
   CONTACT_EMAIL,
   CONTACT_PHONES,
   WHATSAPP_DISPLAY,
+  WHATSAPP_UK_DISPLAY,
+  whatsappUkLink,
   whatsappLink,
 } from "@/lib/data/contact";
 
@@ -368,6 +370,19 @@ export default function HomePage() {
                 className="text-white underline-offset-4 transition-colors hover:text-brand-teal hover:underline"
               >
                 {WHATSAPP_DISPLAY}
+              </a>
+            </li>
+            <li>
+              <span className="mr-2.5 text-xs font-bold tracking-[0.2em] text-brand-teal uppercase">
+                WhatsApp UK
+              </span>
+              <a
+                href={whatsappUkLink()}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-white underline-offset-4 transition-colors hover:text-brand-teal hover:underline"
+              >
+                {WHATSAPP_UK_DISPLAY}
               </a>
             </li>
           </ul>
