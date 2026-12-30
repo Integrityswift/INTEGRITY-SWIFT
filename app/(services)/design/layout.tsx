@@ -19,16 +19,14 @@ export default function DesignLayout({ children }: { children: ReactNode }) {
       <header className="bg-brand-purple text-white shadow-[0_3px_0_0_var(--color-brand-teal)]">
         <div className="mx-auto flex w-full max-w-7xl flex-wrap items-center justify-between gap-3 px-5 py-4 sm:px-8">
           <div className="flex items-center gap-3">
-            <span className="inline-flex bg-white px-2.5 py-1.5">
-              <Image
-                src="/brand/logo-transparent.png"
-                alt="Integrity Swift"
-                width={484}
-                height={169}
-                priority
-                className="h-8 w-auto"
-              />
-            </span>
+            <Image
+              src="/brand/logo-transparent.png"
+              alt="Integrity Swift"
+              width={484}
+              height={169}
+              priority
+              className="h-9 w-auto"
+            />
             <p className="font-display text-lg font-extrabold tracking-tight">
               <span className="text-white">Website</span>{" "}
               <span className="text-brand-teal">Design</span>

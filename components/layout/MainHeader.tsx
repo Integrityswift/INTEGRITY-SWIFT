@@ -26,13 +26,12 @@ export function MainHeader() {
         Skip to content
       </a>
       <div className="mx-auto flex w-full max-w-7xl items-center justify-between px-5 py-3 sm:px-8">
-        {/* Official logo (founder-supplied). The artwork is purple + turquoise,
-            so on the purple header it sits in a white panel — placed directly
-            on purple, the purple half of the mark would disappear. */}
+        {/* Official logo with transparent background (founder-supplied lockup;
+            background removed per founder direction). */}
         <Link
           href="/"
           aria-label="Integrity Swift — home"
-          className="inline-flex bg-white px-3 py-2"
+          className="inline-flex"
         >
           <Image
             src="/brand/logo-transparent.png"
