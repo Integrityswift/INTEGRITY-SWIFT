@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import { Breadcrumbs } from "@/components/layout/Breadcrumbs";
 import { EnquiryForm } from "@/components/forms/EnquiryForm";
 import { Container } from "@/components/ui/Container";
@@ -113,7 +114,7 @@ export default async function ContactPage({
             {WHATSAPP_DISPLAY}
           </a>
           <p className="mt-1 text-xs text-brand-navy/60">
-            Tap to chat — message prefilled
+            Tap to chat on WhatsApp
           </p>
         </div>
       </div>
@@ -131,6 +132,18 @@ export default async function ContactPage({
             accent="purple"
             aspectClassName="aspect-[4/5]"
           />
+          <figure className="mt-6 border-2 border-brand-navy bg-white p-5 text-center">
+            <Image
+              src="/images/whatsapp-qr.png"
+              alt="QR code to start a WhatsApp chat with Integrity Swift"
+              width={360}
+              height={360}
+              className="mx-auto h-auto w-40"
+            />
+            <figcaption className="mt-3 font-display text-sm font-bold text-brand-navy">
+              Scan to chat on WhatsApp
+            </figcaption>
+          </figure>
         </div>
       </div>
 
