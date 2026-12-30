@@ -67,3 +67,13 @@ The founder supplied the official logo lockup (`IntegritySwift` shield mark) and
 - Source file saved unaltered as `public/brand/logo-header-source.png` (584×239 PNG, SHA-256 `1c86c00fce8ab330d25b36793d29ad849f8890ed6c1fb2a6be3fe1c8a24df928`). It has an opaque near-white background, not transparency.
 - A transparent derivative was produced by removing only the background (`public/brand/logo-transparent.png`, 484×169 after trimming padding). Artwork pixels, colours and proportions are untouched — no recolouring, redrawing or stretching.
 - Placement (updated same day, founder direction): logo background removed, and headers changed to a light colour so the full logo shows — the transparent lockup sits directly (no background box) in the white main header and white Design/Development sub-headers, and on the Ice Translation sub-header. The purple footer keeps the typographic wordmark (white/teal), which reads correctly on purple; the logo image itself is reserved for the light headers.
+
+## Addendum 2 — Founder reference design adopted for homepage hero + header (2026-12-30)
+
+The founder supplied a reference screenshot (light portfolio layout: headline left, frosted visual card with floating chips right, wave lines, purple CTA in the header) and directed "use the design as reference". Adopted into the homepage hero and main header only:
+
+- Light Ice hero with soft purple/turquoise glows and wave-line SVG; headline left (existing tagline copy retained), frosted rounded logo card right with gradient glow.
+- Floating chips carry only honest facts ("Founder-led studio — Design · Development · Translation" and "EN · JA · TH — Translation, both ways"). The reference's invented metrics (99.8% success, 14+ projects) and fake project cards were **not** adopted — no fabricated claims.
+- Header nav now ends in a purple "Let's Connect" button (→ /contact), replacing the plain Contact text link (mobile row likewise).
+- The shield-only crop was tested and rejected: the swoosh overlaps the wordmark horizontally, so any rectangle crop either clips the wing tips or includes letter fragments. The full lockup is used in the card instead — complete and uncropped.
+- Body sections keep the approved angular system (index rows, timelines, colour fields); the reference informed the hero/header presentation, not a whole-site reskin.

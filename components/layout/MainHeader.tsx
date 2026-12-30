@@ -7,7 +7,6 @@ const NAV_LINKS = [
   { label: "Services", href: "/services" },
   { label: "Work", href: "/work" },
   { label: "Insights", href: "/insights" },
-  { label: "Contact", href: "/contact" },
 ] as const;
 
 /**
@@ -54,6 +53,14 @@ export function MainHeader() {
                 </Link>
               </li>
             ))}
+            <li>
+              <Link
+                href="/contact"
+                className="wing-btn inline-flex min-h-11 items-center bg-brand-purple px-5 text-sm font-bold text-white transition-colors hover:bg-brand-teal hover:text-brand-navy"
+              >
+                Let&apos;s Connect
+              </Link>
+            </li>
           </ul>
         </nav>
       </div>
@@ -74,6 +81,14 @@ export function MainHeader() {
               </Link>
             </li>
           ))}
+          <li className="shrink-0">
+            <Link
+              href="/contact"
+              className="wing-btn inline-flex min-h-11 items-center bg-brand-purple px-4 text-sm font-bold whitespace-nowrap text-white"
+            >
+              Let&apos;s Connect
+            </Link>
+          </li>
         </ul>
       </nav>
 

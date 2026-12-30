@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import { Button } from "@/components/ui/Button";
 import { Container } from "@/components/ui/Container";
@@ -64,56 +65,89 @@ export default function HomePage() {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(websiteJsonLd(siteUrl)) }}
       />
-      {/* Hero — purple field, oversized type, outlined ghost word */}
-      <section id="top" className="relative overflow-hidden bg-brand-purple text-white">
-        <p
+      {/* Hero — light reference layout: headline left, frosted logo card right */}
+      <section id="top" className="relative overflow-hidden bg-brand-ice text-brand-navy">
+        <div
           aria-hidden="true"
-          className="ghost-outline ghost-outline-white pointer-events-none absolute -right-4 -bottom-8 hidden font-display text-[13rem] leading-none font-extrabold tracking-tight select-none lg:block"
+          className="pointer-events-none absolute -top-40 -left-40 h-96 w-96 rounded-full bg-brand-purple/10 blur-3xl"
+        />
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute top-1/3 -right-40 h-[28rem] w-[28rem] rounded-full bg-brand-teal/20 blur-3xl"
+        />
+        <svg
+          aria-hidden="true"
+          className="pointer-events-none absolute right-0 bottom-0 h-56 w-full text-brand-purple/10"
+          viewBox="0 0 1440 220"
+          preserveAspectRatio="none"
+          fill="none"
         >
-          SWIFT
-        </p>
-        <Container className="relative grid items-center gap-14 py-16 sm:py-20 lg:grid-cols-12 lg:py-24">
-          <div className="lg:col-span-7">
-            <p className="flex items-center gap-2.5 text-xs font-bold tracking-[0.2em] text-brand-teal uppercase">
+          <path
+            d="M-40 140 C 240 60, 480 200, 760 120 S 1240 40, 1480 120"
+            stroke="currentColor"
+            strokeWidth="2"
+          />
+          <path
+            d="M-40 180 C 260 100, 520 220, 800 150 S 1260 80, 1480 160"
+            stroke="currentColor"
+            strokeWidth="2"
+            className="text-brand-teal/25"
+          />
+        </svg>
+        <Container className="relative grid items-center gap-16 py-16 sm:py-20 lg:grid-cols-12 lg:py-24">
+          <div className="lg:col-span-6">
+            <p className="flex items-center gap-2.5 text-xs font-bold tracking-[0.2em] text-brand-purple uppercase">
               <span aria-hidden="true" className="inline-block h-2.5 w-2.5 bg-brand-teal" />
               Integrity Swift · Creative Technology Studio
             </p>
-            <h1 className="mt-6 font-display text-5xl leading-[1.04] font-extrabold tracking-tight text-balance sm:text-6xl lg:text-7xl">
-              Built with Integrity.
-              <span className="block">
-                Designed for <span className="text-brand-teal">Progress.</span>
-              </span>
+            <h1 className="mt-6 font-display text-5xl leading-[1.05] font-extrabold tracking-tight text-balance sm:text-6xl lg:text-7xl">
+              Built with Integrity. Designed for{" "}
+              <span className="text-brand-purple">Progress.</span>
             </h1>
-            <div aria-hidden="true" className="mt-8 flex h-1.5 w-28">
-              <span className="w-16 bg-brand-teal" />
-              <span className="flex-1 bg-white" />
-            </div>
-            <p className="mt-8 max-w-2xl text-lg leading-relaxed text-brand-ice/90">
+            <p className="mt-6 max-w-xl text-lg leading-relaxed text-brand-navy/75">
               Integrity Swift is a founder-led creative technology studio
               offering website design, website development and translation
               services — considered work, delivered with integrity.
             </p>
-            <div className="mt-10 flex flex-wrap gap-4">
-              <Button href="/services" variant="accent">
-                Explore services
-              </Button>
-              <Button href="/about" variant="inverse">
+            <div className="mt-9 flex flex-wrap gap-4">
+              <Button href="/services">Explore services</Button>
+              <Button href="/about" variant="secondary">
                 Meet the founder
               </Button>
             </div>
           </div>
 
-          <div className="lg:col-span-5">
-            <MediaFrame
-              src="/brand/logo.webp"
-              alt="Integrity Swift logo — purple and turquoise shield with swift wing"
-              width={700}
-              height={500}
-              priority
-              accent="teal"
-              captionClassName="text-brand-ice/80"
-              caption="The official Integrity Swift logo, preserved at its native proportions."
-            />
+          <div className="lg:col-span-6">
+            <div className="relative mx-auto max-w-lg lg:max-w-none">
+              <div
+                aria-hidden="true"
+                className="absolute -inset-5 rounded-[2.5rem] bg-gradient-to-tr from-brand-purple/25 via-transparent to-brand-teal/30 blur-2xl"
+              />
+              <div className="relative flex items-center justify-center rounded-[2rem] border border-brand-navy/10 bg-white/70 px-8 py-14 shadow-[0_24px_60px_-24px_rgba(89,22,187,0.35)] backdrop-blur sm:px-14 sm:py-16">
+                <Image
+                  src="/brand/logo-transparent.png"
+                  alt="Integrity Swift logo — purple and turquoise shield with swift wing"
+                  width={484}
+                  height={169}
+                  priority
+                  className="h-36 w-auto sm:h-48"
+                />
+              </div>
+              <div className="absolute -bottom-6 left-2 rounded-2xl border border-brand-navy/10 bg-white px-4 py-3 shadow-lg sm:-left-6">
+                <p className="font-display text-sm font-extrabold text-brand-purple">
+                  Founder-led studio
+                </p>
+                <p className="text-xs text-brand-navy/60">
+                  Design · Development · Translation
+                </p>
+              </div>
+              <div className="absolute -top-5 right-2 rounded-2xl border border-brand-navy/10 bg-white px-4 py-3 shadow-lg sm:-right-4">
+                <p className="font-display text-sm font-extrabold text-brand-cyan-ink">
+                  EN · JA · TH
+                </p>
+                <p className="text-xs text-brand-navy/60">Translation, both ways</p>
+              </div>
+            </div>
           </div>
         </Container>
       </section>
