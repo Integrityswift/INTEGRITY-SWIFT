@@ -1,55 +1,311 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { Breadcrumbs } from "@/components/layout/Breadcrumbs";
+import { FaqAccordion } from "@/components/sections/FaqAccordion";
 import { Button } from "@/components/ui/Button";
 import { Container } from "@/components/ui/Container";
-import { EmptyState } from "@/components/ui/EmptyState";
+import { SectionHeading } from "@/components/ui/SectionHeading";
+import { StatusPill } from "@/components/ui/StatusPill";
+import {
+  CRM_INTEGRATION_CATEGORIES,
+  DEVELOPMENT_PLATFORMS,
+  DEVELOPMENT_SOLUTIONS,
+} from "@/lib/data/development";
+import { DESIGN_INDUSTRIES } from "@/lib/data/platforms";
 
 export const metadata: Metadata = {
-  title: "Website Development — Coming Soon",
+  title: "Website Development",
   description:
-    "The Integrity Swift development experience is in preparation. Website development enquiries are welcome now.",
-  robots: { index: false, follow: true },
+    "Website development services by Integrity Swift across Next.js, React, WordPress, Wix, Wix Studio, Shopify, Squarespace and GoDaddy — custom functionality, e-commerce, payments, booking, API & CRM integrations, technical SEO and maintenance.",
+  alternates: { canonical: "/development" },
 };
 
-/** Placeholder until the full Sprint 5 development experience. */
+const PROCESS_STEPS = [
+  {
+    step: "01",
+    title: "Discover & scope",
+    text: "Requirements, platforms and integrations are mapped honestly — including what a platform can and cannot do — before any build begins.",
+  },
+  {
+    step: "02",
+    title: "Architecture & setup",
+    text: "The technical foundation is chosen deliberately: stack, hosting, domain, analytics and security basics.",
+  },
+  {
+    step: "03",
+    title: "Build & integrate",
+    text: "Features are built incrementally and integrations connected and tested one by one — no big-bang surprises.",
+  },
+  {
+    step: "04",
+    title: "Test & optimise",
+    text: "Devices, browsers, forms, payments and performance are checked properly before launch, not after.",
+  },
+  {
+    step: "05",
+    title: "Launch & maintain",
+    text: "Launch with handover and monitoring; maintenance arrangements keep things updated and secure.",
+  },
+] as const;
+
+const DEV_FAQS = [
+  {
+    question: "Which platforms can you develop on?",
+    answer:
+      "Next.js, React, WordPress, Wix, Wix Studio, Shopify, Squarespace and GoDaddy. The right choice depends on the functionality you need — we will recommend honestly, including when a simpler platform is genuinely enough.",
+  },
+  {
+    question: "Can you connect my CRM or booking tool?",
+    answer:
+      "Where the platform supports it, yes — forms can feed CRMs, booking tools, email platforms and payment providers, with confirmations and notifications handled automatically. Specific integrations are confirmed during discovery, before we commit to them.",
+  },
+  {
+    question: "Do you only advertise integrations you can actually implement?",
+    answer:
+      "Yes. Every integration we describe is one we can implement and test on the relevant platform. If something is not feasible or not advisable on your stack, we will say so during scoping rather than promise it.",
+  },
+  {
+    question: "Can you fix or extend my existing website?",
+    answer:
+      "Often, yes — troubleshooting, performance work and added functionality are part of the service. We start with an honest assessment of the current site, including when a rebuild would serve you better than patches.",
+  },
+  {
+    question: "What about technical SEO and performance?",
+    answer:
+      "Both are built in, not bolted on: semantic structure, metadata, sitemap/robots, image optimisation and sensible caching, with performance checked before launch.",
+  },
+  {
+    question: "Who maintains the site after launch?",
+    answer:
+      "You can manage content yourself on most platforms — we will show you how. Maintenance arrangements for updates, backups and small changes are available if you would rather hand that over.",
+  },
+] as const;
+
+const CAPABILITY_ROWS = [
+  ["Custom functionality", "CMS & content"],
+  ["E-commerce & payments", "Booking systems"],
+  ["API & CRM integrations", "Forms & lead capture"],
+  ["Email & notifications", "Technical SEO"],
+  ["Performance", "Maintenance & support"],
+] as const;
+
 export default function DevelopmentPage() {
   return (
-    <main className="flex flex-1 flex-col">
-      <Container className="py-12 sm:py-16 lg:py-20">
-        <Breadcrumbs
-          items={[
-            { label: "Home", href: "/" },
-            { label: "Website Development" },
-          ]}
-        />
-        <div className="mt-10 max-w-3xl">
-          <p className="text-xs font-semibold tracking-[0.18em] text-brand-cyan-ink uppercase">
-            Website Development · Integrity Swift
-          </p>
-          <h1 className="mt-4 font-display text-4xl font-extrabold tracking-tight text-balance text-brand-navy sm:text-5xl">
-            The development experience is being built
-          </h1>
-          <p className="mt-5 text-lg leading-relaxed text-brand-navy/80">
-            A dedicated, engineering-led experience — capabilities,
-            platforms, filtered portfolio and process — arrives in the next
-            sprint. Development enquiries are welcome in the meantime.
-          </p>
-        </div>
-        <div className="mt-10 max-w-3xl">
-          <EmptyState title="Coming next: website development">
-            <p>
-              Next.js, React, WordPress, Wix, Wix Studio, Shopify,
-              Squarespace and GoDaddy development — with integrations,
-              performance and maintenance covered in depth.
+    <>
+      {/* Hero — structured, technical */}
+      <section className="border-b border-brand-navy/10 bg-brand-ice">
+        <Container className="py-16 sm:py-20 lg:py-24">
+          <Breadcrumbs
+            items={[
+              { label: "Home", href: "/" },
+              { label: "Services", href: "/services" },
+              { label: "Website Development" },
+            ]}
+          />
+          <div className="mt-10 grid gap-12 lg:grid-cols-12">
+            <div className="lg:col-span-7">
+              <p className="text-xs font-semibold tracking-[0.18em] text-brand-cyan-ink uppercase">
+                Website Development · Integrity Swift
+              </p>
+              <h1 className="mt-5 font-display text-4xl leading-[1.06] font-extrabold tracking-tight text-balance text-brand-navy sm:text-6xl">
+                Websites, engineered properly.
+              </h1>
+              <p className="mt-6 max-w-2xl text-lg leading-relaxed text-brand-navy/80">
+                Integrity Swift develops websites on Next.js, React,
+                WordPress, Wix, Wix Studio, Shopify, Squarespace and GoDaddy
+                — clean architecture, tested integrations, and code your
+                business can rely on.
+              </p>
+              <div className="mt-9 flex flex-wrap gap-4">
+                <Button href="/contact?service=website-development">
+                  Start a development project
+                </Button>
+                <Button href="/development/work" variant="secondary">
+                  View development projects
+                </Button>
+              </div>
+            </div>
+            <aside className="lg:col-span-5" aria-label="Development capabilities at a glance">
+              <div className="overflow-hidden rounded-lg border border-brand-navy/15 bg-brand-navy text-brand-ice">
+                <p className="border-b border-white/10 px-6 py-4 text-xs font-semibold tracking-[0.18em] text-brand-teal uppercase">
+                  Capability matrix
+                </p>
+                <dl>
+                  {CAPABILITY_ROWS.map(([left, right]) => (
+                    <div
+                      key={left}
+                      className="grid grid-cols-2 divide-x divide-white/10 border-b border-white/10 text-sm last:border-b-0"
+                    >
+                      <dt className="px-5 py-3.5 font-medium">{left}</dt>
+                      <dd className="px-5 py-3.5 text-brand-ice/75">{right}</dd>
+                    </div>
+                  ))}
+                </dl>
+              </div>
+            </aside>
+          </div>
+        </Container>
+      </section>
+
+      {/* Platforms & solutions */}
+      <section id="platforms" aria-labelledby="dev-platforms-heading">
+        <Container className="py-16 sm:py-20">
+          <SectionHeading
+            eyebrow="Platforms & development solutions"
+            title="Built on the right platform"
+            description="From custom Next.js and React builds to WordPress, Wix, Shopify and beyond — choose by what your site needs to do."
+          />
+          <h2 id="dev-platforms-heading" className="sr-only">
+            Supported development platforms
+          </h2>
+          <ul className="mt-12 grid gap-x-8 gap-y-12 sm:grid-cols-2 lg:grid-cols-4">
+            {DEVELOPMENT_PLATFORMS.map((platform, index) => (
+              <li key={platform.slug} className="border-t-2 border-brand-cyan pt-6">
+                <p className="text-xs font-semibold tracking-[0.18em] text-brand-navy/45">
+                  {String(index + 1).padStart(2, "0")}
+                </p>
+                <h3 className="mt-2 font-display text-lg font-bold text-brand-navy">
+                  <Link
+                    href={`/development/platforms/${platform.slug}`}
+                    className="underline-offset-4 hover:text-brand-cyan-ink hover:underline"
+                  >
+                    {platform.name}
+                  </Link>
+                </h3>
+                <p className="mt-1 text-sm font-medium text-brand-cyan-ink">
+                  {platform.tagline}
+                </p>
+                <p className="mt-3 text-[0.9375rem] leading-relaxed text-brand-navy/75">
+                  {platform.description}
+                </p>
+                <Link
+                  href={`/development/platforms/${platform.slug}`}
+                  className="mt-4 inline-flex min-h-11 items-center text-sm font-semibold text-brand-cyan-ink underline-offset-4 hover:underline"
+                >
+                  Explore {platform.name} development →
+                </Link>
+              </li>
+            ))}
+          </ul>
+
+          <h3 className="mt-20 font-display text-2xl font-bold tracking-tight text-brand-navy">
+            Development solutions
+          </h3>
+          <ul className="mt-8 grid gap-x-8 gap-y-3 sm:grid-cols-2 lg:grid-cols-3">
+            {DEVELOPMENT_SOLUTIONS.map((solution) => (
+              <li key={solution} className="border-t border-brand-navy/15 pt-4">
+                <span aria-hidden="true" className="mr-2 font-semibold text-brand-cyan-ink">—</span>
+                <span className="text-[0.9375rem] font-medium text-brand-navy/85">{solution}</span>
+              </li>
+            ))}
+          </ul>
+
+          <div className="mt-14">
+            <p className="text-xs font-semibold tracking-[0.14em] text-brand-navy/60 uppercase">
+              Industries we develop for
             </p>
-          </EmptyState>
-        </div>
-        <div className="mt-10">
-          <Button href="/contact?service=website-development">
-            Enquire about development
-          </Button>
-        </div>
-      </Container>
-    </main>
+            <ul className="mt-3 flex flex-wrap gap-2" aria-label="Industries we develop for">
+              {DESIGN_INDUSTRIES.map((industry) => (
+                <li key={industry}>
+                  <StatusPill tone="muted">{industry}</StatusPill>
+                </li>
+              ))}
+            </ul>
+            <p className="mt-4 max-w-2xl text-sm leading-relaxed text-brand-navy/65">
+              General development capability across sectors — as projects are
+              published, filter by industry to see relevant evidence.
+            </p>
+          </div>
+        </Container>
+      </section>
+
+      {/* CRM & Integrations — distinct dark band */}
+      <section id="integrations" aria-labelledby="integrations-heading" className="bg-brand-navy text-brand-ice">
+        <Container className="py-16 sm:py-20 lg:py-24">
+          <p className="text-xs font-semibold tracking-[0.18em] text-brand-teal uppercase">
+            CRM & integrations
+          </p>
+          <h2
+            id="integrations-heading"
+            className="mt-4 max-w-3xl font-display text-3xl font-bold tracking-tight text-balance text-white sm:text-4xl"
+          >
+            Connected, tested, supportable
+          </h2>
+          <p className="mt-5 max-w-3xl text-base leading-relaxed text-brand-ice/80 sm:text-lg">
+            A website earns its keep when it connects: enquiries into your
+            CRM, payments handled securely, bookings confirmed automatically.
+            We only advertise integrations we can genuinely implement and
+            test on your platform — specific tools are confirmed during
+            discovery, before anything is promised.
+          </p>
+
+          <ul className="mt-12 grid gap-x-8 gap-y-10 sm:grid-cols-2 lg:grid-cols-3">
+            {CRM_INTEGRATION_CATEGORIES.map((category) => (
+              <li key={category.title} className="border-t border-white/15 pt-6">
+                <h3 className="font-display text-lg font-bold text-white">{category.title}</h3>
+                <p className="mt-2 text-sm leading-relaxed text-brand-ice/75">{category.text}</p>
+              </li>
+            ))}
+          </ul>
+
+          <div className="mt-12 flex flex-wrap items-center gap-4 rounded-lg border border-white/15 bg-white/5 px-6 py-6">
+            <p className="text-sm leading-relaxed text-brand-ice/85">
+              <strong className="text-white">Our rule:</strong> if an integration can&rsquo;t be
+              implemented and tested reliably on your stack, we&rsquo;ll tell you during scoping —
+              and suggest the closest workable alternative.
+            </p>
+          </div>
+        </Container>
+      </section>
+
+      {/* Process + FAQs */}
+      <section id="process" aria-labelledby="dev-process-heading">
+        <Container className="py-16 sm:py-20">
+          <SectionHeading
+            eyebrow="Process & FAQs"
+            title="How a development project runs"
+            description="Scoped honestly, built incrementally, tested properly — no big-bang launches."
+          />
+          <h2 id="dev-process-heading" className="sr-only">
+            Website development process
+          </h2>
+          <ol className="mt-12 grid gap-x-8 gap-y-10 sm:grid-cols-2 lg:grid-cols-5">
+            {PROCESS_STEPS.map((step) => (
+              <li key={step.step} className="border-t-2 border-brand-cyan pt-5">
+                <p className="font-display text-sm font-extrabold tracking-[0.2em] text-brand-cyan-ink">
+                  {step.step}
+                </p>
+                <h3 className="mt-2 font-display text-base font-bold text-brand-navy">{step.title}</h3>
+                <p className="mt-2 text-sm leading-relaxed text-brand-navy/75">{step.text}</p>
+              </li>
+            ))}
+          </ol>
+
+          <div className="mt-20">
+            <h3 className="font-display text-2xl font-bold tracking-tight text-brand-navy">
+              Development FAQs
+            </h3>
+            <div className="mt-8">
+              <FaqAccordion items={[...DEV_FAQS]} />
+            </div>
+          </div>
+
+          <div className="mt-16 flex flex-col items-start justify-between gap-6 rounded-lg border-2 border-brand-cyan bg-white px-6 py-10 sm:flex-row sm:items-center sm:px-10">
+            <div>
+              <h3 className="font-display text-2xl font-bold tracking-tight text-brand-navy">
+                Have something to build — or fix?
+              </h3>
+              <p className="mt-2 max-w-xl text-sm leading-relaxed text-brand-navy/70">
+                Tell us what the website needs to do (or stop doing). We&rsquo;ll
+                scope it honestly and tell you the best platform and approach.
+              </p>
+            </div>
+            <Button href="/contact?service=website-development" className="shrink-0">
+              Start a development project
+            </Button>
+          </div>
+        </Container>
+      </section>
+    </>
   );
 }

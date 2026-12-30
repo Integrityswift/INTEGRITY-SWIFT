@@ -5,7 +5,11 @@ import type { ProjectSummary } from "@/lib/data/projects";
 
 /** Portfolio card linking to the canonical case study at /work/[slug]. */
 export function ProjectCard({ project }: { project: ProjectSummary }) {
-  const tags = [...project.platforms, ...project.industries].slice(0, 3);
+  const tags = [
+    ...(project.solutions ?? []),
+    ...project.platforms,
+    ...project.industries,
+  ].slice(0, 3);
 
   return (
     <article className="group">

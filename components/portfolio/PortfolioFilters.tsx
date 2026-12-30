@@ -10,6 +10,8 @@ interface PortfolioFiltersProps {
   platforms: readonly string[];
   industries: readonly string[];
   projectTypes: readonly string[];
+  /** Optional solution dimension (development experience). */
+  solutions?: readonly string[];
   emptyTitle: string;
   emptyMessage: string;
 }
@@ -18,7 +20,7 @@ const selectClasses =
   "mt-1.5 w-full min-h-11 rounded border border-brand-navy/25 bg-white px-3 py-2 text-sm text-brand-navy focus:border-brand-cyan-ink focus:outline-none focus:ring-2 focus:ring-brand-cyan/40";
 
 /**
- * Client-side portfolio filtering (platform / industry / project type).
+ * Client-side portfolio filtering (platform / solution / industry / type).
  * Sprint 7 moves querying server-side against Supabase; the UI contract
  * stays the same.
  */
@@ -27,10 +29,12 @@ export function PortfolioFilters({
   platforms,
   industries,
   projectTypes,
+  solutions,
   emptyTitle,
   emptyMessage,
 }: PortfolioFiltersProps) {
   const [platform, setPlatform] = useState("");
+  const [solution, setSolution] = useState("");
   const [industry, setIndustry] = useState("");
   const [projectType, setProjectType] = useState("");
 
@@ -38,26 +42,32 @@ export function PortfolioFilters({
     () =>
       projects.filter((project) => {
         if (platform && !project.platforms.includes(platform)) return false;
+        if (solution && !project.solutions?.includes(solution)) return false;
         if (industry && !project.industries.includes(industry)) return false;
         if (projectType && project.projectType !== projectType) return false;
         return true;
       }),
-    [projects, platform, industry, projectType],
+    [projects, platform, solution, industry, projectType],
   );
 
-  const hasActiveFilters = Boolean(platform || industry || projectType);
+  const hasActiveFilters = Boolean(platform || solution || industry || projectType);
 
   function resetFilters() {
     setPlatform("");
+    setSolution("");
     setIndustry("");
     setProjectType("");
   }
+
+  const gridClass = solutions?.length
+    ? "grid gap-5 rounded-lg border border-brand-navy/10 bg-white px-5 py-6 sm:grid-cols-2 sm:px-6 lg:grid-cols-4"
+    : "grid gap-5 rounded-lg border border-brand-navy/10 bg-white px-5 py-6 sm:grid-cols-3 sm:px-6";
 
   return (
     <div>
       <form
         onSubmit={(event) => event.preventDefault()}
-        className="grid gap-5 rounded-lg border border-brand-navy/10 bg-white px-5 py-6 sm:grid-cols-3 sm:px-6"
+        className={gridClass}
         aria-label="Filter projects"
       >
         <div>
@@ -78,6 +88,28 @@ export function PortfolioFilters({
             ))}
           </select>
         </div>
+
+        {solutions?.length ? (
+          <div>
+            <label htmlFor="filter-solution" className="text-sm font-semibold text-brand-navy">
+              Solution
+            </label>
+            <select
+              id="filter-solution"
+              value={solution}
+              onChange={(event) => setSolution(event.target.value)}
+              className={selectClasses}
+            >
+              <option value="">All solutions</option>
+              {solutions.map((option) => (
+                <option key={option} value={option}>
+                  {option}
+                </option>
+              ))}
+            </select>
+          </div>
+        ) : null}
+
         <div>
           <label htmlFor="filter-industry" className="text-sm font-semibold text-brand-navy">
             Industry

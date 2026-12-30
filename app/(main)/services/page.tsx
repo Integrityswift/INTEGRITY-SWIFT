@@ -126,8 +126,9 @@ export default function ServicesPage() {
               </li>
             ))}
           </ul>
-          <div className="mt-8">
-            <Button href="/contact?service=website-development">
+          <div className="mt-8 flex flex-wrap gap-4">
+            <Button href="/development">Enter the Development experience</Button>
+            <Button href="/contact?service=website-development" variant="secondary">
               Enquire about Website Development
             </Button>
           </div>

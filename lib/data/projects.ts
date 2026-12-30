@@ -12,6 +12,8 @@ export interface ProjectSummary {
   shortDescription: string;
   services: string[];
   platforms: string[];
+  /** Development solution tags (e.g. "E-commerce development"). */
+  solutions?: string[];
   industries: string[];
   projectType: string;
   imageUrl?: string;
