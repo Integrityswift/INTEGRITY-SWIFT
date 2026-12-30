@@ -60,6 +60,14 @@ Source: `service-catalogue-source.pdf` — "Integrity Swift | Creative Technolog
 - **Translation:** six directions unchanged (already confirmed). Subject fields expanded to the catalogue's 28 fields, with its safeguard: healthcare/medical, legal/compliance, finance and medical-devices material only with qualified specialist translators and review. No specialist competence claimed beyond that.
 - **Structure/governance (catalogue §04):** already implemented — three route-based experiences, one central portfolio database, reviews pending until verified, genuine evidence only.
 
+## Contact details (confirmed 30 December 2026)
+
+- Email: bolarinwatobiloba35@gmail.com
+- Phone (Nigeria): +234 808 259 7481
+- Phone (United Kingdom): +44 7865 764354
+
+Shown on `/contact` (direct-contact strip), the site footer (Contact column), the homepage contact band, and in the Organization JSON-LD. Single source: `lib/data/contact.ts`.
+
 ## Still awaiting founder confirmation
 
 - Activated translation solutions (document, website localisation, business, marketing, product listings, proofreading, editing, content localisation)
@@ -67,5 +75,5 @@ Source: `service-catalogue-source.pdf` — "Integrity Swift | Creative Technolog
 - Founder biography, experience, skills and certifications
 - Real portfolio projects and verified outcomes
 - Genuine testimonials and publication consent
-- Contact details, social profiles and official domain
+- Social profiles and official domain (contact details confirmed 30 December 2026 — see above)
 - Legal policy text

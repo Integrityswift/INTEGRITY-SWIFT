@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { CONTACT_EMAIL, CONTACT_PHONES } from "@/lib/data/contact";
 
 const EXPLORE_LINKS = [
   { label: "About", href: "/about" },
@@ -22,7 +23,7 @@ export function MainFooter() {
   return (
     <footer className="overflow-hidden bg-brand-purple text-brand-ice">
       <div aria-hidden="true" className="swift-stripes h-2.5 w-full" />
-      <div className="mx-auto grid w-full max-w-7xl gap-10 px-5 pt-14 sm:px-8 md:grid-cols-3">
+      <div className="mx-auto grid w-full max-w-7xl gap-10 px-5 pt-14 sm:px-8 md:grid-cols-4">
         <div>
           <p className="font-display text-2xl font-extrabold tracking-tight">
             <span className="text-white">Integrity</span>{" "}
@@ -64,6 +65,33 @@ export function MainFooter() {
                 >
                   {service.label}
                 </Link>
+              </li>
+            ))}
+          </ul>
+        </div>
+
+        <div>
+          <p className="text-xs font-bold tracking-[0.2em] text-brand-teal uppercase">
+            Contact
+          </p>
+          <ul className="mt-4 space-y-2.5 text-sm">
+            <li>
+              <a
+                href={`mailto:${CONTACT_EMAIL}`}
+                className="break-all text-brand-ice/85 transition-colors hover:text-brand-teal"
+              >
+                {CONTACT_EMAIL}
+              </a>
+            </li>
+            {CONTACT_PHONES.map((phone) => (
+              <li key={phone.href}>
+                <span className="text-brand-ice/60">{phone.label}: </span>
+                <a
+                  href={phone.href}
+                  className="text-brand-ice/85 transition-colors hover:text-brand-teal"
+                >
+                  {phone.display}
+                </a>
               </li>
             ))}
           </ul>
