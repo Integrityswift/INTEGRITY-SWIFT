@@ -108,9 +108,15 @@ const TRANSLATION_FAQS = [
 export default function TranslationPage() {
   return (
     <>
-      {/* Hero — editorial, document-led */}
-      <section className="border-b border-brand-navy/10">
-        <Container className="py-16 sm:py-20 lg:py-24">
+      {/* Hero — editorial, document-led, wing stripe */}
+      <section className="relative overflow-hidden bg-white">
+        <p
+          aria-hidden="true"
+          className="ghost-outline ghost-outline-purple pointer-events-none absolute top-16 right-0 hidden font-display text-8xl leading-none font-extrabold tracking-tight select-none xl:block"
+        >
+          EN·JA·TH
+        </p>
+        <Container className="relative py-16 sm:py-20 lg:py-24">
           <Breadcrumbs
             items={[
               { label: "Home", href: "/" },
@@ -119,14 +125,20 @@ export default function TranslationPage() {
             ]}
           />
           <div className="mt-12 max-w-4xl">
-            <p className="text-xs font-semibold tracking-[0.18em] text-brand-purple uppercase">
+            <p className="flex items-center gap-2.5 text-xs font-bold tracking-[0.2em] text-brand-purple uppercase">
+              <span aria-hidden="true" className="inline-block h-2.5 w-2.5 bg-brand-teal" />
               Translation Services · Integrity Swift
             </p>
-            <h1 className="mt-5 font-display text-4xl leading-[1.08] font-extrabold tracking-tight text-balance text-brand-navy sm:text-6xl">
-              Words, carried faithfully across languages.
+            <h1 className="mt-5 font-display text-5xl leading-[1.05] font-extrabold tracking-tight text-balance text-brand-navy sm:text-6xl lg:text-7xl">
+              Words, carried <span className="text-brand-purple">faithfully</span>{" "}
+              across languages.
             </h1>
-            <p className="mt-6 max-w-2xl text-lg leading-relaxed text-brand-navy/80">
-              Translation between <strong>English</strong>,{' '}
+            <div aria-hidden="true" className="mt-8 flex h-1.5 w-28">
+              <span className="w-16 bg-brand-teal" />
+              <span className="flex-1 bg-brand-purple" />
+            </div>
+            <p className="mt-7 max-w-2xl text-lg leading-relaxed text-brand-navy/80">
+              Translation between <strong>English</strong>,{" "}
               <strong>Japanese</strong> and <strong>Thai</strong> — accurate,
               natural and carefully reviewed, for documents, websites and
               everyday business communication.
@@ -139,11 +151,11 @@ export default function TranslationPage() {
             </div>
           </div>
 
-          <div className="mt-14 border-t border-brand-navy/10 pt-8">
-            <p className="text-xs font-semibold tracking-[0.14em] text-brand-navy/60 uppercase">
+          <div className="mt-14 border-t-2 border-brand-navy/10 pt-8">
+            <p className="text-xs font-bold tracking-[0.16em] text-brand-navy/60 uppercase">
               Confirmed language pairs
             </p>
-            <ul className="mt-4 flex flex-wrap gap-2" aria-label="Confirmed language pairs">
+            <ul className="mt-4 flex flex-wrap gap-2.5" aria-label="Confirmed language pairs">
               {LANGUAGE_PAIRS.map((pair) => (
                 <li key={pair.slug}>
                   <StatusPill tone="muted">{pair.label}</StatusPill>
@@ -152,13 +164,15 @@ export default function TranslationPage() {
             </ul>
           </div>
         </Container>
+        <div aria-hidden="true" className="swift-stripes relative h-2.5 w-full" />
       </section>
 
-      {/* Languages and industries */}
-      <section id="languages" aria-labelledby="languages-heading">
+      {/* Languages and industries — typographic rows */}
+      <section id="languages" aria-labelledby="languages-heading" className="bg-brand-ice">
         <Container className="py-16 sm:py-20">
           <SectionHeading
-            eyebrow="01 — Languages & industries"
+            index="01"
+            eyebrow="Languages & industries"
             title="Three languages, every direction between them"
             description="English, Japanese and Thai — translated both ways between each pairing, including directly between Japanese and Thai."
           />
@@ -166,13 +180,25 @@ export default function TranslationPage() {
             Languages and industries
           </h2>
 
-          <ul className="mt-12 grid gap-x-8 gap-y-10 sm:grid-cols-3">
-            {LANGUAGES.map((language) => (
-              <li key={language.name} className="border-t-2 border-brand-purple/70 pt-6">
-                <h3 className="font-display text-2xl font-bold text-brand-navy">
+          <ul className="mt-12 border-t-2 border-brand-navy/10">
+            {LANGUAGES.map((language, index) => (
+              <li
+                key={language.name}
+                className="relative grid items-baseline gap-3 border-b-2 border-brand-navy/10 py-8 sm:grid-cols-12"
+              >
+                <div
+                  aria-hidden="true"
+                  className={`absolute inset-y-0 left-0 w-2 ${
+                    index === 1 ? "bg-brand-teal" : "bg-brand-purple"
+                  }`}
+                />
+                <h3 className="pl-6 font-display text-3xl font-extrabold tracking-tight text-brand-navy sm:col-span-3 sm:pl-10 sm:text-4xl">
                   {language.name}
                 </h3>
-                <p className="mt-2 text-[0.9375rem] leading-relaxed text-brand-navy/75">
+                <p className="text-sm font-bold tracking-wide text-brand-cyan-ink uppercase sm:col-span-2 sm:pl-6">
+                  ↔ Both directions
+                </p>
+                <p className="max-w-2xl text-[0.9375rem] leading-relaxed text-brand-navy/75 sm:col-span-7">
                   {language.note}
                 </p>
               </li>
@@ -181,7 +207,7 @@ export default function TranslationPage() {
 
           <div className="mt-16 grid gap-10 lg:grid-cols-12">
             <div className="lg:col-span-5">
-              <h3 className="font-display text-xl font-bold text-brand-navy">
+              <h3 className="font-display text-xl font-extrabold tracking-tight text-brand-navy">
                 Common subject areas
               </h3>
               <p className="mt-3 text-[0.9375rem] leading-relaxed text-brand-navy/75">
@@ -200,7 +226,7 @@ export default function TranslationPage() {
               </ul>
               <Link
                 href="/translation/language-pairs"
-                className="mt-6 inline-flex min-h-11 items-center text-sm font-semibold text-brand-purple underline-offset-4 hover:underline"
+                className="mt-6 inline-flex min-h-11 items-center text-sm font-bold text-brand-purple underline-offset-4 hover:underline"
               >
                 See every confirmed language pair →
               </Link>
@@ -209,87 +235,119 @@ export default function TranslationPage() {
         </Container>
       </section>
 
-      {/* Solutions and samples */}
-      <section aria-labelledby="solutions-heading" className="border-y border-brand-navy/10 bg-white">
+      {/* Solutions and samples — purple field */}
+      <section aria-labelledby="solutions-heading" className="bg-brand-purple text-white">
         <Container className="py-16 sm:py-20">
           <SectionHeading
-            eyebrow="02 — Translation solutions & samples"
+            tone="light"
+            index="02"
+            eyebrow="Translation solutions & samples"
             title="Translation, shaped to the document"
             description="From single documents to whole websites — project types we can discuss, scoped and priced per enquiry."
           />
           <h2 id="solutions-heading" className="sr-only">
             Translation solutions
           </h2>
-          <ul className="mt-12 grid gap-x-8 gap-y-10 sm:grid-cols-2 lg:grid-cols-3">
+          <ul className="mt-10 grid gap-x-12 sm:grid-cols-2 lg:grid-cols-3">
             {TRANSLATION_SOLUTIONS.map((solution, index) => (
-              <li key={solution.title} className="border-t border-brand-navy/15 pt-5">
-                <h3 className="font-display text-base font-bold text-brand-navy">
-                  <span className="mr-2 text-brand-purple">
-                    {String(index + 1).padStart(2, "0")}
-                  </span>
-                  {solution.title}
-                </h3>
-                <p className="mt-2 text-sm leading-relaxed text-brand-navy/75">
-                  {solution.text}
-                </p>
+              <li key={solution.title} className="flex gap-4 border-b border-white/15 py-6">
+                <span
+                  aria-hidden="true"
+                  className="font-display text-xl leading-none font-extrabold text-brand-teal"
+                >
+                  {String(index + 1).padStart(2, "0")}
+                </span>
+                <div>
+                  <h3 className="font-display text-lg font-extrabold tracking-tight">
+                    {solution.title}
+                  </h3>
+                  <p className="mt-1.5 text-sm leading-relaxed text-brand-ice/85">
+                    {solution.text}
+                  </p>
+                </div>
               </li>
             ))}
           </ul>
 
-          <div className="mt-12 flex flex-col items-start justify-between gap-5 rounded-lg border border-brand-navy/10 bg-brand-ice px-6 py-7 sm:flex-row sm:items-center sm:px-8">
+          <div className="wing-panel mt-12 flex flex-col items-start justify-between gap-5 bg-brand-teal px-6 py-8 text-brand-navy sm:flex-row sm:items-center sm:px-10">
             <div>
-              <h3 className="font-display text-lg font-bold text-brand-navy">
+              <h3 className="font-display text-xl font-extrabold tracking-tight">
                 Samples, with permission
               </h3>
-              <p className="mt-1.5 max-w-xl text-sm leading-relaxed text-brand-navy/70">
+              <p className="mt-1.5 max-w-xl text-sm leading-relaxed text-brand-navy/85">
                 Translation samples are published only where the client has
                 given permission — confidential material is never shown.
               </p>
             </div>
-            <Button href="/translation/samples" variant="secondary" className="shrink-0">
+            <Button href="/translation/samples" className="shrink-0">
               Browse samples
             </Button>
           </div>
         </Container>
       </section>
 
-      {/* Workflow, QA, FAQs */}
-      <section id="workflow" aria-labelledby="workflow-heading">
+      {/* Workflow, QA, FAQs — timeline on white */}
+      <section id="workflow" aria-labelledby="workflow-heading" className="bg-white">
         <Container className="py-16 sm:py-20">
           <SectionHeading
-            eyebrow="03 — Workflow & quality"
+            index="03"
+            eyebrow="Workflow & quality"
             title="How a translation project runs"
             description="Clear steps, agreed pricing and a careful review before anything is delivered."
           />
           <h2 id="workflow-heading" className="sr-only">
             Translation workflow
           </h2>
-          <ol className="mt-12 grid gap-x-8 gap-y-10 sm:grid-cols-2 lg:grid-cols-5">
-            {WORKFLOW_STEPS.map((step) => (
-              <li key={step.step} className="border-t-2 border-brand-violet/80 pt-5">
-                <p className="font-display text-sm font-extrabold tracking-[0.2em] text-brand-purple">
-                  {step.step}
+          <ol className="mt-14 ml-2 border-l-2 border-brand-navy/15">
+            {WORKFLOW_STEPS.map((step, index) => (
+              <li key={step.step} className="relative pb-10 pl-10 last:pb-2">
+                <span
+                  aria-hidden="true"
+                  className={`absolute top-2 -left-[9px] h-4 w-4 rotate-45 border-2 border-brand-navy ${
+                    index % 2 === 1 ? "bg-brand-teal" : "bg-brand-purple"
+                  }`}
+                />
+                <div className="flex flex-wrap items-baseline gap-x-4">
+                  <span
+                    aria-hidden="true"
+                    className={`font-display text-3xl font-extrabold ${
+                      index % 2 === 1 ? "text-brand-cyan-ink" : "text-brand-purple"
+                    }`}
+                  >
+                    {step.step}
+                  </span>
+                  <h3 className="font-display text-xl font-extrabold tracking-tight text-brand-navy">
+                    {step.title}
+                  </h3>
+                </div>
+                <p className="mt-2 max-w-2xl text-[0.9375rem] leading-relaxed text-brand-navy/75">
+                  {step.text}
                 </p>
-                <h3 className="mt-2 font-display text-base font-bold text-brand-navy">{step.title}</h3>
-                <p className="mt-2 text-sm leading-relaxed text-brand-navy/75">{step.text}</p>
               </li>
             ))}
           </ol>
 
-          <h3 className="mt-20 font-display text-2xl font-bold tracking-tight text-brand-navy">
+          <h3 className="mt-20 font-display text-2xl font-extrabold tracking-tight text-brand-navy sm:text-3xl">
             Quality assurance
           </h3>
           <ul className="mt-8 grid gap-x-8 gap-y-8 sm:grid-cols-2 lg:grid-cols-4">
-            {QA_POINTS.map((point) => (
-              <li key={point.title} className="border-l-2 border-brand-purple/60 pl-5">
-                <h4 className="font-display text-base font-bold text-brand-navy">{point.title}</h4>
+            {QA_POINTS.map((point, index) => (
+              <li
+                key={point.title}
+                className={`border-l-4 pl-5 ${
+                  index % 2 === 1 ? "border-brand-teal" : "border-brand-purple"
+                }`}
+              >
+                <h4 className="font-display text-base font-extrabold tracking-tight text-brand-navy">
+                  {point.title}
+                </h4>
                 <p className="mt-1.5 text-sm leading-relaxed text-brand-navy/75">{point.text}</p>
               </li>
             ))}
           </ul>
 
           <div className="mt-20">
-            <h3 className="font-display text-2xl font-bold tracking-tight text-brand-navy">
+            <h3 className="font-display text-2xl font-extrabold tracking-tight text-brand-navy sm:text-3xl">
               Translation FAQs
             </h3>
             <div className="mt-8">
@@ -297,17 +355,17 @@ export default function TranslationPage() {
             </div>
           </div>
 
-          <div className="mt-16 flex flex-col items-start justify-between gap-6 rounded-lg bg-brand-navy px-6 py-10 sm:flex-row sm:items-center sm:px-10">
+          <div className="wing-panel mt-16 flex flex-col items-start justify-between gap-6 bg-brand-teal px-6 py-10 text-brand-navy sm:flex-row sm:items-center sm:px-10">
             <div>
-              <h3 className="font-display text-2xl font-bold tracking-tight text-white">
+              <h3 className="font-display text-2xl font-extrabold tracking-tight sm:text-3xl">
                 Have a document to translate?
               </h3>
-              <p className="mt-2 max-w-xl text-sm leading-relaxed text-brand-ice/75">
+              <p className="mt-2 max-w-xl text-sm leading-relaxed text-brand-navy/80">
                 Tell us the language pair and what the document is for — we&rsquo;ll
                 confirm scope, price and timeline before any work begins.
               </p>
             </div>
-            <Button href="/contact?service=translation" variant="accent" className="shrink-0">
+            <Button href="/contact?service=translation" className="shrink-0">
               Start a translation enquiry
             </Button>
           </div>

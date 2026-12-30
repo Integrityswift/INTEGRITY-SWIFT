@@ -12,11 +12,11 @@ export function FaqAccordion({ items }: { items: FaqItem[] }) {
     <div className="divide-y divide-brand-navy/10 border-y border-brand-navy/10">
       {items.map((item) => (
         <details key={item.question} className="group">
-          <summary className="flex min-h-11 cursor-pointer list-none items-center justify-between gap-4 py-4 font-display text-base font-bold text-brand-navy marker:hidden [&::-webkit-details-marker]:hidden">
+          <summary className="flex min-h-11 cursor-pointer list-none items-center justify-between gap-4 py-4 font-display text-base font-extrabold tracking-tight text-brand-navy marker:hidden [&::-webkit-details-marker]:hidden">
             {item.question}
             <span
               aria-hidden="true"
-              className="shrink-0 text-xl font-normal text-brand-cyan-ink transition-transform group-open:rotate-45"
+              className="shrink-0 text-2xl font-extrabold text-brand-purple transition-transform group-open:rotate-45"
             >
               +
             </span>

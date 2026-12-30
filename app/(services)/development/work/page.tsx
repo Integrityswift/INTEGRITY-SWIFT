@@ -41,12 +41,17 @@ export default async function DevelopmentWorkPage() {
       />
 
       <div className="mt-10 max-w-3xl">
-        <p className="text-xs font-semibold tracking-[0.18em] text-brand-cyan-ink uppercase">
+        <p className="flex items-center gap-2.5 text-xs font-bold tracking-[0.2em] text-brand-cyan-ink uppercase">
+          <span aria-hidden="true" className="inline-block h-2.5 w-2.5 bg-brand-teal" />
           Development portfolio
         </p>
         <h1 className="mt-4 font-display text-4xl font-extrabold tracking-tight text-balance text-brand-navy sm:text-5xl">
           Development projects
         </h1>
+        <div aria-hidden="true" className="mt-6 flex h-1.5 w-28">
+          <span className="w-16 bg-brand-teal" />
+          <span className="flex-1 bg-brand-purple" />
+        </div>
         <p className="mt-5 text-lg leading-relaxed text-brand-navy/80">
           Filter by platform, solution, industry or project type. Projects
           appear here once published from the studio portfolio — with real

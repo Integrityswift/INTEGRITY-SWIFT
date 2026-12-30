@@ -21,7 +21,7 @@ interface PortfolioFiltersProps {
 }
 
 const selectClasses =
-  "mt-1.5 w-full min-h-11 rounded border border-brand-navy/25 bg-white px-3 py-2 text-sm text-brand-navy focus:border-brand-cyan-ink focus:outline-none focus:ring-2 focus:ring-brand-cyan/40";
+  "mt-1.5 w-full min-h-11 border-2 border-brand-navy/25 bg-white px-3 py-2 text-sm text-brand-navy focus:border-brand-cyan-ink focus:outline-none focus:ring-2 focus:ring-brand-cyan/40";
 
 /**
  * Client-side portfolio filtering (platform / solution / industry / type).
@@ -68,11 +68,12 @@ export function PortfolioFilters({
   }
 
   const gridClass = solutions?.length
-    ? "grid gap-5 rounded-lg border border-brand-navy/10 bg-white px-5 py-6 sm:grid-cols-2 sm:px-6 lg:grid-cols-4"
-    : "grid gap-5 rounded-lg border border-brand-navy/10 bg-white px-5 py-6 sm:grid-cols-3 sm:px-6";
+    ? "grid gap-5 border-2 border-t-0 border-brand-navy bg-white px-5 py-6 sm:grid-cols-2 sm:px-6 lg:grid-cols-4"
+    : "grid gap-5 border-2 border-t-0 border-brand-navy bg-white px-5 py-6 sm:grid-cols-3 sm:px-6";
 
   return (
     <div>
+      <div aria-hidden="true" className="swift-stripes h-2 w-full" />
       <form
         onSubmit={(event) => event.preventDefault()}
         className={gridClass}
@@ -187,7 +188,7 @@ export function PortfolioFilters({
               <button
                 type="button"
                 onClick={resetFilters}
-                className="mt-4 inline-flex min-h-11 items-center rounded border border-brand-navy/30 px-5 text-sm font-semibold text-brand-navy transition-colors hover:bg-brand-navy hover:text-white"
+                className="wing-btn mt-4 inline-flex min-h-11 items-center border-2 border-brand-navy px-5 text-sm font-bold text-brand-navy transition-colors hover:bg-brand-purple hover:text-white"
               >
                 Clear filters
               </button>

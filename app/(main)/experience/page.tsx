@@ -4,7 +4,6 @@ import { Button } from "@/components/ui/Button";
 import { Container } from "@/components/ui/Container";
 import { EmptyState } from "@/components/ui/EmptyState";
 import { SectionHeading } from "@/components/ui/SectionHeading";
-import { StatusPill } from "@/components/ui/StatusPill";
 
 export const metadata: Metadata = {
   title: "Experience",
@@ -68,17 +67,32 @@ export default function ExperiencePage() {
       </div>
 
       <section aria-labelledby="practice-heading" className="mt-16">
-        <SectionHeading eyebrow="Areas of practice" title="Where the experience sits" />
+        <SectionHeading index="01" eyebrow="Areas of practice" title="Where the experience sits" />
         <h3 id="practice-heading" className="sr-only">
           Areas of practice
         </h3>
-        <ul className="mt-10 grid gap-10 sm:grid-cols-3 sm:gap-8">
-          {PRACTICE_AREAS.map((area) => (
-            <li key={area.title} className={`border-t-2 ${area.accent} pt-6`}>
-              <h3 className="font-display text-xl font-bold text-brand-navy">
+        <ul className="mt-12 border-t-2 border-brand-navy/10">
+          {PRACTICE_AREAS.map((area, index) => (
+            <li
+              key={area.title}
+              className="relative grid gap-3 border-b-2 border-brand-navy/10 py-8 sm:grid-cols-12 sm:items-baseline"
+            >
+              <div
+                aria-hidden="true"
+                className={`absolute inset-y-0 left-0 w-2 ${
+                  index === 1 ? "bg-brand-teal" : "bg-brand-purple"
+                }`}
+              />
+              <p
+                aria-hidden="true"
+                className="pl-6 font-display text-4xl font-extrabold text-brand-purple sm:col-span-2 sm:pl-8"
+              >
+                {String(index + 1).padStart(2, "0")}
+              </p>
+              <h3 className="font-display text-2xl font-extrabold tracking-tight text-brand-navy sm:col-span-3">
                 {area.title}
               </h3>
-              <p className="mt-3 text-[0.9375rem] leading-relaxed text-brand-navy/75">
+              <p className="max-w-2xl text-[0.9375rem] leading-relaxed text-brand-navy/75 sm:col-span-7">
                 {area.text}
               </p>
             </li>
@@ -86,32 +100,34 @@ export default function ExperiencePage() {
         </ul>
       </section>
 
-      <section
-        aria-labelledby="platforms-heading"
-        className="mt-20 rounded-lg border border-brand-navy/10 bg-white px-6 py-10 sm:px-10"
-      >
-        <h2
-          id="platforms-heading"
-          className="font-display text-2xl font-bold tracking-tight text-brand-navy"
-        >
-          Platforms we work with
-        </h2>
-        <p className="mt-3 max-w-2xl text-base leading-relaxed text-brand-navy/75">
-          Design and development span the studio&rsquo;s supported platforms.
-          Each service experience on this site explores its platforms in
-          depth.
-        </p>
-        <ul className="mt-6 flex flex-wrap gap-2">
-          {PLATFORMS.map((platform) => (
-            <li key={platform}>
-              <StatusPill tone="muted">{platform}</StatusPill>
-            </li>
-          ))}
-        </ul>
+      <section aria-labelledby="platforms-heading" className="mt-20 bg-brand-purple text-white">
+        <div aria-hidden="true" className="swift-stripes h-2.5 w-full" />
+        <div className="px-6 py-10 sm:px-10">
+          <h2
+            id="platforms-heading"
+            className="font-display text-3xl font-extrabold tracking-tight"
+          >
+            Platforms we work with
+          </h2>
+          <p className="mt-3 max-w-2xl text-base leading-relaxed text-brand-ice/85">
+            Design and development span the studio&rsquo;s supported platforms.
+            Each service experience on this site explores its platforms in
+            depth.
+          </p>
+          <ul className="mt-6 flex flex-wrap gap-x-8 gap-y-3">
+            {PLATFORMS.map((platform) => (
+              <li key={platform} className="flex items-center gap-2.5 font-semibold text-white">
+                <span aria-hidden="true" className="h-2 w-2 bg-brand-teal" />
+                {platform}
+              </li>
+            ))}
+          </ul>
+        </div>
       </section>
 
       <section aria-labelledby="history-heading" className="mt-20">
         <SectionHeading
+          index="02"
           eyebrow="Professional history"
           title="Detailed background"
           description="Verified roles, responsibilities, projects and certifications will be published here as they are confirmed by the founder."

@@ -3,6 +3,12 @@
 /*
  * Integrity Swift design tokens (Sprint 0 spec, docs/sprint-0/05-design-tokens.md).
  * Official brand values — do not change without founder approval.
+ *
+ * Founder direction (2026-12-30, supersedes the earlier Navy-40% rebalance):
+ * Integrity Purple and the turquoise-blue family (Swift Cyan #00B2D6 /
+ * Electric Teal #00D5E6) lead the design. Navy is now ink/structure, not a
+ * foundation surface. Turquoise surfaces always carry Navy text; purple
+ * surfaces carry white text (both pairings pass WCAG AA).
  */
 @theme {
   --color-brand-purple: #5916BB;
@@ -37,8 +43,8 @@
   }
 
   ::selection {
-    background: var(--color-brand-purple);
-    color: #ffffff;
+    background: var(--color-brand-teal);
+    color: var(--color-brand-navy);
   }
 
   @media (prefers-reduced-motion: reduce) {
@@ -53,5 +59,61 @@
       animation-iteration-count: 1 !important;
       transition-duration: 0.01ms !important;
     }
+  }
+}
+
+@layer utilities {
+  /* Signature diagonal purple/turquoise edge band (swift-wing motif). */
+  .swift-stripes {
+    background-image: repeating-linear-gradient(
+      -45deg,
+      var(--color-brand-teal) 0 12px,
+      var(--color-brand-purple) 12px 24px
+    );
+  }
+
+  /* Chamfered “wing-cut” corner for buttons — sharp, directional geometry
+     instead of soft rounded rectangles. */
+  .wing-btn {
+    clip-path: polygon(
+      0 0,
+      calc(100% - 14px) 0,
+      100% 14px,
+      100% 100%,
+      0 100%
+    );
+  }
+
+  /* Large chamfer for feature panels. */
+  .wing-panel {
+    clip-path: polygon(
+      0 0,
+      calc(100% - 36px) 0,
+      100% 36px,
+      100% 100%,
+      0 100%
+    );
+  }
+
+  /* Oversized outlined display type (decorative, aria-hidden usage). */
+  .ghost-outline {
+    color: transparent;
+    -webkit-text-stroke-width: 2px;
+  }
+
+  .ghost-outline-white {
+    -webkit-text-stroke-color: rgb(255 255 255 / 0.4);
+  }
+
+  .ghost-outline-teal {
+    -webkit-text-stroke-color: rgb(0 213 230 / 0.55);
+  }
+
+  .ghost-outline-purple {
+    -webkit-text-stroke-color: rgb(89 22 187 / 0.4);
+  }
+
+  .ghost-outline-navy {
+    -webkit-text-stroke-color: rgb(10 17 40 / 0.22);
   }
 }

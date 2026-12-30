@@ -10,7 +10,7 @@ import {
 type FormStatus = "idle" | "submitting" | "success" | "error";
 
 const inputClasses =
-  "mt-1.5 w-full min-h-11 rounded border border-brand-navy/25 bg-white px-3.5 py-2.5 text-[0.9375rem] text-brand-navy placeholder:text-brand-navy/40 focus:border-brand-cyan-ink focus:outline-none focus:ring-2 focus:ring-brand-cyan/40";
+  "mt-1.5 w-full min-h-11 border-2 border-brand-navy/25 bg-white px-3.5 py-2.5 text-[0.9375rem] text-brand-navy placeholder:text-brand-navy/40 focus:border-brand-cyan-ink focus:outline-none focus:ring-2 focus:ring-brand-cyan/40";
 
 export function EnquiryForm({
   initialService = "general",
@@ -83,7 +83,7 @@ export function EnquiryForm({
     return (
       <div
         role="status"
-        className="rounded-lg border border-brand-purple/30 bg-brand-purple/10 px-6 py-10 text-center sm:px-10"
+        className="border-2 border-brand-purple bg-brand-purple/10 px-6 py-10 sm:px-10"
       >
         <p className="font-display text-xl font-bold text-brand-navy">
           Thank you — your enquiry has been received.
@@ -99,7 +99,7 @@ export function EnquiryForm({
             setStatus("idle");
             startedAtRef.current = Date.now();
           }}
-          className="mt-6 inline-flex min-h-11 items-center rounded border border-brand-navy/30 px-5 text-sm font-semibold text-brand-navy transition-colors hover:bg-brand-navy hover:text-white"
+          className="wing-btn mt-6 inline-flex min-h-11 items-center border-2 border-brand-navy px-5 text-sm font-bold text-brand-navy transition-colors hover:bg-brand-purple hover:text-white"
         >
           Send another enquiry
         </button>
@@ -267,7 +267,7 @@ export function EnquiryForm({
       {status === "error" && errorMessage ? (
         <p
           role="alert"
-          className="rounded border border-red-300 bg-red-50 px-4 py-3 text-sm font-medium text-red-800 sm:col-span-2"
+          className="border-2 border-red-300 bg-red-50 px-4 py-3 text-sm font-medium text-red-800 sm:col-span-2"
         >
           {errorMessage}
         </p>
@@ -277,7 +277,7 @@ export function EnquiryForm({
         <button
           type="submit"
           disabled={status === "submitting"}
-          className="inline-flex min-h-11 items-center justify-center rounded bg-brand-purple px-7 text-[0.9375rem] font-semibold text-white transition-colors hover:bg-brand-navy disabled:cursor-not-allowed disabled:opacity-60"
+          className="wing-btn inline-flex min-h-11 items-center justify-center bg-brand-purple px-7 text-[0.9375rem] font-bold text-white transition-colors hover:bg-brand-teal hover:text-brand-navy disabled:cursor-not-allowed disabled:opacity-60"
         >
           {status === "submitting" ? "Sending…" : "Send enquiry"}
         </button>

@@ -24,7 +24,7 @@ export function ProjectCard({ project }: { project: ProjectSummary }) {
             className="transition-transform duration-200 group-hover:-translate-y-0.5"
           />
         ) : (
-          <div className="flex aspect-[4/3] items-center justify-center rounded-lg border border-brand-navy/10 bg-white px-6 text-center">
+          <div className="flex aspect-[4/3] items-center justify-center border-2 border-brand-navy bg-brand-purple/5 px-6 text-center">
             <span className="font-display text-lg font-bold text-brand-navy/50">
               {project.title}
             </span>

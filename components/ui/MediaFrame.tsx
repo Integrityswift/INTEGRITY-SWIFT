@@ -1,5 +1,13 @@
 import Image from "next/image";
 
+type MediaAccent = "teal" | "purple" | "cyan";
+
+const ACCENT_CLASSES: Record<MediaAccent, string> = {
+  teal: "bg-brand-teal",
+  purple: "bg-brand-purple",
+  cyan: "bg-brand-cyan",
+};
+
 interface MediaFrameProps {
   src: string;
   alt: string;
@@ -13,9 +21,15 @@ interface MediaFrameProps {
   fit?: "cover" | "contain";
   priority?: boolean;
   className?: string;
+  /** Offset colour block behind the frame (default teal). */
+  accent?: MediaAccent;
 }
 
-/** Hairline-framed media block — structure from borders and whitespace, not heavy shadows. */
+/**
+ * Sharp-cornered media frame with an offset purple/turquoise block behind
+ * it — an editorial, layered treatment instead of a plain rounded card.
+ * The image itself is never recoloured or distorted.
+ */
 export function MediaFrame({
   src,
   alt,
@@ -27,11 +41,16 @@ export function MediaFrame({
   fit = "cover",
   priority = false,
   className = "",
+  accent = "teal",
 }: MediaFrameProps) {
   return (
-    <figure className={className}>
+    <figure className={`relative ${className}`}>
       <div
-        className={`relative overflow-hidden rounded-lg border border-brand-navy/10 bg-white ${
+        aria-hidden="true"
+        className={`absolute inset-0 translate-x-3 translate-y-3 ${ACCENT_CLASSES[accent]}`}
+      />
+      <div
+        className={`relative border-2 border-brand-navy bg-white ${
           aspectClassName ?? ""
         }`}
       >
@@ -50,7 +69,9 @@ export function MediaFrame({
         />
       </div>
       {caption ? (
-        <figcaption className={`mt-3 text-sm ${captionClassName}`}>{caption}</figcaption>
+        <figcaption className={`relative mt-4 text-sm ${captionClassName}`}>
+          {caption}
+        </figcaption>
       ) : null}
     </figure>
   );

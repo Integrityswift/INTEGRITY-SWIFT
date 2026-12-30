@@ -55,6 +55,10 @@ export default async function DesignPlatformPage({ params }: PlatformPageProps) 
         <h1 className="mt-4 font-display text-4xl font-extrabold tracking-tight text-brand-navy sm:text-5xl">
           {platform.name} website design
         </h1>
+        <div aria-hidden="true" className="mt-6 flex h-1.5 w-28">
+          <span className="w-16 bg-brand-teal" />
+          <span className="flex-1 bg-brand-purple" />
+        </div>
         <p className="mt-5 text-lg leading-relaxed text-brand-navy/80">
           {platform.description}
         </p>
@@ -81,7 +85,7 @@ export default async function DesignPlatformPage({ params }: PlatformPageProps) 
             {platform.strengths.map((strength) => (
               <li
                 key={strength}
-                className="border-l-2 border-brand-purple pl-5 text-base leading-relaxed text-brand-navy/85"
+                className="border-l-4 border-brand-purple pl-5 text-base leading-relaxed text-brand-navy/85"
               >
                 {strength}
               </li>
@@ -90,7 +94,9 @@ export default async function DesignPlatformPage({ params }: PlatformPageProps) 
         </section>
 
         <aside aria-labelledby="considerations-heading" className="lg:col-span-5">
-          <div className="rounded-lg border border-brand-navy/10 bg-white px-6 py-7">
+          <div className="border-2 border-brand-navy bg-white">
+            <div aria-hidden="true" className="swift-stripes h-2 w-full" />
+            <div className="px-6 py-7">
             <h2
               id="considerations-heading"
               className="font-display text-lg font-bold text-brand-navy"
@@ -104,6 +110,7 @@ export default async function DesignPlatformPage({ params }: PlatformPageProps) 
               Not sure which platform fits? That is exactly what the first
               conversation is for — honest advice, no obligation.
             </p>
+            </div>
           </div>
         </aside>
       </div>
@@ -120,7 +127,7 @@ export default async function DesignPlatformPage({ params }: PlatformPageProps) 
             <li key={item.slug}>
               <Link
                 href={`/design/platforms/${item.slug}`}
-                className="inline-flex min-h-11 items-center rounded-full border border-brand-navy/20 bg-white px-4 text-sm font-medium text-brand-navy transition-colors hover:border-brand-purple hover:text-brand-purple"
+                className="inline-flex min-h-11 items-center border-2 border-brand-navy/20 bg-white px-4 text-sm font-semibold text-brand-navy transition-colors hover:border-brand-purple hover:text-brand-purple"
               >
                 {item.name}
               </Link>

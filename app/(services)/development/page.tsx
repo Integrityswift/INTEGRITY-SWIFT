@@ -92,10 +92,17 @@ const CAPABILITY_ROWS = [
 export default function DevelopmentPage() {
   return (
     <>
-      {/* Hero — structured, technical */}
-      <section className="border-b border-brand-navy/10 bg-brand-ice">
-        <Container className="py-16 sm:py-20 lg:py-24">
+      {/* Hero — turquoise field, purple capability matrix */}
+      <section className="relative overflow-hidden bg-brand-teal text-brand-navy">
+        <p
+          aria-hidden="true"
+          className="ghost-outline ghost-outline-navy pointer-events-none absolute -bottom-10 right-0 hidden font-display text-[10rem] leading-none font-extrabold tracking-tight select-none lg:block"
+        >
+          BUILD
+        </p>
+        <Container className="relative py-16 sm:py-20 lg:py-24">
           <Breadcrumbs
+            tone="onTeal"
             items={[
               { label: "Home", href: "/" },
               { label: "Services", href: "/services" },
@@ -104,13 +111,18 @@ export default function DevelopmentPage() {
           />
           <div className="mt-10 grid gap-12 lg:grid-cols-12">
             <div className="lg:col-span-7">
-              <p className="text-xs font-semibold tracking-[0.18em] text-brand-cyan-ink uppercase">
+              <p className="flex items-center gap-2.5 text-xs font-bold tracking-[0.2em] text-brand-purple uppercase">
+                <span aria-hidden="true" className="inline-block h-2.5 w-2.5 bg-brand-purple" />
                 Website Development · Integrity Swift
               </p>
-              <h1 className="mt-5 font-display text-4xl leading-[1.06] font-extrabold tracking-tight text-balance text-brand-navy sm:text-6xl">
-                Websites, engineered properly.
+              <h1 className="mt-5 font-display text-5xl leading-[1.05] font-extrabold tracking-tight text-balance sm:text-6xl lg:text-7xl">
+                Websites, <span className="text-brand-purple">engineered properly.</span>
               </h1>
-              <p className="mt-6 max-w-2xl text-lg leading-relaxed text-brand-navy/80">
+              <div aria-hidden="true" className="mt-8 flex h-1.5 w-28">
+                <span className="w-16 bg-brand-purple" />
+                <span className="flex-1 bg-brand-navy" />
+              </div>
+              <p className="mt-7 max-w-2xl text-lg leading-relaxed text-brand-navy/85">
                 Integrity Swift develops websites on Next.js, React,
                 WordPress, Wix, Wix Studio, Shopify, Squarespace and GoDaddy
                 — clean architecture, tested integrations, and code your
@@ -126,18 +138,18 @@ export default function DevelopmentPage() {
               </div>
             </div>
             <aside className="lg:col-span-5" aria-label="Development capabilities at a glance">
-              <div className="overflow-hidden rounded-lg border border-brand-navy/15 bg-brand-navy text-brand-ice">
-                <p className="border-b border-white/10 px-6 py-4 text-xs font-semibold tracking-[0.18em] text-brand-teal uppercase">
+              <div className="border-2 border-brand-navy bg-brand-purple text-white">
+                <p className="border-b border-white/15 px-6 py-4 text-xs font-bold tracking-[0.2em] text-brand-teal uppercase">
                   Capability matrix
                 </p>
                 <dl>
                   {CAPABILITY_ROWS.map(([left, right]) => (
                     <div
                       key={left}
-                      className="grid grid-cols-2 divide-x divide-white/10 border-b border-white/10 text-sm last:border-b-0"
+                      className="grid grid-cols-2 divide-x divide-white/15 border-b border-white/15 text-sm last:border-b-0"
                     >
-                      <dt className="px-5 py-3.5 font-medium">{left}</dt>
-                      <dd className="px-5 py-3.5 text-brand-ice/75">{right}</dd>
+                      <dt className="px-5 py-3.5 font-semibold">{left}</dt>
+                      <dd className="px-5 py-3.5 text-brand-ice/80">{right}</dd>
                     </div>
                   ))}
                 </dl>
@@ -145,12 +157,14 @@ export default function DevelopmentPage() {
             </aside>
           </div>
         </Container>
+        <div aria-hidden="true" className="swift-stripes relative h-2.5 w-full" />
       </section>
 
-      {/* Platforms & solutions */}
-      <section id="platforms" aria-labelledby="dev-platforms-heading">
+      {/* Platforms & solutions — numbered index rows */}
+      <section id="platforms" aria-labelledby="dev-platforms-heading" className="bg-white">
         <Container className="py-16 sm:py-20">
           <SectionHeading
+            index="01"
             eyebrow="Platforms & development solutions"
             title="Built on the right platform"
             description="From custom Next.js and React builds to WordPress, Wix, Shopify and beyond — choose by what your site needs to do."
@@ -158,50 +172,65 @@ export default function DevelopmentPage() {
           <h2 id="dev-platforms-heading" className="sr-only">
             Supported development platforms
           </h2>
-          <ul className="mt-12 grid gap-x-8 gap-y-12 sm:grid-cols-2 lg:grid-cols-4">
+          <ul className="mt-12 border-t-2 border-brand-navy/10">
             {DEVELOPMENT_PLATFORMS.map((platform, index) => (
-              <li key={platform.slug} className="border-t-2 border-brand-cyan pt-6">
-                <p className="text-xs font-semibold tracking-[0.18em] text-brand-navy/45">
-                  {String(index + 1).padStart(2, "0")}
-                </p>
-                <h3 className="mt-2 font-display text-lg font-bold text-brand-navy">
+              <li key={platform.slug} className="group relative border-b-2 border-brand-navy/10">
+                <div
+                  aria-hidden="true"
+                  className={`absolute inset-y-0 left-0 w-2 ${
+                    index % 2 === 1 ? "bg-brand-purple" : "bg-brand-teal"
+                  }`}
+                />
+                <div className="grid items-baseline gap-3 py-7 pl-8 sm:grid-cols-12 sm:pl-12">
+                  <p
+                    aria-hidden="true"
+                    className={`font-display text-2xl font-extrabold sm:col-span-1 ${
+                      index % 2 === 1 ? "text-brand-purple" : "text-brand-cyan-ink"
+                    }`}
+                  >
+                    {String(index + 1).padStart(2, "0")}
+                  </p>
+                  <div className="sm:col-span-4">
+                    <h3 className="font-display text-2xl font-extrabold tracking-tight text-brand-navy">
+                      <Link
+                        href={`/development/platforms/${platform.slug}`}
+                        className="underline-offset-4 hover:text-brand-cyan-ink hover:underline"
+                      >
+                        {platform.name}
+                      </Link>
+                    </h3>
+                    <p className="mt-1 text-sm font-bold text-brand-cyan-ink">
+                      {platform.tagline}
+                    </p>
+                  </div>
+                  <p className="max-w-xl text-[0.9375rem] leading-relaxed text-brand-navy/75 sm:col-span-5">
+                    {platform.description}
+                  </p>
                   <Link
                     href={`/development/platforms/${platform.slug}`}
-                    className="underline-offset-4 hover:text-brand-cyan-ink hover:underline"
+                    className="inline-flex min-h-11 items-center text-sm font-bold text-brand-cyan-ink underline-offset-4 hover:underline sm:col-span-2 sm:justify-self-end"
                   >
-                    {platform.name}
+                    Explore {platform.name} →
                   </Link>
-                </h3>
-                <p className="mt-1 text-sm font-medium text-brand-cyan-ink">
-                  {platform.tagline}
-                </p>
-                <p className="mt-3 text-[0.9375rem] leading-relaxed text-brand-navy/75">
-                  {platform.description}
-                </p>
-                <Link
-                  href={`/development/platforms/${platform.slug}`}
-                  className="mt-4 inline-flex min-h-11 items-center text-sm font-semibold text-brand-cyan-ink underline-offset-4 hover:underline"
-                >
-                  Explore {platform.name} development →
-                </Link>
+                </div>
               </li>
             ))}
           </ul>
 
-          <h3 className="mt-20 font-display text-2xl font-bold tracking-tight text-brand-navy">
+          <h3 className="mt-20 font-display text-2xl font-extrabold tracking-tight text-brand-navy sm:text-3xl">
             Development solutions
           </h3>
-          <ul className="mt-8 grid gap-x-8 gap-y-3 sm:grid-cols-2 lg:grid-cols-3">
+          <ul className="mt-8 grid gap-x-10 sm:grid-cols-2 lg:grid-cols-3">
             {DEVELOPMENT_SOLUTIONS.map((solution) => (
-              <li key={solution} className="border-t border-brand-navy/15 pt-4">
-                <span aria-hidden="true" className="mr-2 font-semibold text-brand-cyan-ink">—</span>
-                <span className="text-[0.9375rem] font-medium text-brand-navy/85">{solution}</span>
+              <li key={solution} className="flex items-start gap-3 border-b border-brand-navy/15 py-3.5">
+                <span aria-hidden="true" className="mt-1.5 h-2 w-2 shrink-0 bg-brand-teal" />
+                <span className="text-[0.9375rem] font-semibold text-brand-navy/85">{solution}</span>
               </li>
             ))}
           </ul>
 
           <div className="mt-14">
-            <p className="text-xs font-semibold tracking-[0.14em] text-brand-navy/60 uppercase">
+            <p className="text-xs font-bold tracking-[0.16em] text-brand-navy/60 uppercase">
               Industries we develop for
             </p>
             <ul className="mt-3 flex flex-wrap gap-2" aria-label="Industries we develop for">
@@ -219,19 +248,24 @@ export default function DevelopmentPage() {
         </Container>
       </section>
 
-      {/* CRM & Integrations — distinct dark band */}
-      <section id="integrations" aria-labelledby="integrations-heading" className="bg-brand-navy text-brand-ice">
+      {/* CRM & Integrations — purple band, divided rows */}
+      <section id="integrations" aria-labelledby="integrations-heading" className="bg-brand-purple text-white">
         <Container className="py-16 sm:py-20 lg:py-24">
-          <p className="text-xs font-semibold tracking-[0.18em] text-brand-teal uppercase">
+          <p className="flex items-center gap-2.5 text-xs font-bold tracking-[0.2em] text-brand-teal uppercase">
+            <span aria-hidden="true" className="inline-block h-2.5 w-2.5 bg-brand-teal" />
             CRM & integrations
           </p>
           <h2
             id="integrations-heading"
-            className="mt-4 max-w-3xl font-display text-3xl font-bold tracking-tight text-balance text-white sm:text-4xl"
+            className="mt-4 max-w-3xl font-display text-4xl font-extrabold tracking-tight text-balance sm:text-5xl"
           >
             Connected, tested, supportable
           </h2>
-          <p className="mt-5 max-w-3xl text-base leading-relaxed text-brand-ice/80 sm:text-lg">
+          <div aria-hidden="true" className="mt-6 flex h-1.5 w-28">
+            <span className="w-16 bg-brand-teal" />
+            <span className="flex-1 bg-white/70" />
+          </div>
+          <p className="mt-6 max-w-3xl text-base leading-relaxed text-brand-ice/85 sm:text-lg">
             A website earns its keep when it connects: enquiries into your
             CRM, payments handled securely, bookings confirmed automatically.
             We only advertise integrations we can genuinely implement and
@@ -239,17 +273,21 @@ export default function DevelopmentPage() {
             discovery, before anything is promised.
           </p>
 
-          <ul className="mt-12 grid gap-x-8 gap-y-10 sm:grid-cols-2 lg:grid-cols-3">
+          <ul className="mt-12 border-y-2 border-white/15">
             {CRM_INTEGRATION_CATEGORIES.map((category) => (
-              <li key={category.title} className="border-t border-white/15 pt-6">
-                <h3 className="font-display text-lg font-bold text-white">{category.title}</h3>
-                <p className="mt-2 text-sm leading-relaxed text-brand-ice/75">{category.text}</p>
+              <li key={category.title} className="grid gap-2 border-b border-white/15 py-6 last:border-b-0 sm:grid-cols-12 sm:items-baseline">
+                <h3 className="font-display text-xl font-extrabold tracking-tight sm:col-span-4">
+                  {category.title}
+                </h3>
+                <p className="max-w-2xl text-sm leading-relaxed text-brand-ice/80 sm:col-span-8">
+                  {category.text}
+                </p>
               </li>
             ))}
           </ul>
 
-          <div className="mt-12 flex flex-wrap items-center gap-4 rounded-lg border border-white/15 bg-white/5 px-6 py-6">
-            <p className="text-sm leading-relaxed text-brand-ice/85">
+          <div className="mt-10 border-2 border-brand-teal px-6 py-6">
+            <p className="text-sm leading-relaxed text-brand-ice/90">
               <strong className="text-white">Our rule:</strong> if an integration can&rsquo;t be
               implemented and tested reliably on your stack, we&rsquo;ll tell you during scoping —
               and suggest the closest workable alternative.
@@ -258,10 +296,11 @@ export default function DevelopmentPage() {
         </Container>
       </section>
 
-      {/* Process + FAQs */}
-      <section id="process" aria-labelledby="dev-process-heading">
+      {/* Process + FAQs — diamond-node timeline */}
+      <section id="process" aria-labelledby="dev-process-heading" className="bg-brand-ice">
         <Container className="py-16 sm:py-20">
           <SectionHeading
+            index="02"
             eyebrow="Process & FAQs"
             title="How a development project runs"
             description="Scoped honestly, built incrementally, tested properly — no big-bang launches."
@@ -269,20 +308,37 @@ export default function DevelopmentPage() {
           <h2 id="dev-process-heading" className="sr-only">
             Website development process
           </h2>
-          <ol className="mt-12 grid gap-x-8 gap-y-10 sm:grid-cols-2 lg:grid-cols-5">
-            {PROCESS_STEPS.map((step) => (
-              <li key={step.step} className="border-t-2 border-brand-cyan pt-5">
-                <p className="font-display text-sm font-extrabold tracking-[0.2em] text-brand-cyan-ink">
-                  {step.step}
+          <ol className="mt-14 ml-2 border-l-2 border-brand-navy/15">
+            {PROCESS_STEPS.map((step, index) => (
+              <li key={step.step} className="relative pb-10 pl-10 last:pb-2">
+                <span
+                  aria-hidden="true"
+                  className={`absolute top-2 -left-[9px] h-4 w-4 rotate-45 border-2 border-brand-navy ${
+                    index % 2 === 1 ? "bg-brand-purple" : "bg-brand-teal"
+                  }`}
+                />
+                <div className="flex flex-wrap items-baseline gap-x-4">
+                  <span
+                    aria-hidden="true"
+                    className={`font-display text-3xl font-extrabold ${
+                      index % 2 === 1 ? "text-brand-purple" : "text-brand-cyan-ink"
+                    }`}
+                  >
+                    {step.step}
+                  </span>
+                  <h3 className="font-display text-xl font-extrabold tracking-tight text-brand-navy">
+                    {step.title}
+                  </h3>
+                </div>
+                <p className="mt-2 max-w-2xl text-[0.9375rem] leading-relaxed text-brand-navy/75">
+                  {step.text}
                 </p>
-                <h3 className="mt-2 font-display text-base font-bold text-brand-navy">{step.title}</h3>
-                <p className="mt-2 text-sm leading-relaxed text-brand-navy/75">{step.text}</p>
               </li>
             ))}
           </ol>
 
           <div className="mt-20">
-            <h3 className="font-display text-2xl font-bold tracking-tight text-brand-navy">
+            <h3 className="font-display text-2xl font-extrabold tracking-tight text-brand-navy sm:text-3xl">
               Development FAQs
             </h3>
             <div className="mt-8">
@@ -290,12 +346,12 @@ export default function DevelopmentPage() {
             </div>
           </div>
 
-          <div className="mt-16 flex flex-col items-start justify-between gap-6 rounded-lg border-2 border-brand-cyan bg-white px-6 py-10 sm:flex-row sm:items-center sm:px-10">
+          <div className="wing-panel mt-16 flex flex-col items-start justify-between gap-6 bg-brand-teal px-6 py-10 text-brand-navy sm:flex-row sm:items-center sm:px-10">
             <div>
-              <h3 className="font-display text-2xl font-bold tracking-tight text-brand-navy">
+              <h3 className="font-display text-2xl font-extrabold tracking-tight sm:text-3xl">
                 Have something to build — or fix?
               </h3>
-              <p className="mt-2 max-w-xl text-sm leading-relaxed text-brand-navy/70">
+              <p className="mt-2 max-w-xl text-sm leading-relaxed text-brand-navy/80">
                 Tell us what the website needs to do (or stop doing). We&rsquo;ll
                 scope it honestly and tell you the best platform and approach.
               </p>

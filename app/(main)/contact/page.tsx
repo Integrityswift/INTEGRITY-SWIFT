@@ -40,12 +40,17 @@ export default async function ContactPage({
       />
 
       <div className="mt-10 max-w-3xl">
-        <p className="text-xs font-semibold tracking-[0.18em] text-brand-purple uppercase">
+        <p className="flex items-center gap-2.5 text-xs font-bold tracking-[0.2em] text-brand-purple uppercase">
+          <span aria-hidden="true" className="inline-block h-2.5 w-2.5 bg-brand-teal" />
           Contact
         </p>
         <h1 className="mt-4 font-display text-4xl font-extrabold tracking-tight text-balance text-brand-navy sm:text-5xl">
           Tell us about your project
         </h1>
+        <div aria-hidden="true" className="mt-6 flex h-1.5 w-28">
+          <span className="w-16 bg-brand-teal" />
+          <span className="flex-1 bg-brand-purple" />
+        </div>
         <p className="mt-5 text-lg leading-relaxed text-brand-navy/80">
           Whether it&rsquo;s a new website, a redesign, development work or a
           translation (English ↔ Japanese, English ↔ Thai, Japanese ↔ Thai) —
@@ -60,8 +65,11 @@ export default async function ContactPage({
         </p>
       </div>
 
-      <div className="mt-12 max-w-3xl rounded-lg border border-brand-navy/10 bg-white px-6 py-8 sm:px-10 sm:py-10">
-        <EnquiryForm initialService={service} />
+      <div className="mt-12 max-w-3xl border-2 border-brand-navy bg-white">
+        <div aria-hidden="true" className="swift-stripes h-2.5 w-full" />
+        <div className="px-6 py-8 sm:px-10 sm:py-10">
+          <EnquiryForm initialService={service} />
+        </div>
       </div>
 
       <p className="mt-8 max-w-3xl text-sm leading-relaxed text-brand-navy/60">

@@ -4,8 +4,8 @@ import Link from "next/link";
 /**
  * Shared services shell for the three service experiences.
  * Every service page shows a persistent "Back to Integrity Swift" link and
- * a compact service switcher; each experience adds its own sub-navigation
- * and visual identity in its nested layout.
+ * a compact service switcher on a turquoise bar; each experience adds its
+ * own sub-navigation and visual identity in its nested layout.
  */
 const SERVICE_SWITCHER = [
   { label: "Design", href: "/design" },
@@ -16,11 +16,11 @@ const SERVICE_SWITCHER = [
 export default function ServicesLayout({ children }: { children: ReactNode }) {
   return (
     <div className="flex min-h-full flex-1 flex-col">
-      <div className="border-b border-brand-navy/10 bg-brand-navy px-5 text-brand-ice sm:px-8">
-        <div className="mx-auto flex w-full max-w-6xl flex-wrap items-center justify-between gap-3 py-3">
+      <div className="bg-brand-teal px-5 text-brand-navy sm:px-8">
+        <div className="mx-auto flex w-full max-w-7xl flex-wrap items-center justify-between gap-3 py-2.5">
           <Link
             href="/"
-            className="inline-flex min-h-11 items-center text-sm font-semibold text-brand-ice transition-colors hover:text-white"
+            className="inline-flex min-h-11 items-center text-sm font-extrabold tracking-wide transition-colors hover:text-brand-purple"
             aria-label="Back to Integrity Swift main site"
           >
             <span aria-hidden="true" className="mr-2">←</span>
@@ -33,7 +33,7 @@ export default function ServicesLayout({ children }: { children: ReactNode }) {
                 <li key={service.label}>
                   <Link
                     href={service.href}
-                    className="inline-flex min-h-11 items-center rounded px-3.5 text-sm font-medium text-brand-ice/75 transition-colors hover:bg-white/10 hover:text-white"
+                    className="inline-flex min-h-11 items-center px-3.5 text-sm font-bold text-brand-navy/85 transition-colors hover:bg-brand-purple hover:text-white"
                   >
                     {service.label}
                   </Link>

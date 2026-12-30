@@ -117,10 +117,17 @@ const DESIGN_FAQS = [
 export default function DesignPage() {
   return (
     <>
-      {/* Hero — gallery-led, typographic */}
-      <section className="border-b border-brand-navy/10">
-        <Container className="py-16 sm:py-20 lg:py-24">
+      {/* Hero — purple field, ghost word, at-a-glance panel */}
+      <section className="relative overflow-hidden bg-brand-purple text-white">
+        <p
+          aria-hidden="true"
+          className="ghost-outline ghost-outline-teal pointer-events-none absolute -bottom-10 right-0 hidden font-display text-[10rem] leading-none font-extrabold tracking-tight select-none lg:block"
+        >
+          DESIGN
+        </p>
+        <Container className="relative py-16 sm:py-20 lg:py-24">
           <Breadcrumbs
+            tone="light"
             items={[
               { label: "Home", href: "/" },
               { label: "Services", href: "/services" },
@@ -129,63 +136,75 @@ export default function DesignPage() {
           />
           <div className="mt-10 grid gap-12 lg:grid-cols-12">
             <div className="lg:col-span-8">
-              <p className="text-xs font-semibold tracking-[0.18em] text-brand-purple uppercase">
+              <p className="flex items-center gap-2.5 text-xs font-bold tracking-[0.2em] text-brand-teal uppercase">
+                <span aria-hidden="true" className="inline-block h-2.5 w-2.5 bg-brand-teal" />
                 Website Design · Integrity Swift
               </p>
-              <h1 className="mt-5 font-display text-4xl leading-[1.06] font-extrabold tracking-tight text-balance text-brand-navy sm:text-6xl">
-                Websites designed to be looked at — and acted on.
+              <h1 className="mt-5 font-display text-5xl leading-[1.05] font-extrabold tracking-tight text-balance sm:text-6xl lg:text-7xl">
+                Websites designed to be looked at — and{" "}
+                <span className="text-brand-teal">acted on.</span>
               </h1>
-              <p className="mt-6 max-w-2xl text-lg leading-relaxed text-brand-navy/80">
+              <div aria-hidden="true" className="mt-8 flex h-1.5 w-28">
+                <span className="w-16 bg-brand-teal" />
+                <span className="flex-1 bg-white" />
+              </div>
+              <p className="mt-7 max-w-2xl text-lg leading-relaxed text-brand-ice/90">
                 Integrity Swift designs websites on the platforms businesses
                 actually use — Wix, Wix Studio, Squarespace, WordPress,
                 Shopify and GoDaddy — with art direction, structure and
                 typography considered first, decoration last.
               </p>
               <div className="mt-9 flex flex-wrap gap-4">
-                <Button href="/contact?service=website-design">Start a design project</Button>
-                <Button href="/design/work" variant="secondary">
+                <Button href="/contact?service=website-design" variant="accent">
+                  Start a design project
+                </Button>
+                <Button href="/design/work" variant="inverse">
                   View design work
                 </Button>
               </div>
             </div>
             <aside className="lg:col-span-4" aria-label="Design at a glance">
-              <div className="rounded-lg border border-brand-navy/10 bg-white px-6 py-7">
-                <p className="text-xs font-semibold tracking-[0.18em] text-brand-purple uppercase">
-                  At a glance
-                </p>
-                <dl className="mt-5 space-y-4 text-sm">
-                  <div>
-                    <dt className="font-semibold text-brand-navy">Platforms</dt>
-                    <dd className="mt-1 leading-relaxed text-brand-navy/70">
-                      Wix · Wix Studio · Squarespace · WordPress · Shopify ·
-                      GoDaddy
-                    </dd>
-                  </div>
-                  <div>
-                    <dt className="font-semibold text-brand-navy">Suited to</dt>
-                    <dd className="mt-1 leading-relaxed text-brand-navy/70">
-                      Business sites, stores, bookings, portfolios, membership
-                      & course sites, redesigns
-                    </dd>
-                  </div>
-                  <div>
-                    <dt className="font-semibold text-brand-navy">Approach</dt>
-                    <dd className="mt-1 leading-relaxed text-brand-navy/70">
-                      Structure and typography first; responsive on every
-                      device, by design
-                    </dd>
-                  </div>
-                </dl>
+              <div className="border-2 border-brand-navy bg-white text-brand-navy">
+                <div aria-hidden="true" className="swift-stripes h-2.5 w-full" />
+                <div className="px-6 py-6">
+                  <p className="text-xs font-bold tracking-[0.2em] text-brand-purple uppercase">
+                    At a glance
+                  </p>
+                  <dl className="mt-5 space-y-5 text-sm">
+                    <div>
+                      <dt className="font-bold text-brand-purple">Platforms</dt>
+                      <dd className="mt-1 leading-relaxed text-brand-navy/75">
+                        Wix · Wix Studio · Squarespace · WordPress · Shopify ·
+                        GoDaddy
+                      </dd>
+                    </div>
+                    <div>
+                      <dt className="font-bold text-brand-purple">Suited to</dt>
+                      <dd className="mt-1 leading-relaxed text-brand-navy/75">
+                        Business sites, stores, bookings, portfolios, membership
+                        & course sites, redesigns
+                      </dd>
+                    </div>
+                    <div>
+                      <dt className="font-bold text-brand-purple">Approach</dt>
+                      <dd className="mt-1 leading-relaxed text-brand-navy/75">
+                        Structure and typography first; responsive on every
+                        device, by design
+                      </dd>
+                    </div>
+                  </dl>
+                </div>
               </div>
             </aside>
           </div>
         </Container>
       </section>
 
-      {/* Platforms */}
-      <section id="platforms" aria-labelledby="platforms-heading">
+      {/* Platforms — numbered index rows */}
+      <section id="platforms" aria-labelledby="platforms-heading" className="bg-white">
         <Container className="py-16 sm:py-20">
           <SectionHeading
+            index="01"
             eyebrow="Supported platforms"
             title="Design, on the platform that fits"
             description="Each platform has its own strengths. Explore them — or tell us your goals and we will recommend the right fit."
@@ -193,57 +212,81 @@ export default function DesignPage() {
           <h2 id="platforms-heading" className="sr-only">
             Supported design platforms
           </h2>
-          <ul className="mt-12 grid gap-x-8 gap-y-12 sm:grid-cols-2 lg:grid-cols-3">
+          <ul className="mt-12 border-t-2 border-brand-navy/10">
             {DESIGN_PLATFORMS.map((platform, index) => (
-              <li key={platform.slug} className="border-t-2 border-brand-purple/70 pt-6">
-                <p className="text-xs font-semibold tracking-[0.18em] text-brand-navy/45">
-                  {String(index + 1).padStart(2, "0")}
-                </p>
-                <h3 className="mt-2 font-display text-xl font-bold text-brand-navy">
+              <li key={platform.slug} className="group relative border-b-2 border-brand-navy/10">
+                <div
+                  aria-hidden="true"
+                  className={`absolute inset-y-0 left-0 w-2 ${
+                    index % 2 === 1 ? "bg-brand-teal" : "bg-brand-purple"
+                  }`}
+                />
+                <div className="grid items-baseline gap-3 py-7 pl-8 sm:grid-cols-12 sm:pl-12">
+                  <p
+                    aria-hidden="true"
+                    className={`font-display text-2xl font-extrabold sm:col-span-1 ${
+                      index % 2 === 1 ? "text-brand-cyan-ink" : "text-brand-purple"
+                    }`}
+                  >
+                    {String(index + 1).padStart(2, "0")}
+                  </p>
+                  <div className="sm:col-span-4">
+                    <h3 className="font-display text-2xl font-extrabold tracking-tight text-brand-navy">
+                      <Link
+                        href={`/design/platforms/${platform.slug}`}
+                        className="underline-offset-4 hover:text-brand-purple hover:underline"
+                      >
+                        {platform.name}
+                      </Link>
+                    </h3>
+                    <p className="mt-1 text-sm font-bold text-brand-cyan-ink">
+                      {platform.tagline}
+                    </p>
+                  </div>
+                  <p className="max-w-xl text-[0.9375rem] leading-relaxed text-brand-navy/75 sm:col-span-5">
+                    {platform.description}
+                  </p>
                   <Link
                     href={`/design/platforms/${platform.slug}`}
-                    className="underline-offset-4 hover:text-brand-purple hover:underline"
+                    className="inline-flex min-h-11 items-center text-sm font-bold text-brand-purple underline-offset-4 hover:underline sm:col-span-2 sm:justify-self-end"
                   >
-                    {platform.name}
+                    Explore {platform.name} →
                   </Link>
-                </h3>
-                <p className="mt-1 text-sm font-medium text-brand-cyan-ink">
-                  {platform.tagline}
-                </p>
-                <p className="mt-3 text-[0.9375rem] leading-relaxed text-brand-navy/75">
-                  {platform.description}
-                </p>
-                <Link
-                  href={`/design/platforms/${platform.slug}`}
-                  className="mt-4 inline-flex min-h-11 items-center text-sm font-semibold text-brand-purple underline-offset-4 hover:underline"
-                >
-                  Explore {platform.name} design →
-                </Link>
+                </div>
               </li>
             ))}
           </ul>
         </Container>
       </section>
 
-      {/* Solutions */}
-      <section aria-labelledby="solutions-heading" className="border-y border-brand-navy/10 bg-white">
+      {/* Solutions — turquoise field, numbered two-column list */}
+      <section aria-labelledby="solutions-heading" className="bg-brand-teal text-brand-navy">
         <Container className="py-16 sm:py-20">
           <SectionHeading
+            index="02"
             eyebrow="Design solutions"
             title="What we can design for you"
           />
           <h2 id="solutions-heading" className="sr-only">
             Website design solutions
           </h2>
-          <ul className="mt-12 grid gap-x-8 gap-y-10 sm:grid-cols-2 lg:grid-cols-4">
-            {SOLUTIONS.map((solution) => (
-              <li key={solution.title} className="border-t border-brand-navy/15 pt-5">
-                <h3 className="font-display text-base font-bold text-brand-navy">
-                  {solution.title}
-                </h3>
-                <p className="mt-2 text-sm leading-relaxed text-brand-navy/75">
-                  {solution.text}
-                </p>
+          <ul className="mt-10 grid gap-x-12 sm:grid-cols-2">
+            {SOLUTIONS.map((solution, index) => (
+              <li key={solution.title} className="flex gap-5 border-b border-brand-navy/15 py-6">
+                <span
+                  aria-hidden="true"
+                  className="font-display text-2xl leading-none font-extrabold text-brand-purple"
+                >
+                  {String(index + 1).padStart(2, "0")}
+                </span>
+                <div>
+                  <h3 className="font-display text-lg font-extrabold tracking-tight">
+                    {solution.title}
+                  </h3>
+                  <p className="mt-1.5 text-sm leading-relaxed text-brand-navy/80">
+                    {solution.text}
+                  </p>
+                </div>
               </li>
             ))}
           </ul>
@@ -251,11 +294,12 @@ export default function DesignPage() {
       </section>
 
       {/* Industries */}
-      <section aria-labelledby="industries-heading">
+      <section aria-labelledby="industries-heading" className="bg-white">
         <Container className="py-16 sm:py-20">
           <div className="grid gap-10 lg:grid-cols-12">
             <div className="lg:col-span-5">
               <SectionHeading
+                index="03"
                 eyebrow="Industries"
                 title="Designed for businesses like yours"
                 description="We design for a range of industries. This is general design capability — as client work is published, you will be able to filter the portfolio by industry to see relevant examples."
@@ -264,7 +308,7 @@ export default function DesignPage() {
                 Industries served
               </h2>
             </div>
-            <div className="lg:col-span-7">
+            <div className="lg:col-span-7 lg:pt-16">
               <ul className="flex flex-wrap gap-2" aria-label="Industries we design for">
                 {DESIGN_INDUSTRIES.map((industry) => (
                   <li key={industry}>
@@ -286,10 +330,11 @@ export default function DesignPage() {
         </Container>
       </section>
 
-      {/* Process + FAQs */}
-      <section id="process" aria-labelledby="process-heading" className="border-t border-brand-navy/10 bg-white">
+      {/* Process + FAQs — diamond-node timeline */}
+      <section id="process" aria-labelledby="process-heading" className="border-t border-brand-navy/10 bg-brand-ice">
         <Container className="py-16 sm:py-20">
           <SectionHeading
+            index="04"
             eyebrow="Process & FAQs"
             title="How a design project runs"
             description="A clear, collaborative process from first conversation to launch — with review points along the way."
@@ -297,22 +342,37 @@ export default function DesignPage() {
           <h2 id="process-heading" className="sr-only">
             Website design process
           </h2>
-          <ol className="mt-12 grid gap-x-8 gap-y-10 sm:grid-cols-2 lg:grid-cols-5">
-            {PROCESS_STEPS.map((step) => (
-              <li key={step.step} className="border-t-2 border-brand-cyan/70 pt-5">
-                <p className="font-display text-sm font-extrabold tracking-[0.2em] text-brand-cyan-ink">
-                  {step.step}
+          <ol className="mt-14 ml-2 border-l-2 border-brand-navy/15">
+            {PROCESS_STEPS.map((step, index) => (
+              <li key={step.step} className="relative pb-10 pl-10 last:pb-2">
+                <span
+                  aria-hidden="true"
+                  className={`absolute top-2 -left-[9px] h-4 w-4 rotate-45 border-2 border-brand-navy ${
+                    index % 2 === 1 ? "bg-brand-teal" : "bg-brand-purple"
+                  }`}
+                />
+                <div className="flex flex-wrap items-baseline gap-x-4">
+                  <span
+                    aria-hidden="true"
+                    className={`font-display text-3xl font-extrabold ${
+                      index % 2 === 1 ? "text-brand-cyan-ink" : "text-brand-purple"
+                    }`}
+                  >
+                    {step.step}
+                  </span>
+                  <h3 className="font-display text-xl font-extrabold tracking-tight text-brand-navy">
+                    {step.title}
+                  </h3>
+                </div>
+                <p className="mt-2 max-w-2xl text-[0.9375rem] leading-relaxed text-brand-navy/75">
+                  {step.text}
                 </p>
-                <h3 className="mt-2 font-display text-base font-bold text-brand-navy">
-                  {step.title}
-                </h3>
-                <p className="mt-2 text-sm leading-relaxed text-brand-navy/75">{step.text}</p>
               </li>
             ))}
           </ol>
 
           <div className="mt-20">
-            <h3 className="font-display text-2xl font-bold tracking-tight text-brand-navy">
+            <h3 className="font-display text-2xl font-extrabold tracking-tight text-brand-navy sm:text-3xl">
               Design FAQs
             </h3>
             <div className="mt-8">
@@ -320,12 +380,12 @@ export default function DesignPage() {
             </div>
           </div>
 
-          <div className="mt-16 flex flex-col items-start justify-between gap-6 rounded-lg bg-brand-navy px-6 py-10 sm:flex-row sm:items-center sm:px-10">
+          <div className="wing-panel mt-16 flex flex-col items-start justify-between gap-6 bg-brand-purple px-6 py-10 text-white sm:flex-row sm:items-center sm:px-10">
             <div>
-              <h3 className="font-display text-2xl font-bold tracking-tight text-white">
+              <h3 className="font-display text-2xl font-extrabold tracking-tight sm:text-3xl">
                 Have a website in mind?
               </h3>
-              <p className="mt-2 max-w-xl text-sm leading-relaxed text-brand-ice/75">
+              <p className="mt-2 max-w-xl text-sm leading-relaxed text-brand-ice/85">
                 A short conversation is the best start. Tell us about your
                 business and what the site needs to do.
               </p>

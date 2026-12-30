@@ -12,18 +12,19 @@ const NAV_LINKS = [
   { label: "Contact", href: "/contact" },
 ] as const;
 
+/** Main site header — Integrity Purple surface, turquoise accents, wing-stripe edge. */
 export function MainHeader() {
   const [open, setOpen] = useState(false);
 
   return (
-    <header className="sticky top-0 z-40 border-b border-white/10 bg-brand-navy/95 text-brand-ice backdrop-blur-md">
+    <header className="sticky top-0 z-40 bg-brand-purple text-white shadow-[0_2px_0_0_var(--color-brand-teal)]">
       <a
         href="#main-content"
-        className="sr-only focus:not-sr-only focus:absolute focus:top-3 focus:left-3 focus:z-50 focus:rounded focus:bg-white focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-brand-navy"
+        className="sr-only focus:not-sr-only focus:absolute focus:top-3 focus:left-3 focus:z-50 focus:bg-white focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-brand-navy"
       >
         Skip to content
       </a>
-      <div className="mx-auto flex w-full max-w-6xl items-center justify-between px-5 py-4 sm:px-8">
+      <div className="mx-auto flex w-full max-w-7xl items-center justify-between px-5 py-4 sm:px-8">
         <Link
           href="/"
           aria-label="Integrity Swift — home"
@@ -31,7 +32,7 @@ export function MainHeader() {
         >
           <span className="text-white">Integrity</span>{" "}
           <span className="text-brand-teal">Swift</span>
-          <span className="mt-0.5 block text-[0.625rem] font-semibold tracking-[0.22em] text-brand-ice/60 uppercase">
+          <span className="mt-0.5 block text-[0.625rem] font-semibold tracking-[0.22em] text-brand-ice/70 uppercase">
             Creative Technology Studio
           </span>
         </Link>
@@ -42,7 +43,7 @@ export function MainHeader() {
               <li key={link.label}>
                 <Link
                   href={link.href}
-                  className="text-sm font-medium text-brand-ice/85 transition-colors hover:text-brand-teal"
+                  className="text-sm font-semibold tracking-wide text-brand-ice/85 transition-colors hover:text-brand-teal"
                 >
                   {link.label}
                 </Link>
@@ -56,7 +57,7 @@ export function MainHeader() {
           aria-expanded={open}
           aria-controls="mobile-nav"
           onClick={() => setOpen((value) => !value)}
-          className="inline-flex min-h-11 items-center rounded border border-white/30 px-4 text-sm font-semibold text-white md:hidden"
+          className="inline-flex min-h-11 items-center border-2 border-brand-teal px-4 text-sm font-bold text-white md:hidden"
         >
           {open ? "Close" : "Menu"}
         </button>
@@ -66,15 +67,15 @@ export function MainHeader() {
         <nav
           id="mobile-nav"
           aria-label="Mobile"
-          className="border-t border-white/10 md:hidden"
+          className="border-t border-white/15 md:hidden"
         >
-          <ul className="mx-auto w-full max-w-6xl px-5 py-3 sm:px-8">
+          <ul className="mx-auto w-full max-w-7xl px-5 py-3 sm:px-8">
             {NAV_LINKS.map((link) => (
               <li key={link.label}>
                 <Link
                   href={link.href}
                   onClick={() => setOpen(false)}
-                  className="block py-3 text-base font-medium text-brand-ice transition-colors hover:text-brand-teal"
+                  className="block py-3 text-base font-semibold text-white transition-colors hover:text-brand-teal"
                 >
                   {link.label}
                 </Link>

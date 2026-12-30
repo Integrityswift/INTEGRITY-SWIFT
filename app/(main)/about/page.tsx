@@ -56,6 +56,7 @@ export default function AboutPage() {
             width={896}
             height={1120}
             aspectClassName="aspect-[4/5]"
+            accent="purple"
             priority
             caption="Oluwatobiloba Bolarinwa — Founder, Integrity Swift"
           />
@@ -71,6 +72,10 @@ export default function AboutPage() {
           <p className="mt-3 text-lg font-medium text-brand-navy/75">
             Founder, Integrity Swift — Creative Technology Studio
           </p>
+          <div aria-hidden="true" className="mt-6 flex h-1.5 w-28">
+            <span className="w-16 bg-brand-teal" />
+            <span className="flex-1 bg-brand-purple" />
+          </div>
           <div className="mt-6 flex flex-wrap gap-3">
             <StatusPill tone="purple">Founder-led</StatusPill>
             <StatusPill tone="cyan">Website Design</StatusPill>
@@ -109,28 +114,35 @@ export default function AboutPage() {
 
       <section aria-labelledby="principles-heading" className="mt-20">
         <SectionHeading
+          index="01"
           eyebrow="How the studio works"
           title="Principles behind the work"
         />
         <h3 id="principles-heading" className="sr-only">
           Studio principles
         </h3>
-        <ul className="mt-10 grid gap-10 sm:grid-cols-3 sm:gap-8">
+        <ul className="mt-10 border-t-2 border-brand-navy/10">
           {PRINCIPLES.map((principle, index) => (
             <li
               key={principle.title}
-              className={`border-t-2 pt-6 ${
-                index === 0
-                  ? "border-brand-purple"
-                  : index === 1
-                    ? "border-brand-cyan"
-                    : "border-brand-violet"
-              }`}
+              className="relative grid gap-3 border-b-2 border-brand-navy/10 py-8 sm:grid-cols-12 sm:items-baseline"
             >
-              <h3 className="font-display text-lg font-bold text-brand-navy">
+              <div
+                aria-hidden="true"
+                className={`absolute inset-y-0 left-0 w-2 ${
+                  index === 1 ? "bg-brand-teal" : "bg-brand-purple"
+                }`}
+              />
+              <p
+                aria-hidden="true"
+                className="pl-6 font-display text-4xl font-extrabold text-brand-purple sm:col-span-2 sm:pl-8"
+              >
+                {String(index + 1).padStart(2, "0")}
+              </p>
+              <h3 className="font-display text-2xl font-extrabold tracking-tight text-brand-navy sm:col-span-4">
                 {principle.title}
               </h3>
-              <p className="mt-2 text-[0.9375rem] leading-relaxed text-brand-navy/75">
+              <p className="max-w-xl text-[0.9375rem] leading-relaxed text-brand-navy/75 sm:col-span-6">
                 {principle.text}
               </p>
             </li>

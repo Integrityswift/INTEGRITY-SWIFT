@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { Breadcrumbs } from "@/components/layout/Breadcrumbs";
 import { Button } from "@/components/ui/Button";
 import { Container } from "@/components/ui/Container";
@@ -23,12 +24,17 @@ export default function WorkPage() {
       />
 
       <div className="mt-10 max-w-3xl">
-        <p className="text-xs font-semibold tracking-[0.18em] text-brand-purple uppercase">
+        <p className="flex items-center gap-2.5 text-xs font-bold tracking-[0.2em] text-brand-purple uppercase">
+          <span aria-hidden="true" className="inline-block h-2.5 w-2.5 bg-brand-teal" />
           Portfolio
         </p>
         <h1 className="mt-4 font-display text-4xl font-extrabold tracking-tight text-brand-navy sm:text-5xl">
           Selected work
         </h1>
+        <div aria-hidden="true" className="mt-6 flex h-1.5 w-28">
+          <span className="w-16 bg-brand-teal" />
+          <span className="flex-1 bg-brand-purple" />
+        </div>
         <p className="mt-5 text-lg leading-relaxed text-brand-navy/80">
           One central portfolio, presented across design, development and
           translation. Projects appear here only when they are real,
@@ -48,24 +54,37 @@ export default function WorkPage() {
 
       <section aria-labelledby="browse-heading" className="mt-16">
         <SectionHeading
+          index="01"
           eyebrow="Explore"
           title="Browse by service"
-          description="Dedicated design, development and translation experiences arrive in the next sprints, each with its own filtered view of the central portfolio."
+          description="Each service has its own dedicated experience — design, development and translation — with its own filtered view of the central portfolio."
         />
         <h2 id="browse-heading" className="sr-only">
           Browse the portfolio by service
         </h2>
-        <div className="mt-8 flex flex-wrap gap-4">
-          <Button href="/services#design" variant="secondary">
-            Website Design
-          </Button>
-          <Button href="/services#development" variant="secondary">
-            Website Development
-          </Button>
-          <Button href="/services#translation" variant="secondary">
-            Translation Services
-          </Button>
-        </div>
+        <ul className="mt-10 border-t-2 border-brand-navy/10">
+          {[
+            { n: "01", label: "Website Design", href: "/design", bar: "bg-brand-purple" },
+            { n: "02", label: "Website Development", href: "/development", bar: "bg-brand-teal" },
+            { n: "03", label: "Translation Services", href: "/translation", bar: "bg-brand-purple" },
+          ].map((row) => (
+            <li key={row.n} className="border-b-2 border-brand-navy/10">
+              <Link
+                href={row.href}
+                className="group relative flex min-h-12 items-center gap-5 py-4 pl-6"
+              >
+                <span aria-hidden="true" className={`absolute inset-y-0 left-0 w-2 ${row.bar}`} />
+                <span aria-hidden="true" className="font-display text-xl font-extrabold text-brand-purple">
+                  {row.n}
+                </span>
+                <span className="font-display text-xl font-extrabold tracking-tight text-brand-navy group-hover:text-brand-purple">
+                  {row.label}
+                </span>
+                <span aria-hidden="true" className="ml-auto font-bold text-brand-purple transition-transform group-hover:translate-x-1">→</span>
+              </Link>
+            </li>
+          ))}
+        </ul>
         <div className="mt-8">
           <Button href="/contact">Discuss your project</Button>
         </div>

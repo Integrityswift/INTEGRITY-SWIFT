@@ -49,6 +49,8 @@ Usage ratios on the board: **40%** Midnight Navy foundation · **30%** Integrity
 
 ✅ **Decisions recorded 2026-12-30:** (1) Swift Cyan **`#00B2D6`** is the official value (replaces master-prompt `#0082D6`); site token updated. (2) Rebalance toward board usage ratios — Navy foundation, Purple core, Cyan/Teal expression, Ice neutral — applied to header/hero/footer surfaces. Small text on light surfaces uses the accessible ink derivative `#0065A6`.
 
+🔁 **Superseded later the same day (2026-12-30):** founder directed "use purple and turquoise blue the most and avoid all this ai layout that are generic". Purple + turquoise (Cyan/Teal) now lead the website design; Navy is ink/structure only; layouts rebuilt with sharp angular geometry, oversized index rows and colour-block sections instead of generic rounded card grids. Board ratios retained above as historical record only.
+
 ## Still awaiting founder confirmation
 
 - Activated translation solutions (document, website localisation, business, marketing, product listings, proofreading, editing, content localisation)

@@ -39,12 +39,17 @@ export default function LanguagePairsPage() {
       />
 
       <div className="mt-10 max-w-3xl">
-        <p className="text-xs font-semibold tracking-[0.18em] text-brand-purple uppercase">
+        <p className="flex items-center gap-2.5 text-xs font-bold tracking-[0.2em] text-brand-purple uppercase">
+          <span aria-hidden="true" className="inline-block h-2.5 w-2.5 bg-brand-teal" />
           Languages & industries
         </p>
         <h1 className="mt-4 font-display text-4xl font-extrabold tracking-tight text-balance text-brand-navy sm:text-5xl">
           Confirmed language pairs
         </h1>
+        <div aria-hidden="true" className="mt-6 flex h-1.5 w-28">
+          <span className="w-16 bg-brand-teal" />
+          <span className="flex-1 bg-brand-purple" />
+        </div>
         <p className="mt-5 text-lg leading-relaxed text-brand-navy/80">
           English, Japanese and Thai — in both directions between each
           pairing. These six directions are the pairs Integrity Swift offers.
@@ -52,13 +57,23 @@ export default function LanguagePairsPage() {
         </p>
       </div>
 
-      <ul className="mt-12 grid gap-x-8 gap-y-10 sm:grid-cols-2 lg:grid-cols-3">
-        {LANGUAGE_PAIRS.map((pair) => (
-          <li key={pair.slug} className="border-t-2 border-brand-purple/70 pt-6">
-            <h2 className="font-display text-xl font-bold text-brand-navy">
-              {pair.from} <span aria-hidden="true" className="text-brand-purple">→</span> {pair.to}
+      <ul className="mt-12 border-t-2 border-brand-navy/10">
+        {LANGUAGE_PAIRS.map((pair, index) => (
+          <li
+            key={pair.slug}
+            className="relative grid items-baseline gap-3 border-b-2 border-brand-navy/10 py-8 sm:grid-cols-12"
+          >
+            <div
+              aria-hidden="true"
+              className={`absolute inset-y-0 left-0 w-2 ${
+                index % 2 === 1 ? "bg-brand-teal" : "bg-brand-purple"
+              }`}
+            />
+            <h2 className="pl-6 font-display text-3xl font-extrabold tracking-tight text-brand-navy sm:col-span-5 sm:pl-10">
+              {pair.from}{" "}
+              <span aria-hidden="true" className="text-brand-cyan-ink">→</span> {pair.to}
             </h2>
-            <p className="mt-2.5 text-[0.9375rem] leading-relaxed text-brand-navy/75">
+            <p className="max-w-2xl text-[0.9375rem] leading-relaxed text-brand-navy/75 sm:col-span-7">
               {PAIR_NOTES[pair.label]}
             </p>
           </li>
@@ -67,6 +82,7 @@ export default function LanguagePairsPage() {
 
       <section aria-labelledby="pair-faq-heading" className="mt-20 border-t border-brand-navy/10 pt-12">
         <SectionHeading
+          index="01"
           eyebrow="Good to know"
           title="About our pairs"
           description="A few honest notes on scope, so there are no surprises after you enquire."
@@ -75,17 +91,17 @@ export default function LanguagePairsPage() {
           Notes on language pairs
         </h2>
         <ul className="mt-8 grid gap-x-8 gap-y-6 text-[0.9375rem] leading-relaxed text-brand-navy/80 sm:grid-cols-3">
-          <li className="border-l-2 border-brand-purple/60 pl-5">
+          <li className="border-l-4 border-brand-purple pl-5">
             <strong className="text-brand-navy">Direct pairs included.</strong>{" "}
             Japanese ↔ Thai is offered directly, not via English — useful when
             nuance matters and for documents already in either language.
           </li>
-          <li className="border-l-2 border-brand-purple/60 pl-5">
+          <li className="border-l-4 border-brand-teal pl-5">
             <strong className="text-brand-navy">Scope confirmed per project.</strong>{" "}
             Subject area, length and deadline shape the quotation. Specialised or
             regulated material is discussed openly before acceptance.
           </li>
-          <li className="border-l-2 border-brand-purple/60 pl-5">
+          <li className="border-l-4 border-brand-purple pl-5">
             <strong className="text-brand-navy">Confidentiality by default.</strong>{" "}
             Your documents are used only for your translation and are never
             published or reused as samples without permission.
