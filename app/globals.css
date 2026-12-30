@@ -1,0 +1,51 @@
+@import "tailwindcss";
+
+/*
+ * Integrity Swift design tokens (Sprint 0 spec, docs/sprint-0/05-design-tokens.md).
+ * Official brand values — do not change without founder approval.
+ */
+@theme {
+  --color-brand-purple: #5916BB;
+  --color-brand-cyan: #0082D6;
+  --color-brand-teal: #00D5E6;
+  --color-brand-navy: #0A1128;
+  --color-brand-violet: #8A64FF;
+  --color-brand-ice: #F8FAFC;
+  /* Accessible ink derived from Swift Cyan for small text on light surfaces
+     (official #0082D6 is 4.07:1 on white — large text / UI use only). */
+  --color-brand-cyan-ink: #0065A6;
+
+  --font-sans: "Inter Variable", ui-sans-system, system-ui, -apple-system,
+    "Segoe UI", Roboto, sans-serif;
+  --font-display: "Manrope Variable", "Inter Variable", ui-sans-system,
+    system-ui, sans-serif;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-brand-ice font-sans text-brand-navy antialiased;
+  }
+
+  :focus-visible {
+    outline: 3px solid var(--color-brand-cyan);
+    outline-offset: 2px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}

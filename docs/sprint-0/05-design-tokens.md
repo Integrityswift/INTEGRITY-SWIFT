@@ -1,0 +1,60 @@
+# Sprint 0 — Design-Token Specification
+
+## 1. Official colour palette (locked — do not change without approval)
+
+| Role | Token | Hex | Usage |
+| --- | --- | --- | --- |
+| Integrity Purple | `--brand-purple` | `#5916BB` | Primary brand elements, important buttons, selected navigation states, highlights |
+| Swift Cyan | `--brand-cyan` | `#0082D6` | Secondary primary buttons, links, interactive elements, technical accents |
+| Electric Teal | `--brand-teal` | `#00D5E6` | Subtle highlights, selected status indicators (never body text on light surfaces) |
+| Midnight Navy | `--brand-navy` | `#0A1128` | Dark sections, footer, navigation, interface surfaces, primary body text |
+| Active Violet | `--brand-violet` | `#8A64FF` | Secondary highlights, tightly controlled gradients |
+| Pure Ice | `--brand-ice` | `#F8FAFC` | Light backgrounds, clean content surfaces |
+
+**Hierarchy:** Purple and Cyan dominate. Supporting colours are used with restraint and intent — never all six equally in one view. Gradients are rare and low-contrast (e.g. Purple → Violet only in a small brand accent), never section-wide.
+
+## 2. Verified WCAG contrast guidance (measured)
+
+| Foreground | vs `#FFFFFF` | vs `#F8FAFC` | vs `#0A1128` | Approved text use |
+| --- | --- | --- | --- | --- |
+| `#5916BB` Purple | **9.30:1** (AAA) | **8.89:1** (AAA) | 2.01:1 | Body & headings on light; not on Navy |
+| `#0082D6` Cyan | **4.07:1** | **3.89:1** | 4.60:1 | Large text (≥18pt/14pt bold), icons, borders, UI; **not small body text on light** — use a darker accessible token (`--brand-cyan-ink: #0065A6`, ~5.7:1 on white) for small links |
+| `#00D5E6` Teal | 1.80:1 | 1.72:1 | **10.38:1** | Status dots, accents, large text on Navy only |
+| `#0A1128` Navy | **18.69:1** | **17.86:1** | — | Primary body/heading text on light; background for inverse sections |
+| `#8A64FF` Violet | 3.93:1 | 3.75:1 | 4.76:1 | Large decorative/secondary accents only |
+
+All interactive controls must also meet 3:1 non-text contrast against adjacent colours and have visible `:focus-visible` rings. Semantic tokens (`--text-primary`, `--text-muted`, `--surface`, `--border`, `--accent`) map to these locked brand values so components never hardcode hex codes.
+
+## 3. Typography
+
+| Role | Family | Scale (desktop → mobile) | Weight / tracking |
+| --- | --- | --- | --- |
+| Display / H1 | Manrope | `clamp(2.5rem, 5vw, 4.75rem)` | 700–800, `-0.03em`, line-height 1.06 |
+| Section / H2 | Manrope | `clamp(1.875rem, 3vw, 2.75rem)` | 700, `-0.02em`, line-height 1.15 |
+| Subhead / H3 | Manrope | `1.25rem–1.5rem` | 700, `-0.01em` |
+| Body | Inter | `1rem–1.0625rem` | 400, line-height 1.65, measure ≤ 68ch |
+| UI labels / eyebrows | Inter Medium | `0.75rem–0.8125rem` | 500, `+0.08em`, uppercase where appropriate |
+| Buttons | Inter SemiBold | `0.9375rem` | 600, min height 44px |
+
+Only two typefaces. `font-display: swap`; no FOIT; no external font requests at runtime.
+
+## 4. Spacing, surfaces & motion
+
+- **Spacing scale:** 4 / 8 / 12 / 16 / 24 / 32 / 48 / 64 / 96 / 128 px; generous section padding (96–128px desktop, 64px mobile).
+- **Grid:** 12-column editorial grid, max content width 1280px, intentional asymmetry (e.g. 5/7 and 7/5 splits) rather than uniform card grids.
+- **Radii:** restrained — 4px for controls, 8px for panels, 12px max for media frames. Avoid excessive pill/rounded-card aesthetics.
+- **Borders & lines:** hairline `1px` borders, rules and editorial dividers carry structure instead of shadows everywhere.
+- **Glassmorphism:** permitted **only** on selected navigation, floating filter/info panels and modal overlays — `backdrop-filter: blur(12px)`, subtle translucent Ice/Navy fill, 1px low-opacity border, verified text contrast. Never section-wide.
+- **Motion:** 150–240ms `ease-out` for hover/focus, subtle scroll-reveal only where meaningful; `@media (prefers-reduced-motion: reduce)` disables transforms/transitions entirely. No floating objects, parallax clutter or decorative blobs.
+
+## 5. Experience-level visual direction (shared tokens, distinct composition)
+
+| Experience | Dominant tokens | Composition character |
+| --- | --- | --- |
+| Main `/` | Purple + Cyan on Ice, Navy hero/footer | Editorial, founder-centred, strong typographic hierarchy, real portrait + real work |
+| `/design` | Purple lead + Cyan accents, generous whitespace | Gallery-like, art-directed, large project imagery, asymmetric showcases |
+| `/development` | Navy + Cyan lead, Purple highlights | Structured, precise, technical grid, clean code/interface evidence, clear capability matrix |
+| `/translation` | Ice + Purple with Navy type, Cyan accents | Calm, editorial, document-and-language inspired, readable bi-lingual sample layouts |
+
+## 6. Imagery rules
+Official logo (`INTEGRITY SWIFT LOGO.webp`) used at locked aspect ratio, never recoloured or re-drawn. Founder portrait (`PROFILE PICTURE.webp`) used with consent and accurate alt text. All other imagery must be either founder-supplied approved photography or authentic project screenshots. **No AI-generated images as evidence of client work. No fake mockups, fake testimonials or fake results.**

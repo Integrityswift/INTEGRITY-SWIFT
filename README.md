@@ -1,1 +1,16 @@
 # INTEGRITY-SWIFT
+
+**Integrity Swift — Creative Technology Studio**
+Founded by Oluwatobiloba Bolarinwa · *Built with Integrity. Designed for Progress.*
+
+## Documentation
+
+- [Sprint 0 — Discovery & Environment Audit](docs/sprint-0/01-discovery.md)
+- [Sprint 0 — Sitemap & Route Architecture](docs/sprint-0/02-sitemap.md)
+- [Sprint 0 — Technical Architecture](docs/sprint-0/03-architecture.md)
+- [Sprint 0 — Database Schema & RLS](docs/sprint-0/04-database-schema.md)
+- [Sprint 0 — Design Tokens](docs/sprint-0/05-design-tokens.md)
+- [Sprint 0 — Backlog & Founder Approvals](docs/sprint-0/06-backlog-and-approvals.md)
+
+Application development begins after Sprint 0 architecture approval.
+
