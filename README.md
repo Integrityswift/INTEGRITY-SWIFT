@@ -27,4 +27,5 @@ Application development begins after Sprint 0 architecture approval.
 - [Sprint 8 — Admin Foundation Report](docs/sprint-8/admin-foundation-report.md)
 - [Sprint 9 — Deployment Report](docs/sprint-9/deployment-report.md)
 - [Reference Portfolios (Design + Development) — Placement Report](docs/sprint-9/reference-portfolios-report.md)
+- [Sprint 10 — Pattern Adoption Report](docs/sprint-10/pattern-adoption-report.md)
 
