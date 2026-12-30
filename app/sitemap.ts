@@ -1,6 +1,7 @@
 import type { MetadataRoute } from "next";
 import { DESIGN_PLATFORMS } from "@/lib/data/platforms";
 import { DEVELOPMENT_PLATFORMS } from "@/lib/data/development";
+import { ARTICLES } from "@/lib/data/insights";
 // Translation routes are static strings below (pairs are content, not routes).
 
 const siteUrl = (
@@ -17,6 +18,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/services",
     "/portfolio",
     "/insights",
+    ...ARTICLES.map((article) => `/insights/${article.slug}`),
     "/contact",
     "/design",
     "/design/work",
