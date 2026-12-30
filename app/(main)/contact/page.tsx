@@ -3,6 +3,7 @@ import { Breadcrumbs } from "@/components/layout/Breadcrumbs";
 import { EnquiryForm } from "@/components/forms/EnquiryForm";
 import { Container } from "@/components/ui/Container";
 import { SiteImage } from "@/components/ui/SiteImage";
+import { CONTACT_EMAIL, CONTACT_PHONES } from "@/lib/data/contact";
 import {
   SERVICE_INTERESTS,
   SERVICE_LABELS,
@@ -64,6 +65,36 @@ export default async function ContactPage({
             </>
           ) : null}
         </p>
+      </div>
+
+      <div className="mt-10 grid gap-4 sm:grid-cols-3">
+        <div className="border-2 border-brand-navy bg-white px-5 py-4">
+          <p className="text-xs font-bold tracking-[0.2em] text-brand-purple uppercase">
+            Email
+          </p>
+          <a
+            href={`mailto:${CONTACT_EMAIL}`}
+            className="mt-2 block font-display text-sm font-bold break-all text-brand-navy transition-colors hover:text-brand-purple"
+          >
+            {CONTACT_EMAIL}
+          </a>
+        </div>
+        {CONTACT_PHONES.map((phone) => (
+          <div
+            key={phone.href}
+            className="border-2 border-brand-navy bg-white px-5 py-4"
+          >
+            <p className="text-xs font-bold tracking-[0.2em] text-brand-purple uppercase">
+              Phone · {phone.label}
+            </p>
+            <a
+              href={phone.href}
+              className="mt-2 block font-display text-sm font-bold text-brand-navy transition-colors hover:text-brand-purple"
+            >
+              {phone.display}
+            </a>
+          </div>
+        ))}
       </div>
 
       <div className="mt-12 grid gap-12 lg:grid-cols-12">

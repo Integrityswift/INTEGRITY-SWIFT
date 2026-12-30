@@ -6,6 +6,7 @@ import { MediaFrame } from "@/components/ui/MediaFrame";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { StatusPill } from "@/components/ui/StatusPill";
 import { organizationJsonLd, websiteJsonLd } from "@/lib/seo/json-ld";
+import { CONTACT_EMAIL, CONTACT_PHONES } from "@/lib/data/contact";
 
 const SERVICES = [
   {
@@ -326,6 +327,32 @@ export default function HomePage() {
               Review the services
             </Button>
           </div>
+          <ul className="mt-10 flex flex-wrap gap-x-10 gap-y-3 text-sm font-semibold">
+            <li>
+              <span className="mr-2.5 text-xs font-bold tracking-[0.2em] text-brand-teal uppercase">
+                Email
+              </span>
+              <a
+                href={`mailto:${CONTACT_EMAIL}`}
+                className="break-all text-white underline-offset-4 transition-colors hover:text-brand-teal hover:underline"
+              >
+                {CONTACT_EMAIL}
+              </a>
+            </li>
+            {CONTACT_PHONES.map((phone) => (
+              <li key={phone.href}>
+                <span className="mr-2.5 text-xs font-bold tracking-[0.2em] text-brand-teal uppercase">
+                  {phone.label}
+                </span>
+                <a
+                  href={phone.href}
+                  className="text-white underline-offset-4 transition-colors hover:text-brand-teal hover:underline"
+                >
+                  {phone.display}
+                </a>
+              </li>
+            ))}
+          </ul>
 
           <div className="mt-16 flex flex-col items-start gap-4 border-t border-white/20 pt-8 sm:flex-row sm:items-center sm:justify-between">
             <p className="font-display text-xl font-extrabold tracking-tight">

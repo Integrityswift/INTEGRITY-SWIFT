@@ -2,6 +2,8 @@
  * Structured data builders. Only factual studio information is emitted —
  * no invented ratings, reviews or aggregate claims.
  */
+import { CONTACT_EMAIL, CONTACT_PHONES } from "@/lib/data/contact";
+
 export function organizationJsonLd(siteUrl: string) {
   return {
     "@context": "https://schema.org",
@@ -12,6 +14,13 @@ export function organizationJsonLd(siteUrl: string) {
     slogan: "Built with Integrity. Designed for Progress.",
     logo: `${siteUrl}/brand/logo.webp`,
     founder: { "@id": `${siteUrl}/about#person` },
+    contactPoint: CONTACT_PHONES.map((phone) => ({
+      "@type": "ContactPoint",
+      telephone: phone.href.replace("tel:", ""),
+      email: CONTACT_EMAIL,
+      contactType: "customer service",
+      availableLanguage: ["English", "Japanese", "Thai"],
+    })),
     makesOffer: [
       { "@type": "Offer", itemOffered: { "@type": "Service", name: "Website Design" } },
       { "@type": "Offer", itemOffered: { "@type": "Service", name: "Website Development" } },
