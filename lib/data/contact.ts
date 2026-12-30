@@ -14,3 +14,21 @@ export const CONTACT_PHONES = [
     href: "tel:+447865764354",
   },
 ] as const;
+
+/**
+ * WhatsApp click-to-chat on the Nigerian line (the studio's WhatsApp
+ * account, founder-confirmed 30 Dec 2026). `whatsappLink()` builds a wa.me
+ * URL with the visitor's message prefilled. The default text is a neutral
+ * enquiry greeting — no claims, no invented details.
+ */
+export const WHATSAPP_NUMBER = "2348082597481";
+export const WHATSAPP_DISPLAY = "+234 808 259 7481";
+
+export const WHATSAPP_DEFAULT_MESSAGE =
+  "Hello Integrity Swift, I visited your website and I'd like to make an enquiry about your services. Please let me know the next steps. Thank you!";
+
+export function whatsappLink(
+  message: string = WHATSAPP_DEFAULT_MESSAGE,
+): string {
+  return `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
+}

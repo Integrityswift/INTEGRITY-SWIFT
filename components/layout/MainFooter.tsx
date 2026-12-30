@@ -1,5 +1,10 @@
 import Link from "next/link";
-import { CONTACT_EMAIL, CONTACT_PHONES } from "@/lib/data/contact";
+import {
+  CONTACT_EMAIL,
+  CONTACT_PHONES,
+  WHATSAPP_DISPLAY,
+  whatsappLink,
+} from "@/lib/data/contact";
 
 const EXPLORE_LINKS = [
   { label: "About", href: "/about" },
@@ -94,6 +99,17 @@ export function MainFooter() {
                 </a>
               </li>
             ))}
+            <li>
+              <span className="text-brand-ice/60">WhatsApp: </span>
+              <a
+                href={whatsappLink()}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-brand-ice/85 transition-colors hover:text-brand-teal"
+              >
+                {WHATSAPP_DISPLAY}
+              </a>
+            </li>
           </ul>
         </div>
       </div>

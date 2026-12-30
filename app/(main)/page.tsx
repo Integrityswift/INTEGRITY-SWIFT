@@ -6,7 +6,12 @@ import { MediaFrame } from "@/components/ui/MediaFrame";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { StatusPill } from "@/components/ui/StatusPill";
 import { organizationJsonLd, websiteJsonLd } from "@/lib/seo/json-ld";
-import { CONTACT_EMAIL, CONTACT_PHONES } from "@/lib/data/contact";
+import {
+  CONTACT_EMAIL,
+  CONTACT_PHONES,
+  WHATSAPP_DISPLAY,
+  whatsappLink,
+} from "@/lib/data/contact";
 
 const SERVICES = [
   {
@@ -352,6 +357,19 @@ export default function HomePage() {
                 </a>
               </li>
             ))}
+            <li>
+              <span className="mr-2.5 text-xs font-bold tracking-[0.2em] text-brand-teal uppercase">
+                WhatsApp
+              </span>
+              <a
+                href={whatsappLink()}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-white underline-offset-4 transition-colors hover:text-brand-teal hover:underline"
+              >
+                {WHATSAPP_DISPLAY}
+              </a>
+            </li>
           </ul>
 
           <div className="mt-16 flex flex-col items-start gap-4 border-t border-white/20 pt-8 sm:flex-row sm:items-center sm:justify-between">
