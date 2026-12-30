@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import Image from "next/image";
 import Link from "next/link";
 
 /**
@@ -19,13 +20,25 @@ export default function DevelopmentLayout({ children }: { children: ReactNode })
     <div className="flex flex-1 flex-col">
       <header className="bg-brand-teal text-brand-navy shadow-[0_3px_0_0_var(--color-brand-purple)]">
         <div className="mx-auto flex w-full max-w-7xl flex-wrap items-center justify-between gap-3 px-5 py-4 sm:px-8">
-          <p className="font-display text-lg font-extrabold tracking-tight">
-            <span className="text-brand-navy">Website</span>{" "}
-            <span className="text-brand-purple">Development</span>
-            <span className="mt-0.5 block text-[0.625rem] font-semibold tracking-[0.22em] text-brand-navy/60 uppercase">
-              Integrity Swift
+          <div className="flex items-center gap-3">
+            <span className="inline-flex bg-white px-2.5 py-1.5">
+              <Image
+                src="/brand/logo-transparent.png"
+                alt="Integrity Swift"
+                width={484}
+                height={169}
+                priority
+                className="h-8 w-auto"
+              />
             </span>
-          </p>
+            <p className="font-display text-lg font-extrabold tracking-tight">
+              <span className="text-brand-navy">Website</span>{" "}
+              <span className="text-brand-purple">Development</span>
+              <span className="mt-0.5 block text-[0.625rem] font-semibold tracking-[0.22em] text-brand-navy/60 uppercase">
+                Integrity Swift
+              </span>
+            </p>
+          </div>
           <nav aria-label="Development experience">
             <ul className="flex flex-wrap items-center gap-1.5">
               {DEV_NAV.map((item) => (

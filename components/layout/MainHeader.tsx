@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import Image from "next/image";
 import Link from "next/link";
 
 const NAV_LINKS = [
@@ -24,17 +25,23 @@ export function MainHeader() {
       >
         Skip to content
       </a>
-      <div className="mx-auto flex w-full max-w-7xl items-center justify-between px-5 py-4 sm:px-8">
+      <div className="mx-auto flex w-full max-w-7xl items-center justify-between px-5 py-3 sm:px-8">
+        {/* Official logo (founder-supplied). The artwork is purple + turquoise,
+            so on the purple header it sits in a white panel — placed directly
+            on purple, the purple half of the mark would disappear. */}
         <Link
           href="/"
           aria-label="Integrity Swift — home"
-          className="font-display text-xl font-extrabold tracking-tight"
+          className="inline-flex bg-white px-3 py-2"
         >
-          <span className="text-white">Integrity</span>{" "}
-          <span className="text-brand-teal">Swift</span>
-          <span className="mt-0.5 block text-[0.625rem] font-semibold tracking-[0.22em] text-brand-ice/70 uppercase">
-            Creative Technology Studio
-          </span>
+          <Image
+            src="/brand/logo-transparent.png"
+            alt=""
+            width={484}
+            height={169}
+            priority
+            className="h-9 w-auto sm:h-11"
+          />
         </Link>
 
         <nav aria-label="Primary" className="hidden md:block">

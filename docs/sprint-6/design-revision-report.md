@@ -59,3 +59,12 @@ Foundations (`app/globals.css`, `Button`, `SectionHeading`, `StatusPill`, `Empty
 ## Next step (pending founder “proceed”)
 
 **Sprint 7** as proposed after Sprint 6 (Insights experience + portfolio completion pass), or founder-directed alternative.
+
+## Addendum — Official logo in the header (founder, 2026-12-30)
+
+The founder supplied the official logo lockup (`IntegritySwift` shield mark) and directed that it be placed in the header, replacing the typographic wordmark.
+
+- Source file saved unaltered as `public/brand/logo-header-source.png` (584×239 PNG, SHA-256 `1c86c00fce8ab330d25b36793d29ad849f8890ed6c1fb2a6be3fe1c8a24df928`). It has an opaque near-white background, not transparency.
+- A transparent derivative was produced by removing only the background (`public/brand/logo-transparent.png`, 484×169 after trimming padding). Artwork pixels, colours and proportions are untouched — no recolouring, redrawing or stretching.
+- Placement: the mark is purple + turquoise, so placed directly on the purple header the purple half (“Integrity”, shield outline) disappears into the background (verified visually). The logo therefore sits in a sharp white panel in the header (and matching panel in the footer brand block), preserving the mark exactly as supplied.
+- The official logo now appears in the main site header and footer, and as a small chip beside the experience name in each service sub-header (Design, Development, Translation), so the mark is present in every page header.

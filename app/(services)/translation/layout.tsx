@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import Image from "next/image";
 import Link from "next/link";
 
 /**
@@ -20,13 +21,23 @@ export default function TranslationLayout({ children }: { children: ReactNode })
     <div className="flex flex-1 flex-col">
       <header className="bg-brand-ice">
         <div className="mx-auto flex w-full max-w-7xl flex-wrap items-center justify-between gap-3 px-5 py-4 sm:px-8">
-          <p className="font-display text-lg font-extrabold tracking-tight">
-            <span className="text-brand-purple">Translation</span>{" "}
-            <span className="text-brand-navy">Services</span>
-            <span className="mt-0.5 block text-[0.625rem] font-semibold tracking-[0.22em] text-brand-navy/55 uppercase">
-              Integrity Swift
-            </span>
-          </p>
+          <div className="flex items-center gap-3">
+            <Image
+              src="/brand/logo-transparent.png"
+              alt="Integrity Swift"
+              width={484}
+              height={169}
+              priority
+              className="h-9 w-auto"
+            />
+            <p className="font-display text-lg font-extrabold tracking-tight">
+              <span className="text-brand-purple">Translation</span>{" "}
+              <span className="text-brand-navy">Services</span>
+              <span className="mt-0.5 block text-[0.625rem] font-semibold tracking-[0.22em] text-brand-navy/55 uppercase">
+                Integrity Swift
+              </span>
+            </p>
+          </div>
           <nav aria-label="Translation experience">
             <ul className="flex flex-wrap items-center gap-1.5">
               {TRANSLATION_NAV.map((item) => (
