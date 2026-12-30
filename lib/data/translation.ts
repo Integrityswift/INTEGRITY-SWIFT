@@ -3,7 +3,10 @@
  * Language pairs are founder-confirmed (2026-12-30) — the ONLY directional
  * pairs advertised. Solutions/subject areas are presented as project types
  * to discuss, with scope confirmed per enquiry; no regulated-specialist
- * (legal/medical) competence is claimed.
+ * (legal/medical) competence is claimed. Subject fields follow the
+ * founder's Service Catalogue (2026-12-30); regulated fields (healthcare,
+ * legal, finance, medical devices) require qualified specialist
+ * translators and review.
  */
 export interface LanguageDirection {
   from: string;
@@ -44,13 +47,34 @@ export const LANGUAGES = [
 ] as const;
 
 export const SUBJECT_AREAS = [
-  "Business & corporate documents",
-  "Websites & digital content",
-  "Marketing & promotional material",
-  "Education & training material",
-  "Tourism & hospitality content",
-  "Product listings & e-commerce",
-  "Personal & general documents",
+  "Business and corporate",
+  "Marketing and advertising",
+  "E-commerce and retail",
+  "Website and software localisation",
+  "Technology and IT",
+  "Education and academic",
+  "General content",
+  "Travel, tourism and hospitality",
+  "Food and beverage",
+  "Fashion, beauty and lifestyle",
+  "Healthcare and medical",
+  "Legal and compliance",
+  "Finance, banking and insurance",
+  "Engineering and manufacturing",
+  "Science and research",
+  "Human resources and recruitment",
+  "Real estate and property",
+  "Government and public sector",
+  "Nonprofit and international development",
+  "Environment and sustainability",
+  "Automotive and transport",
+  "Telecommunications",
+  "Entertainment, media and publishing",
+  "Sports and fitness",
+  "Events and culture",
+  "E-learning and training",
+  "Customer service and support",
+  "Medical devices and pharmaceuticals",
 ] as const;
 
 export const TRANSLATION_SOLUTIONS = [

@@ -1,5 +1,7 @@
 /**
- * Development experience taxonomy.
+ * Development experience taxonomy. Service names follow the founder's
+ * Service Catalogue (2026-12-30); specific integrations are confirmed
+ * per project during discovery.
  * Copy is factual platform/solution positioning only — no invented projects,
  * certifications or pre-claimed vendor integrations. Specific integrations
  * are confirmed per project during discovery.
@@ -135,18 +137,35 @@ export function getDevelopmentPlatform(
 }
 
 export const DEVELOPMENT_SOLUTIONS = [
-  "Custom functionality",
-  "CMS & content management",
+  "Custom website development",
+  "Frontend development",
+  "Backend development",
+  "CMS setup and customisation",
   "E-commerce development",
-  "Payment integration",
-  "Booking systems",
-  "API & CRM integrations",
-  "Forms & lead capture",
-  "Email & notifications",
-  "Troubleshooting & fixes",
-  "Maintenance & support",
-  "Technical SEO",
+  "Payment gateway integration",
+  "Booking and appointment systems",
+  "API integration",
+  "CRM integration",
+  "Forms and lead capture",
+  "Authentication and user accounts",
+  "Membership and subscriptions",
+  "Search and filtering",
+  "Database design and integration",
+  "Custom dashboards and portals",
+  "Email and notification integration",
+  "Third-party software integration",
+  "Website migration",
+  "Website redesign",
   "Performance optimisation",
+  "Technical SEO implementation",
+  "Accessibility improvements",
+  "Security hardening",
+  "Troubleshooting and bug fixing",
+  "Maintenance and support",
+  "Analytics implementation",
+  "Multilingual website implementation",
+  "Headless CMS / API-driven websites",
+  "Web application features",
 ] as const;
 
 export const CRM_INTEGRATION_CATEGORIES = [

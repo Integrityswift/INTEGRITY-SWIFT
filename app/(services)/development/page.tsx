@@ -228,6 +228,11 @@ export default function DevelopmentPage() {
               </li>
             ))}
           </ul>
+          <p className="mt-8 max-w-3xl text-sm leading-relaxed text-brand-navy/65">
+            Benefits depend on implementation quality, platform limits,
+            third-party providers and your own processes — rankings, sales,
+            security and performance outcomes are never guaranteed.
+          </p>
 
           <div className="mt-14">
             <p className="text-xs font-bold tracking-[0.16em] text-brand-navy/60 uppercase">

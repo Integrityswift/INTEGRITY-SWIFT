@@ -212,8 +212,10 @@ export default function TranslationPage() {
               </h3>
               <p className="mt-3 text-[0.9375rem] leading-relaxed text-brand-navy/75">
                 Work we regularly discuss — the exact scope and suitability of
-                every project is confirmed in your quotation, especially for
-                specialised or regulated material.
+                every project is confirmed in your quotation. Regulated
+                fields (healthcare and medical, legal and compliance,
+                finance, and medical devices) are only accepted with
+                qualified specialist translators and review.
               </p>
             </div>
             <div className="lg:col-span-7">

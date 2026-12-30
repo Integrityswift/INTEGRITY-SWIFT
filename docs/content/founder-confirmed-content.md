@@ -51,6 +51,15 @@ Usage ratios on the board: **40%** Midnight Navy foundation · **30%** Integrity
 
 🔁 **Superseded later the same day (2026-12-30):** founder directed "use purple and turquoise blue the most and avoid all this ai layout that are generic". Purple + turquoise (Cyan/Teal) now lead the website design; Navy is ink/structure only; layouts rebuilt with sharp angular geometry, oversized index rows and colour-block sections instead of generic rounded card grids. Board ratios retained above as historical record only.
 
+## Service catalogue (founder-supplied 2026-12-30)
+
+Source: `service-catalogue-source.pdf` — "Integrity Swift | Creative Technology Studio — Professional Service Catalogue" (7 pages: design platforms, development services & benefits, translation directions & subject fields, recommended structure/governance). Adopted into the website the same day:
+
+- **Design platforms:** Wix & Wix Studio primary; WordPress, Shopify, Squarespace, Webflow, GoDaddy featured (individual pages — Webflow added). The remaining 27 catalogue platforms are listed on `/design` as "The wider platform catalogue" with their typical use cases. Catalogue caveat retained in copy: capabilities depend on platform plans, integrations and project requirements; only platforms the studio can competently deliver are advertised.
+- **Development services:** the catalogue's 29 named services now form the development solutions list (including frontend/backend, authentication, dashboards/portals, migration, accessibility, security hardening, analytics, multilingual and headless/API builds). Catalogue safeguard retained on the page: benefits depend on implementation, platform limits and providers; rankings, sales, security and performance outcomes are never guaranteed.
+- **Translation:** six directions unchanged (already confirmed). Subject fields expanded to the catalogue's 28 fields, with its safeguard: healthcare/medical, legal/compliance, finance and medical-devices material only with qualified specialist translators and review. No specialist competence claimed beyond that.
+- **Structure/governance (catalogue §04):** already implemented — three route-based experiences, one central portfolio database, reviews pending until verified, genuine evidence only.
+
 ## Still awaiting founder confirmation
 
 - Activated translation solutions (document, website localisation, business, marketing, product listings, proofreading, editing, content localisation)

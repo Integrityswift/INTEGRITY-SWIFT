@@ -8,13 +8,14 @@ import { SectionHeading } from "@/components/ui/SectionHeading";
 import { StatusPill } from "@/components/ui/StatusPill";
 import {
   DESIGN_INDUSTRIES,
+  DESIGN_PLATFORM_DIRECTORY,
   DESIGN_PLATFORMS,
 } from "@/lib/data/platforms";
 
 export const metadata: Metadata = {
   title: "Website Design",
   description:
-    "Website design services by Integrity Swift across Wix, Wix Studio, Squarespace, WordPress, Shopify and GoDaddy Website Builder — business sites, e-commerce, bookings, portfolios and redesigns.",
+    "Website design services by Integrity Swift across Wix, Wix Studio, Squarespace, WordPress, Shopify, Webflow and GoDaddy Website Builder — business sites, e-commerce, bookings, portfolios and redesigns.",
   alternates: { canonical: "/design" },
 };
 
@@ -85,7 +86,7 @@ const DESIGN_FAQS = [
   {
     question: "Which platforms do you design on?",
     answer:
-      "Wix, Wix Studio, Squarespace, WordPress, Shopify and GoDaddy Website Builder. We recommend the platform that fits your goals, budget and how much you want to manage the site yourself afterwards.",
+      "Wix, Wix Studio, Squarespace, WordPress, Shopify, Webflow and GoDaddy Website Builder — plus a wider catalogue of platforms listed on this page. We recommend the platform that fits your goals, budget and how much you want to manage the site yourself afterwards.",
   },
   {
     question: "Can you redesign my existing website?",
@@ -151,7 +152,7 @@ export default function DesignPage() {
               <p className="mt-7 max-w-2xl text-lg leading-relaxed text-brand-ice/90">
                 Integrity Swift designs websites on the platforms businesses
                 actually use — Wix, Wix Studio, Squarespace, WordPress,
-                Shopify and GoDaddy — with art direction, structure and
+                Shopify, Webflow and GoDaddy — with art direction, structure and
                 typography considered first, decoration last.
               </p>
               <div className="mt-9 flex flex-wrap gap-4">
@@ -175,7 +176,7 @@ export default function DesignPage() {
                       <dt className="font-bold text-brand-purple">Platforms</dt>
                       <dd className="mt-1 leading-relaxed text-brand-navy/75">
                         Wix · Wix Studio · Squarespace · WordPress · Shopify ·
-                        GoDaddy
+                        Webflow · GoDaddy
                       </dd>
                     </div>
                     <div>
@@ -256,6 +257,30 @@ export default function DesignPage() {
               </li>
             ))}
           </ul>
+
+          <div className="mt-16 border-t-2 border-brand-navy/10 pt-10">
+            <h3 className="font-display text-2xl font-extrabold tracking-tight text-brand-navy">
+              The wider platform catalogue
+            </h3>
+            <p className="mt-3 max-w-3xl text-[0.9375rem] leading-relaxed text-brand-navy/70">
+              Beyond the featured platforms above, the studio catalogue
+              includes the builders and commerce platforms below, with their
+              typical uses. Tell us the platform you have in mind — the right
+              fit depends on your goals, content and budget.
+            </p>
+            <ul className="mt-8 grid gap-x-10 gap-y-6 sm:grid-cols-2 lg:grid-cols-3">
+              {DESIGN_PLATFORM_DIRECTORY.map((entry) => (
+                <li key={entry.name} className="border-t border-brand-navy/15 pt-4">
+                  <h4 className="font-display text-base font-bold text-brand-navy">
+                    {entry.name}
+                  </h4>
+                  <p className="mt-1 text-sm leading-relaxed text-brand-navy/70">
+                    {entry.useCases}
+                  </p>
+                </li>
+              ))}
+            </ul>
+          </div>
         </Container>
       </section>
 

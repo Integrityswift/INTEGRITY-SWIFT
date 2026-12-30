@@ -23,14 +23,20 @@ const DESIGN_SOLUTIONS = [
 ] as const;
 
 const DEVELOPMENT_SOLUTIONS = [
-  "Custom website functionality",
-  "CMS setup & content management",
-  "E-commerce & payment integration",
-  "Booking systems",
-  "API & CRM integrations (verified implementations)",
-  "Forms & lead capture",
-  "Technical SEO & performance",
-  "Troubleshooting & maintenance",
+  "Custom website development",
+  "CMS setup and customisation",
+  "E-commerce development",
+  "Payment gateway integration",
+  "Booking and appointment systems",
+  "API integration",
+  "CRM integration",
+  "Forms and lead capture",
+  "Technical SEO implementation",
+  "Accessibility improvements",
+  "Security hardening",
+  "Website migration",
+  "Analytics implementation",
+  "Maintenance and support",
 ] as const;
 
 const LANGUAGE_PAIRS = [
@@ -88,7 +94,8 @@ export default function ServicesPage() {
           <p className="mt-5 max-w-3xl text-base leading-relaxed text-brand-ice/90">
             Thoughtful, art-directed website design on <strong className="text-white">Wix</strong>,{" "}
             <strong className="text-white">Wix Studio</strong>, <strong className="text-white">Squarespace</strong>,{" "}
-            <strong className="text-white">WordPress</strong>, <strong className="text-white">Shopify</strong> and{" "}
+            <strong className="text-white">WordPress</strong>, <strong className="text-white">Shopify</strong>,{" "}
+            <strong className="text-white">Webflow</strong> and{" "}
             <strong className="text-white">GoDaddy Website Builder</strong> — designed around your
             business, your audience and the way people actually use the web.
           </p>

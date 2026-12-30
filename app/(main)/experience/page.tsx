@@ -36,6 +36,7 @@ const PLATFORMS = [
   "Squarespace",
   "WordPress",
   "Shopify",
+  "Webflow",
   "GoDaddy Website Builder",
   "Next.js",
   "React",
