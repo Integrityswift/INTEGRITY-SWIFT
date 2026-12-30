@@ -13,6 +13,21 @@
 
 **Hierarchy:** Purple and Cyan dominate. Supporting colours are used with restraint and intent — never all six equally in one view. Gradients are rare and low-contrast (e.g. Purple → Violet only in a small brand accent), never section-wide.
 
+### Founder palette board (supplied 2026-12-30, `docs/content/color-palette-source.png`)
+
+| Colour | Board role | HEX | RGB | CMYK | Meaning |
+| --- | --- | --- | --- | --- | --- |
+| Integrity Purple | Primary Core | `#5916BB` | 89, 22, 184 | 76, 92, 0, 0 | Brand Identity, Trust & Authority |
+| Swift Cyan | Primary Accent | `#00B2D6` ⚠️ | 0, 178, 214 | 78, 5, 12, 0 | Velocity, Agility & Innovation |
+| Electric Teal | Energy Accent | `#00D5E6` | 0, 213, 230 | 64, 0, 15, 0 | Precision & Progress |
+| Midnight Navy | Foundation Base | `#0A1128` | 10, 17, 40 | 92, 80, 48, 62 | Security, Depth & Stability |
+| Active Violet | Secondary Expression | `#8A64FF` | 138, 100, 255 | 55, 62, 0, 0 | Creativity & Dynamic Balance |
+| Pure Ice | Neutral Surface | `#F8FAFC` | 248, 250, 252 | 2, 1, 0, 1 | Negative Space, Clarity & Contrast |
+
+**Board usage ratios:** 40% Foundation (Deep Midnight Navy) · 30% Core Identity (Integrity Purple) · 20% Expression (Swift Cyan & Teal) · 10% Neutral (Clear Off-White).
+
+> ⚠️ **Swift Cyan discrepancy — decision pending founder:** the board specifies `#00B2D6`, but the master prompt and current site token use `#0082D6`. Five of six colours match exactly. Contrast differs materially: `#0082D6` is 4.07:1 on white / 4.60:1 on Navy; `#00B2D6` is 2.52:1 on white (decorative/large-on-dark only) / 7.42:1 on Navy. No change will be made until the founder confirms which value is official.
+
 ## 2. Verified WCAG contrast guidance (measured)
 
 | Foreground | vs `#FFFFFF` | vs `#F8FAFC` | vs `#0A1128` | Approved text use |

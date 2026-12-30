@@ -32,6 +32,23 @@ Source: founder-supplied flow diagram received 2026-12-30. (The diagram’s doma
 
 Implementation status: main site + Design experience built to this flow (Sprints 3–4). Development (Sprint 5) will include the distinct **CRM and Integrations** section; Translation (Sprint 6) will include **Languages and Industries** and **Translation Solutions and Samples**.
 
+## Colour palette (founder board supplied 2026-12-30)
+
+Source board saved as `color-palette-source.png` (Integrity Swift Brand Identity System — 02. Color Palette, guide v1.0).
+
+| Colour | HEX (board) | Role | Meaning |
+| --- | --- | --- | --- |
+| Integrity Purple | `#5916BB` | Primary Core | Brand Identity, Trust & Authority |
+| Swift Cyan | `#00B2D6` ⚠️ | Primary Accent | Velocity, Agility & Innovation |
+| Electric Teal | `#00D5E6` | Energy Accent | Precision & Progress |
+| Midnight Navy | `#0A1128` | Foundation Base | Security, Depth & Stability |
+| Active Violet | `#8A64FF` | Secondary Expression | Creativity & Dynamic Balance |
+| Pure Ice | `#F8FAFC` | Neutral Surface | Negative Space, Clarity & Contrast |
+
+Usage ratios on the board: **40%** Midnight Navy foundation · **30%** Integrity Purple core identity · **20%** Swift Cyan & Teal expression · **10%** Pure Ice neutral.
+
+⚠️ **Pending decision:** Swift Cyan on the board (`#00B2D6`, RGB 0,178,214) differs from the master-prompt/current site value (`#0082D6`). All other colours match the site tokens exactly. The site token will be changed only on the founder’s explicit confirmation.
+
 ## Still awaiting founder confirmation
 
 - Activated translation solutions (document, website localisation, business, marketing, product listings, proofreading, editing, content localisation)
