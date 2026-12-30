@@ -140,7 +140,7 @@ export default function ExperiencePage() {
           <EmptyState title="Verified experience details coming soon" />
         </div>
         <div className="mt-10 flex flex-wrap gap-4">
-          <Button href="/work">Browse selected work</Button>
+          <Button href="/portfolio">View the portfolio</Button>
           <Button href="/contact" variant="secondary">
             Discuss a project
           </Button>

@@ -87,3 +87,7 @@ Per founder direction, each service experience now opens with an automated, endl
 - **Translation** (`/translation` hero top): the six confirmed pairs flowing, labelled in each language's own script (日本語 / ไทย / English) — labels only, no translated content invented.
 
 Implemented as a shared `ShowcaseMarquee` component; duplicated tiles are `aria-hidden` with a screen-reader listing provided.
+
+## Addendum 4 — Portfolio page on the main website (2026-12-30)
+
+Per founder direction ("there should be a page for portfolio in the main website"), the former `/work` listing became a proper **Portfolio** page at `/portfolio`: clear header label (desktop + mobile), portfolio governance explained (central database, tagged once, verified reviews — per Service Catalogue §04), honest "coming soon" empty state, and browse-by-service rows into the Design / Development / Translation portfolio views. `/work` now redirects to `/portfolio`; future case studies keep the `/work/[slug]` contract. Sitemap updated.
