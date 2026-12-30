@@ -1,5 +1,7 @@
 "use client";
 
+import { ImageUploadField } from "@/components/admin/ImageUploadField";
+
 import { useActionState } from "react";
 import { saveProjectAction } from "@/app/admin/actions";
 import {
@@ -193,16 +195,14 @@ export function ProjectForm({ initial }: { initial: ProjectRow | null }) {
 
       <div className="grid gap-6 sm:grid-cols-2">
         <Field
-          label="Image URL"
+          label="Picture"
           htmlFor="imageUrl"
-          hint="Site-relative path (e.g. /images/…) or full URL. Leave blank for no image."
+          hint="Upload a picture, or paste a site-relative path / full URL. Leave blank for no picture."
         >
-          <input
-            id="imageUrl"
+          <ImageUploadField
             name="imageUrl"
-            type="text"
-            defaultValue={initial?.image_url ?? ""}
-            className={inputClassName}
+            folder="projects"
+            initialUrl={initial?.image_url ?? ""}
           />
         </Field>
         <Field label="Image alt text" htmlFor="imageAlt">
