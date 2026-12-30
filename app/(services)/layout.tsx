@@ -35,7 +35,13 @@ export default function ServicesLayout({ children }: { children: ReactNode }) {
                     href={service.href}
                     className="inline-flex min-h-11 items-center px-3.5 text-sm font-bold text-brand-navy/85 transition-colors hover:bg-brand-purple hover:text-white"
                   >
-                    {service.label}
+                    <span className="sr-only">{service.label}</span>
+                    <span aria-hidden="true" className="roll-link">
+                      <span className="roll-inner">
+                        <span>{service.label}</span>
+                        <span>{service.label}</span>
+                      </span>
+                    </span>
                   </Link>
                 </li>
               ))}
